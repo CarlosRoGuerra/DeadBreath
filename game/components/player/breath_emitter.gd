@@ -29,6 +29,17 @@ var _period_s: float = 0.0
 var _has_cycle: bool = false
 var _cycles_emitted: int = 0
 var _warned_no_world: bool = false
+## Abafamento (dB) dos sons do corpo: o jogador escondido respira abafado (F5-002, Hideable.muffle_db). 0 fora.
+var _muffle_db: float = 0.0
+
+
+## Abafamento dos sons do corpo (dB, não negativo). O PlayerRoot o ajusta ao entrar e sair de um esconderijo.
+func set_muffle_db(db: float) -> void:
+	_muffle_db = maxf(db, 0.0)
+
+
+func get_muffle_db() -> float:
+	return _muffle_db
 
 
 ## Um tick. A fase avança com dt; quando chega ao período do ciclo atual, emite um NoiseEvent e segue com o resto.
@@ -116,7 +127,8 @@ func _emit(category: Enums.NoiseCategory, intensity_db: float, duration_s: float
 	if world == null:
 		_warn_no_world()
 		return false
-	var event: NoiseEvent = NoiseEvent.create(category, global_position, intensity_db, duration_s, SOURCE_ID, sound_id)
+	var level_db: float = intensity_db - _muffle_db
+	var event: NoiseEvent = NoiseEvent.create(category, global_position, level_db, duration_s, SOURCE_ID, sound_id)
 	world.emit_noise(event)
 	return true
 

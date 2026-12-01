@@ -51,7 +51,21 @@ MAT_PATHS: dict[str, str] = {
 	"tile": "res://content/materials/mat_floor_tile.tres",
 	"concrete": "res://content/materials/mat_floor_concrete.tres",
 	"plaster": "res://content/materials/mat_wall_plaster.tres",
+	# F5-006: materiais procedurais (sem textura) para móveis, eletrodomésticos e detalhes.
+	"furniture": "res://content/materials/mat_furniture_wood.tres",
+	"enamel": "res://content/materials/mat_appliance_enamel.tres",
+	"counter": "res://content/materials/mat_counter_stone.tres",
+	"plastic": "res://content/materials/mat_plastic_dark.tres",
+	"bedding": "res://content/materials/mat_bedding_cloth.tres",
+	"paper": "res://content/materials/mat_paper_photo.tres",
+	"book_muted": "res://content/materials/mat_book_muted.tres",
+	"book_slate": "res://content/materials/mat_book_slate.tres",
+	"chrome": "res://content/materials/mat_chrome_worn.tres",
+	"lamp_shade": "res://content/materials/mat_lamp_shade.tres",
+	"lamp_bulb": "res://content/materials/mat_lamp_bulb.tres",
 }
+PROP_RES_DIR: str = "res://content/props/ch1/"
+CEILING_BOTTOM_Y: float = 3.0   # teto: caixa de 3,05 com 0,1 de espessura; a face de baixo fica em 3,0
 
 # Cômodos: id -> (x0, x1, z0, z1, superfície do piso). Eixos de parede.
 ROOMS: dict[str, tuple[float, float, float, float, str]] = {
@@ -87,7 +101,7 @@ OPENINGS: list[dict[str, object]] = [
 	{"door_id": "door_corr_cozinha", "axis": "x", "fixed": 8.0, "center": -9.5, "state": "closed", "room_a": "corredor", "room_b": "cozinha", "nav": True},
 	{"door_id": "door_corr_sala", "axis": "x", "fixed": 6.0, "center": -5.0, "state": "closed", "room_a": "corredor", "room_b": "sala", "nav": True},
 	{"door_id": "door_lav_hall", "axis": "x", "fixed": 6.0, "center": -1.5, "state": "closed", "room_a": "lavanderia", "room_b": "hall", "nav": True},
-	{"door_id": "door_sala_lav", "axis": "z", "fixed": -3.0, "center": 3.0, "state": "closed", "room_a": "sala", "room_b": "lavanderia", "nav": True},
+	{"door_id": "door_sala_lav", "axis": "z", "fixed": -3.0, "center": 0.8, "state": "closed", "room_a": "sala", "room_b": "lavanderia", "nav": True},
 	{"door_id": "door_corr_hall", "axis": "z", "fixed": -3.0, "center": 7.0, "state": "closed", "room_a": "corredor", "room_b": "hall", "nav": True},
 	{"door_id": "door_hall_banheiro", "axis": "z", "fixed": -3.0, "center": 9.5, "state": "closed", "room_a": "hall", "room_b": "banheiro", "nav": True},
 	{"door_id": "door_coz_despensa", "axis": "z", "fixed": -7.0, "center": 12.5, "state": "closed", "room_a": "cozinha", "room_b": "despensa", "nav": True},
@@ -98,7 +112,7 @@ OPENING_CENTER: dict[str, float] = {str(o["door_id"]): float(o["center"]) for o 
 # Paredes: (eixo, valor fixo, início, fim, door_id ou None). Eixo "x": x = fixo, z de início a fim. "z": o contrário.
 WALLS: list[tuple[str, float, float, float, str | None]] = [
 	("z", -12.0, 0.0, 14.0, None),              # norte (exterior)
-	("z", 0.0, 0.0, 6.0, None),                 # sul, lavanderia (exterior)
+	("z", 0.0, 0.0, 6.0, "window"),          # sul, lavanderia (exterior): janela para a luz de lua
 	("z", 0.0, 6.0, 14.0, "door_entrada"),      # sul, hall: entrada
 	("x", 0.0, -12.0, 0.0, None),               # oeste (exterior)
 	("x", 14.0, -12.0, 0.0, None),              # leste (exterior)
@@ -120,27 +134,27 @@ WALLS: list[tuple[str, float, float, float, str | None]] = [
 # Mobília e volumes sólidos (greybox): (nome, centro, tamanho, material, surface ou None). Entram na malha.
 FURNITURE: list[tuple[str, tuple[float, float, float], tuple[float, float, float], str, str | None]] = [
 	# Quarto de hóspedes: cama com vão livre de 0,6 m embaixo (rastejar), guarda-roupa na parede norte, criado-mudo.
-	("Cama_estrado", (1.4, 0.725, -10.0), (2.2, 0.25, 2.8), "wood", None),
-	("Cama_perna_1", (0.38, 0.3, -11.32), (0.1, 0.6, 0.1), "wood", None),
-	("Cama_perna_2", (2.42, 0.3, -11.32), (0.1, 0.6, 0.1), "wood", None),
-	("Cama_perna_3", (0.38, 0.3, -8.68), (0.1, 0.6, 0.1), "wood", None),
-	("Cama_perna_4", (2.42, 0.3, -8.68), (0.1, 0.6, 0.1), "wood", None),
-	("Guarda_roupa", (4.5, 1.0, -11.45), (2.2, 2.0, 0.9), "wood", None),
-	("Criado_mudo", (3.0, 0.3, -11.1), (0.6, 0.6, 0.6), "wood", None),
+	("Cama_estrado", (1.4, 0.725, -10.0), (2.2, 0.25, 2.8), "furniture", None),
+	("Cama_perna_1", (0.38, 0.3, -11.32), (0.1, 0.6, 0.1), "furniture", None),
+	("Cama_perna_2", (2.42, 0.3, -11.32), (0.1, 0.6, 0.1), "furniture", None),
+	("Cama_perna_3", (0.38, 0.3, -8.68), (0.1, 0.6, 0.1), "furniture", None),
+	("Cama_perna_4", (2.42, 0.3, -8.68), (0.1, 0.6, 0.1), "furniture", None),
+	("Guarda_roupa", (4.5, 1.0, -11.45), (2.2, 2.0, 0.9), "furniture", None),
+	("Criado_mudo", (3.0, 0.3, -11.1), (0.6, 0.6, 0.6), "furniture", None),
 	# Sala: plataforma de 0,54 m (queda) com três degraus de 0,18 m no lado leste; estante a 0,8 m da parede norte;
 	# aparador com a secretária eletrônica (CLUE-C1-03).
 	("Plataforma_sala", (0.75, 0.27, -5.4), (1.5, 0.54, 2.8), "wood", "wood"),
 	("Degrau_sala_1", (2.5, 0.09, -5.4), (0.4, 0.18, 2.8), "wood", "wood"),
 	("Degrau_sala_2", (2.1, 0.18, -5.4), (0.4, 0.36, 2.8), "wood", "wood"),
 	("Degrau_sala_3", (1.7, 0.27, -5.4), (0.4, 0.54, 2.8), "wood", "wood"),
-	("Estante_sala", (4.4, 0.9, -6.0), (1.6, 1.8, 0.4), "wood", None),
-	("Aparador_sala", (5.25, 0.4, -3.65), (1.3, 0.8, 0.7), "wood", None),
+	("Estante_sala", (4.4, 0.9, -6.0), (1.6, 1.8, 0.4), "furniture", None),
+	("Aparador_sala", (5.25, 0.4, -3.65), (1.3, 0.8, 0.7), "furniture", None),
 	# Cozinha: bancada e geladeira (CLUE-C1-02 na porta da geladeira).
-	("Bancada_cozinha", (10.0, 0.45, -11.5), (1.6, 0.9, 0.6), "tile", None),
-	("Geladeira", (13.3, 0.9, -11.4), (1.0, 1.8, 0.8), "plaster", None),
+	("Bancada_cozinha", (10.0, 0.45, -11.5), (1.6, 0.9, 0.6), "counter", None),
+	("Geladeira", (13.3, 0.9, -11.4), (1.0, 1.8, 0.8), "enamel", None),
 	# Banheiro: pia. Lavanderia: máquina de lavar.
-	("Pia_banheiro", (10.35, 0.45, -6.3), (1.1, 0.9, 0.6), "tile", None),
-	("Maquina_lavar", (0.7, 0.45, -1.2), (0.8, 0.9, 0.8), "plaster", None),
+	("Pia_banheiro", (10.35, 0.45, -6.3), (1.1, 0.9, 0.6), "enamel", None),
+	("Maquina_lavar", (0.7, 0.45, -1.2), (0.8, 0.9, 0.8), "enamel", None),
 ]
 
 # Esconderijos (3 do slice). position = centro do volume de ocultação; approach = ponto caminhável de onde se entra.
@@ -229,14 +243,14 @@ PLAYER_SPAWN: tuple[float, float, float] = (4.2, 0.0, -8.6)
 # energia, alcance em m, sombra). Energias iniciais: calibradas pela captura com janela (ver LEVEL_DESIGN §5).
 LIGHTS: list[tuple[str, str, tuple[float, float, float], tuple[float, float, float], float, float, bool]] = [
 	("Lamp_quarto", "quarto", (3.0, 2.6, -9.5), (0.91, 0.72, 0.48), 0.45, 6.0, True),
-	("Lamp_sala", "sala", (3.0, 2.6, -5.0), (0.91, 0.72, 0.48), 0.3, 7.0, True),
-	("Lamp_corredor", "corredor", (7.0, 2.5, -7.5), (0.91, 0.72, 0.48), 0.4, 6.0, True),
-	("Lamp_cozinha", "cozinha", (11.0, 2.6, -9.5), (0.91, 0.72, 0.48), 0.4, 6.0, True),
-	("Lamp_hall", "hall", (9.5, 2.6, -1.5), (0.91, 0.72, 0.48), 0.45, 7.0, True),
-	("Lamp_lavanderia", "lavanderia", (3.0, 2.4, -1.5), (0.50, 0.58, 0.66), 0.12, 4.0, True),
-	("Accent_banheiro", "banheiro", (9.5, 2.4, -5.0), (0.50, 0.58, 0.66), 0.3, 3.0, False),
+	("Lamp_sala", "sala", (3.0, 2.6, -5.0), (0.91, 0.72, 0.48), 0.36, 7.0, True),
+	("Lamp_corredor", "corredor", (7.0, 2.5, -7.5), (0.91, 0.72, 0.48), 0.6, 6.0, True),
+	("Lamp_cozinha", "cozinha", (11.0, 2.6, -9.5), (0.91, 0.72, 0.48), 0.34, 6.0, True),
+	("Lamp_hall", "hall", (9.5, 2.6, -1.5), (0.91, 0.72, 0.48), 0.2, 7.0, True),
+	("Lamp_lavanderia", "lavanderia", (3.0, 2.4, -1.5), (0.50, 0.58, 0.66), 0.18, 4.0, True),
+	("Accent_banheiro", "banheiro", (9.5, 2.4, -5.0), (0.50, 0.58, 0.66), 0.12, 3.0, False),
 	("Accent_despensa", "despensa", (12.5, 2.4, -5.0), (0.50, 0.58, 0.66), 0.05, 3.0, False),
-	("Accent_quintal", "quintal", (10.0, 2.6, 1.5), (0.50, 0.58, 0.66), 0.6, 6.0, False),
+	("Accent_quintal", "quintal", (10.0, 2.6, 1.5), (0.50, 0.58, 0.66), 0.1, 6.0, False),
 ]
 
 
@@ -308,8 +322,9 @@ class Scene:
 		if full in self._node_paths:
 			raise ValueError("nó duplicado: " + full)
 		self._node_paths.add(full)
-		if name == "Ch1Terreo":
-			header: str = "[node name=\"Ch1Terreo\" type=\"Node3D\"]"
+		if not self.nodes:
+			# primeiro nó = raiz da cena (sem atributo parent)
+			header: str = "[node name=\"%s\" type=\"%s\"]" % (name, node_type)
 		else:
 			parent_attr: str = "." if parent == "" else parent
 			if instance_ext is not None:
@@ -386,6 +401,22 @@ def wall(scene: Scene, parent: str, name: str, axis: str, fixed: float, a: float
 			static_box(scene, parent, name + "_verga", (center, lintel_y, fixed), (DOOR_W, lintel_h, WALL_T), "plaster")
 
 
+# Janela da lavanderia (parede sul, z = 0): x de 2,0 a 3,5; peitoril a 1,1 m; verga a 2,1 m. Vidro não modelado.
+WINDOW: tuple[float, float, float, float] = (2.0, 3.5, 1.1, 2.1)
+
+
+def window_wall(scene: Scene, parent: str, name: str, z: float, a: float, b: float,
+		window: tuple[float, float, float, float]) -> None:
+	"""Parede em z = const, de a até b, com uma janela (x0, x1, peitoril, verga). Cheia à esquerda, à direita, sob e sobre."""
+	x0, x1, sill, top = window
+	left_s: float = a - WALL_T / 2
+	right_e: float = b + WALL_T / 2
+	static_box(scene, parent, name + "_esq", ((left_s + x0) / 2, WALL_H / 2, z), (x0 - left_s, WALL_H, WALL_T), "plaster")
+	static_box(scene, parent, name + "_dir", ((x1 + right_e) / 2, WALL_H / 2, z), (right_e - x1, WALL_H, WALL_T), "plaster")
+	static_box(scene, parent, name + "_peitoril", ((x0 + x1) / 2, sill / 2, z), (x1 - x0, sill, WALL_T), "plaster")
+	static_box(scene, parent, name + "_verga", ((x0 + x1) / 2, (top + WALL_H) / 2, z), (x1 - x0, WALL_H - top, WALL_T), "plaster")
+
+
 def build_geometry(scene: Scene) -> None:
 	scene.node("Geometry", "Node3D", "")
 	scene.node("Floors", "Node3D", "Geometry")
@@ -399,6 +430,9 @@ def build_geometry(scene: Scene) -> None:
 
 	scene.node("Walls", "Node3D", "Geometry")
 	for index, (axis, fixed, a, b, door_id) in enumerate(WALLS):
+		if door_id == "window":
+			window_wall(scene, "Geometry/Walls", "Wall_%02d" % index, fixed, a, b, WINDOW)
+			continue
 		wall(scene, "Geometry/Walls", "Wall_%02d" % index, axis, fixed, a, b, door_id)
 
 	scene.node("Ceilings", "Node3D", "Geometry")
@@ -415,6 +449,14 @@ def build_geometry(scene: Scene) -> None:
 
 def build_lights(scene: Scene) -> None:
 	scene.node("Lights", "Node3D", "")
+	scene.node("Lua_janela_lavanderia", "SpotLight3D", "Lights", [
+		"transform = %s" % moon_transform(),
+		"light_color = %s" % color(MOON_COLOR),
+		"light_energy = %s" % f(MOON_ENERGY),
+		"spot_range = %s" % f(MOON_RANGE_M),
+		"spot_angle = %s" % f(MOON_ANGLE_DEG),
+		"shadow_enabled = true",
+	])
 	for name, _room, pos, rgb, energy, rng, shadow in LIGHTS:
 		props: list[str] = [
 			"position = %s" % vec(*pos),
@@ -424,6 +466,30 @@ def build_lights(scene: Scene) -> None:
 			"shadow_enabled = %s" % ("true" if shadow else "false"),
 		]
 		scene.node(name, "OmniLight3D", "Lights", props)
+
+
+MOON_ORIGIN: tuple[float, float, float] = (2.75, 3.4, 1.5)   # fora da casa, acima do quintal
+MOON_TARGET: tuple[float, float, float] = (2.75, 0.0, -1.0)   # piso da lavanderia, sob a janela
+MOON_COLOR: tuple[float, float, float] = (0.55, 0.66, 0.82)
+MOON_ENERGY: float = 2.0
+MOON_RANGE_M: float = 7.0
+MOON_ANGLE_DEG: float = 28.0
+
+
+def moon_transform() -> str:
+	"""Transform3D de um SpotLight3D em MOON_ORIGIN apontando a MOON_TARGET (a luz olha para -Z local)."""
+	o: tuple[float, float, float] = MOON_ORIGIN
+	t: tuple[float, float, float] = MOON_TARGET
+	d: tuple[float, float, float] = (t[0] - o[0], t[1] - o[1], t[2] - o[2])
+	n: float = math.sqrt(sum(c * c for c in d))
+	z: tuple[float, float, float] = (-d[0] / n, -d[1] / n, -d[2] / n)
+	up: tuple[float, float, float] = (0.0, 1.0, 0.0)
+	x: tuple[float, float, float] = (up[1] * z[2] - up[2] * z[1], up[2] * z[0] - up[0] * z[2], up[0] * z[1] - up[1] * z[0])
+	nx: float = math.sqrt(sum(c * c for c in x))
+	x = (x[0] / nx, x[1] / nx, x[2] / nx)
+	y: tuple[float, float, float] = (z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0])
+	vals: list[str] = [f(x[0]), f(y[0]), f(z[0]), f(x[1]), f(y[1]), f(z[1]), f(x[2]), f(y[2]), f(z[2]), f(o[0]), f(o[1]), f(o[2])]
+	return "Transform3D(%s)" % ", ".join(vals)
 
 
 def build_fog(scene: Scene) -> None:
@@ -625,6 +691,140 @@ def build_environment(scene: Scene) -> None:
 	scene.node("World", "WorldEnvironment", "", ["environment = SubResource(\"%s\")" % env_id])
 
 
+# F5-006 (Art & Environment): props de ambientação. Só malhas, SEM colisor (a colisão é a do greybox, intacta).
+# Cada prop tem a origem no centro do volume greybox que ele veste (ou no ponto indicado em PROP_PLACEMENTS).
+# Partes: (nome, centro local, tamanho, material). Os valores são em metros, no sistema local do prop.
+PropPart = tuple[str, tuple[float, float, float], tuple[float, float, float], str]
+PROP_DEFS: dict[str, list[PropPart]] = {
+	# Geladeira (greybox 1,0 x 1,8 x 0,8): face da sala a -X. Foto na porta (CLUE-C1-02, em (12,4; 1,2; -11,4)).
+	"prop_geladeira": [
+		("Costura_porta", (-0.503, 0.2, 0.0), (0.006, 0.012, 0.8), "plastic"),
+		("Puxador", (-0.52, 0.45, 0.32), (0.04, 0.4, 0.03), "chrome"),
+		("Foto_cliente", (-0.505, 0.3, 0.0), (0.01, 0.16, 0.12), "paper"),
+	],
+	# Secretária eletrônica sobre o aparador (topo em 0,8 m). CLUE-C1-03 fica em cima dela.
+	"prop_secretaria": [
+		("Corpo", (0.0, 0.045, 0.0), (0.22, 0.09, 0.16), "plastic"),
+		("Fita", (0.0, 0.0925, 0.0), (0.11, 0.004, 0.07), "chrome"),
+	],
+	# Estante da sala (1,6 x 1,8 x 0,4), face da sala a +Z: prateleiras e livros.
+	"prop_estante": [
+		("Prateleira_0", (0.0, -0.84, 0.22), (1.6, 0.03, 0.06), "furniture"),
+		("Prateleira_1", (0.0, -0.42, 0.22), (1.6, 0.03, 0.06), "furniture"),
+		("Prateleira_2", (0.0, 0.0, 0.22), (1.6, 0.03, 0.06), "furniture"),
+		("Prateleira_3", (0.0, 0.42, 0.22), (1.6, 0.03, 0.06), "furniture"),
+		("Prateleira_4", (0.0, 0.84, 0.22), (1.6, 0.03, 0.06), "furniture"),
+		("Livro_0a", (-0.62, -0.725, 0.1), (0.07, 0.2, 0.14), "book_muted"),
+		("Livro_0b", (-0.53, -0.725, 0.1), (0.06, 0.2, 0.14), "book_slate"),
+		("Livro_0c", (-0.45, -0.725, 0.1), (0.08, 0.2, 0.14), "book_muted"),
+		("Livro_0d", (0.2, -0.725, 0.1), (0.07, 0.2, 0.14), "book_slate"),
+		("Livro_1a", (-0.6, -0.305, 0.1), (0.07, 0.2, 0.14), "book_slate"),
+		("Livro_1b", (0.3, -0.305, 0.1), (0.06, 0.2, 0.14), "book_muted"),
+		("Livro_2a", (-0.55, 0.115, 0.1), (0.08, 0.2, 0.14), "book_muted"),
+		("Livro_2b", (-0.3, 0.115, 0.1), (0.06, 0.2, 0.14), "book_slate"),
+		("Livro_3a", (0.45, 0.535, 0.1), (0.07, 0.2, 0.14), "book_slate"),
+	],
+	# Cama do quarto (estrado greybox em (1,4; 0,85 de topo)): colchão, travesseiro e manta (sem colisor).
+	"prop_cama_roupa": [
+		("Colchao", (0.0, 0.08, 0.0), (1.95, 0.16, 2.6), "bedding"),
+		("Travesseiro", (0.0, 0.22, -0.95), (0.5, 0.12, 0.36), "paper"),
+		("Manta", (0.0, 0.2, 0.45), (2.0, 0.06, 1.3), "bedding"),
+	],
+	# Guarda-roupa (2,2 x 2,0 x 0,9), face do quarto a +Z: vão das portas, puxadores e cornija.
+	"prop_guarda_roupa": [
+		("Costura_portas", (0.0, 0.0, 0.455), (0.012, 1.9, 0.01), "plastic"),
+		("Puxador_esq", (-0.1, -0.15, 0.47), (0.03, 0.2, 0.03), "chrome"),
+		("Puxador_dir", (0.1, -0.15, 0.47), (0.03, 0.2, 0.03), "chrome"),
+		("Cornija", (0.0, 1.04, 0.0), (2.24, 0.08, 0.94), "furniture"),
+	],
+	# Pia do banheiro (1,1 x 0,9 x 0,6), topo em +0,45 local: torneira. A cuba não é modelada (o greybox é sólido).
+	"prop_pia": [
+		("Torneira_haste", (0.0, 0.66, -0.22), (0.03, 0.22, 0.03), "chrome"),
+		("Torneira_bico", (0.0, 0.77, -0.14), (0.03, 0.03, 0.14), "chrome"),
+	],
+	# Bancada da cozinha (1,6 x 0,9 x 0,6): tampo de pedra, vão das portas e puxadores.
+	"prop_bancada": [
+		("Tampo", (0.0, 0.475, 0.0), (1.66, 0.05, 0.66), "counter"),
+		("Costura_portas", (0.0, 0.0, 0.303), (0.008, 0.8, 0.006), "plastic"),
+		("Puxador_esq", (-0.1, 0.2, 0.33), (0.2, 0.025, 0.03), "chrome"),
+		("Puxador_dir", (0.1, 0.2, 0.33), (0.2, 0.025, 0.03), "chrome"),
+	],
+}
+# Onde cada prop entra no nível: (nó, arquivo sem extensão, posição).
+PROP_PLACEMENTS: list[tuple[str, str, tuple[float, float, float]]] = [
+	("Geladeira_detalhes", "prop_geladeira", (13.3, 0.9, -11.4)),
+	("Secretaria_eletronica", "prop_secretaria", (5.25, 0.8, -3.65)),
+	("Estante_detalhes", "prop_estante", (4.4, 0.9, -6.0)),
+	("Cama_roupa", "prop_cama_roupa", (1.4, 0.85, -10.0)),
+	("Guarda_roupa_detalhes", "prop_guarda_roupa", (4.5, 1.0, -11.45)),
+	("Pia_detalhes", "prop_pia", (10.35, 0.45, -6.3)),
+	("Bancada_detalhes", "prop_bancada", (10.0, 0.45, -11.5)),
+]
+
+
+def luminaire_parts(drop: float) -> list[PropPart]:
+	"""Luminária de teto: cúpula e lâmpada na posição da luz (origem), fio até o teto (drop = altura até 3,0 m)."""
+	return [
+		("Cupula", (0.0, 0.04, 0.0), (0.24, 0.1, 0.24), "lamp_shade"),
+		("Lampada", (0.0, -0.03, 0.0), (0.12, 0.06, 0.12), "lamp_bulb"),
+		("Fio", (0.0, (0.09 + drop) / 2, 0.0), (0.02, drop - 0.09, 0.02), "plastic"),
+	]
+
+
+def luminaire_name(drop: float) -> str:
+	return "prop_luminaria_teto_%03d" % int(round(drop * 100))
+
+
+def luminaire_drops() -> list[float]:
+	"""Alturas de fio distintas entre as luzes internas (a luz do quintal não tem teto: sem luminária)."""
+	drops: set[float] = set()
+	for _name, room, pos, _rgb, _energy, _rng, _shadow in LIGHTS:
+		if room != "quintal":
+			drops.add(round(CEILING_BOTTOM_Y - pos[1], 3))
+	return sorted(drops)
+
+
+def prop_text(parts: list[PropPart]) -> str:
+	"""Cena de prop: raiz Node3D e uma MeshInstance3D por parte. Sem CollisionShape3D, de propósito."""
+	prop: Scene = Scene()
+	prop.node("Prop", "Node3D", "")
+	for part_name, center, size, mat_key in parts:
+		mesh_id: str = prop.sub_res("BoxMesh", ["size = %s" % vec(*size)])
+		mat_id: str = prop.ext_res("Material", MAT_PATHS[mat_key])
+		prop.node(part_name, "MeshInstance3D", "", ["position = %s" % vec(*center),
+			"mesh = SubResource(\"%s\")" % mesh_id, "material_override = ExtResource(\"%s\")" % mat_id])
+	return prop.text()
+
+
+def write_props(root: str) -> list[str]:
+	out_dir: str = os.path.join(root, "game", "content", "props", "ch1")
+	os.makedirs(out_dir, exist_ok=True)
+	files: dict[str, list[PropPart]] = dict(PROP_DEFS)
+	for drop in luminaire_drops():
+		files[luminaire_name(drop)] = luminaire_parts(drop)
+	written: list[str] = []
+	for name in sorted(files):
+		path: str = os.path.join(out_dir, name + ".tscn")
+		with open(path, "w", encoding="utf-8", newline="\n") as handle:
+			handle.write(prop_text(files[name]))
+		written.append(path)
+	return written
+
+
+def build_props(scene: Scene) -> None:
+	"""Props visuais (PROP_PLACEMENTS) e luminárias de teto (fonte visível de cada luz interna, ART_DIRECTION §8)."""
+	scene.node("Props", "Node3D", "")
+	for node_name, prop_file, pos in PROP_PLACEMENTS:
+		ext_id: str = scene.ext_res("PackedScene", PROP_RES_DIR + prop_file + ".tscn")
+		scene.node(node_name, "", "Props", ["position = %s" % vec(*pos)], None, ext_id)
+	for light_name, room, pos, _rgb, _energy, _rng, _shadow in LIGHTS:
+		if room == "quintal":
+			continue
+		drop: float = round(CEILING_BOTTOM_Y - pos[1], 3)
+		ext_id = scene.ext_res("PackedScene", PROP_RES_DIR + luminaire_name(drop) + ".tscn")
+		scene.node("Luminaria_" + light_name, "", "Props", ["position = %s" % vec(*pos)], None, ext_id)
+
+
 def hinge_of(item: dict[str, object]) -> tuple[float, float]:
 	"""Dobradiça no plano (x, z), como o LevelSlots a monta: borda -Z do vão em coordenadas locais do slot."""
 	fixed: float = float(item["fixed"])  # type: ignore[arg-type]
@@ -664,6 +864,7 @@ def build() -> str:
 	build_environment(scene)
 	build_geometry(scene)
 	build_lights(scene)
+	build_props(scene)
 	build_fog(scene)
 	build_rooms(scene)
 	build_openings(scene)
@@ -680,6 +881,8 @@ def main() -> int:
 			print("FALHA no layout: " + line, file=sys.stderr)
 		return 1
 	ensure_navmesh_file()
+	for path in write_props(ROOT):
+		print("escrito: " + path)
 	text: str = build()
 	os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 	with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as handle:

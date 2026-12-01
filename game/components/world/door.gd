@@ -5,7 +5,9 @@ extends Interactable
 ## Fechar só vale com a porta aberta e parada. Porta em movimento conta como aberta (COMPONENT_CONTRACTS §6.5): o
 ## estado só vira CLOSED no fim do fechamento, então o portal do AcousticWorld fecha no state_changed final.
 ## Ruídos (F3-004, DOOR): abrir/fechar 30 dB (devagar, door_slow) ou 50 dB (door_normal); trancada 45 dB
-## (door_locked); painel batendo num corpo 40 dB (door_normal). Fonte: door_id. Não é Saveable (fica para a F5).
+## (door_locked); painel batendo num corpo 40 dB (door_normal). Fonte: door_id.
+## Saveable (F5-005b, grupo "saveable"; persist_id = door_id se não houver outro): estado, movimento em curso, ângulo do
+## painel e bloqueio. O corpo que trava o painel não é salvo (é o nó vivo): o próximo tick o acha de novo.
 ## O movimento avança no tick de física (sem Tween), então é determinístico com passo fixo.
 ## Painel que não empurra (BUG-006, BUG-009, contrato §3.1): a cada tick o painel tenta avançar um incremento. O novo
 ## ângulo só vale se a caixa do painel, crescida em CLEARANCE_M, não encosta em corpo móvel (camadas 2, 3 e 4:
@@ -38,7 +40,11 @@ const SOUND_NORMAL: StringName = &"door_normal"
 const SOUND_LOCKED: StringName = &"door_locked"
 const NOISE_LEVELS: NoiseLevels = preload("res://content/data/acoustics/noise_levels.tres")
 
+const SAVEABLE_GROUP: StringName = &"saveable"
+
 @export var door_id: StringName = &""
+## Papel Saveable (COMPONENT_CONTRACTS §12). Vazio: door_id na _ready.
+@export var persist_id: StringName = &""
 @export var initial_state: State = State.CLOSED
 ## Duração do movimento de abrir e de fechar (a mesma nos dois sentidos).
 @export var open_time_fast_s: float = 0.35
@@ -71,6 +77,34 @@ func _ready() -> void:
 	_panel.rotation.y = deg_to_rad(_angle_deg)
 	_own_source = door_id if door_id != &"" else StringName(name)
 	_noise.source_id = _own_source
+	if persist_id.is_empty():
+		persist_id = door_id
+	add_to_group(SAVEABLE_GROUP)
+
+
+## Papel Saveable (F5-005b): estado, movimento, ângulo e bloqueio. O estado vai pelo mesmo caminho de sempre (state_changed),
+## então o portal do AcousticWorld acompanha a porta restaurada.
+func save_state() -> Dictionary:
+	return {
+		"state": int(_state),
+		"moving": _moving,
+		"closing": _closing,
+		"duration": _duration,
+		"angle_deg": _angle_deg,
+		"blocked": _blocked,
+	}
+
+
+func load_state(data: Dictionary) -> void:
+	_moving = bool(data.get("moving", false))
+	_closing = bool(data.get("closing", false))
+	_duration = maxf(0.0, float(data.get("duration", open_time_fast_s)))
+	_angle_deg = _clamp_angle(float(data.get("angle_deg", _angle_deg)))
+	_blocked = bool(data.get("blocked", false))
+	_blocker = null
+	_panel.rotation.y = deg_to_rad(_angle_deg)
+	var target: Variant = data.get("state", int(_state))
+	_set_state(int(target) as State)
 
 
 func get_state() -> State:

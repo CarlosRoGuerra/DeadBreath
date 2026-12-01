@@ -13,7 +13,8 @@ extends BrainWorldQuery
 ## - search_points_near: amostras no disco de raio `radius` em volta do centro, puxadas para a malha
 ##   (map_get_closest_point) e descartadas se ficarem longe demais ou perto de outra amostra. O RNG é o do inimigo,
 ##   então a mesma semente dá a mesma sequência de pontos.
-## - hideables_near: vazio na F4 (sem esconderijos até a F5). Quando a F5 chegar, consulta o grupo de esconderijos.
+## - hideables_near (F5-002): os nós do grupo "hideable" do mesmo nível, dentro do raio (horizontal), como HideableInfo
+##   (persist_id e posição). Não diz quem está dentro: a ocupação não entra no cérebro (AI-06).
 ## - patrol_points: a rota do controlador, na ordem dos marcadores (metadado order).
 ## - mark_blocked (BUG-023, QA F4-011 v2): o controlador marca o destino de que desistiu (preso num obstáculo que a
 ##   malha não conhece). Por `seconds`, is_reachable devolve falso a até BLOCKED_RADIUS_M do ponto, antes do cache.
@@ -28,6 +29,8 @@ const SAMPLE_MAX: int = 8
 const SAMPLE_MIN_SEPARATION_M: float = 0.5
 const SNAP_TOLERANCE_M: float = 0.5
 const LOG_CATEGORY: StringName = &"enemy"
+const HIDEABLE_GROUP: StringName = &"hideable"
+const PERSIST_META: StringName = &"persist_id"
 
 var _controller: EnemyController = null
 var _map: RID = RID()
@@ -96,10 +99,22 @@ func search_points_near(center: Vector3, radius: float) -> PackedVector3Array:
 	return found
 
 
-## F4: nenhum esconderijo. A F5 consulta os nós do grupo de esconderijos dentro de radius.
-func hideables_near(_center: Vector3, _radius: float) -> Array[HideableInfo]:
-	var none: Array[HideableInfo] = []
-	return none
+## Esconderijos do nível (grupo "hideable", com metadado persist_id) a até radius do centro, no plano. Sem dado do jogador.
+func hideables_near(center: Vector3, radius: float) -> Array[HideableInfo]:
+	var found: Array[HideableInfo] = []
+	if _controller == null or radius <= 0.0 or not _controller.is_inside_tree():
+		return found
+	var scope: Node = _controller.get_parent() if _controller.get_parent() != null else _controller
+	for node: Node in _controller.get_tree().get_nodes_in_group(HIDEABLE_GROUP):
+		var hideable: Node3D = node as Node3D
+		if hideable == null or not scope.is_ancestor_of(hideable):
+			continue
+		if _flat_distance(hideable.global_position, center) > radius:
+			continue
+		if not hideable.has_meta(PERSIST_META):
+			continue
+		found.append(HideableInfo.create(StringName(str(hideable.get_meta(PERSIST_META))), hideable.global_position))
+	return found
 
 
 func patrol_points() -> PackedVector3Array:

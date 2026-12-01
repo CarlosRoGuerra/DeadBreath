@@ -553,7 +553,7 @@ var in_chase: bool
 
 ```
 {
-  "rng_states": { "physiology": int, "acoustics": int, "ai_<enemy_id>": int },   # RandomNumberGenerator.state, 64 bits
+  "rng_states": { "physiology": int, "weather": int, "acoustics": int, "ai_<enemy_id>": int },   # RandomNumberGenerator.state, 64 bits
   "player": {
     "position": Vector3, "rotation_y": float, "stance": int (Enums.Stance),
     "physiology": { "stamina": {...}, "stress": {...}, "respiratory": {...} },     # campos de §6.1
@@ -563,7 +563,8 @@ var in_chase: bool
   "objectives": Dictionary,                   # save_state() do ObjectiveManager (Saveable)
   "world": { persist_id: Dictionary },        # save_state() dos demais Saveables (portas, luzes, props)
   "environment_state": Dictionary,            # §8 (na F5, o que existir)
-  "consumed_pickups": [StringName],
+  "consumed_pickups": [StringName],          # lista autoritativa; o que foi pego depois do checkpoint volta ao mundo
+  "pickup_quantities": { persist_id: int }, # quantidade restante de pickups parciais (F5-005b, D5-09)
   "enemies_initial_state": { enemy_id: { "spawn_position": Vector3, "state": int, ... } },
   "difficulty_metrics": { "captures": int, "chapter_time_s": float }
 }

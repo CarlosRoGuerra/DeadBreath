@@ -21,7 +21,7 @@ const EXIT_PROXY: Vector3 = Vector3(8.5, 0.0, -0.9)
 const FALL_TOP: Vector3 = Vector3(0.75, 0.54, -4.2)
 const FALL_LANDING: Vector3 = Vector3(0.75, 0.0, -3.6)
 const CROSS_CORR_HALL: Vector3 = Vector3(7.0, 0.0, -3.0)
-const CROSS_SALA_LAV: Vector3 = Vector3(3.0, 0.0, -3.0)
+const CROSS_SALA_LAV: Vector3 = Vector3(0.8, 0.0, -3.0)
 const CROSS_LAV_HALL: Vector3 = Vector3(6.0, 0.0, -1.5)
 const CROSS_TOL_M: float = 0.6
 const DOOR_QUARTO: StringName = &"door_qh_corredor"
@@ -30,6 +30,7 @@ const DOOR_ROUTE_A_ONLY: StringName = &"door_corr_hall"
 const DOORS_ROUTE_B_ONLY: Array[StringName] = [&"door_corr_sala", &"door_sala_lav", &"door_lav_hall"]
 const DOOR_ROUTE_B_KEY: StringName = &"door_sala_lav"
 const ROUTE_LONGER_FACTOR: float = 1.5
+const MIN_LONG_ROUTE_M: float = 22.0
 const EXPECTED_PICKUP_COUNT: int = 7
 const EXPECTED_DOOR_COUNT: int = 9
 const EXPECTED_PERSIST_IDS: Array[String] = [
@@ -202,6 +203,7 @@ func test_duas_rotas_do_inicio_a_saida_cada_uma_com_a_outra_bloqueada() -> void:
 	assert_true(_passes(only_b, CROSS_SALA_LAV), "a rota B passa pela porta sala-lavanderia")
 	assert_true(_passes(only_b, CROSS_LAV_HALL), "a rota B passa pela porta lavanderia-hall")
 	var route_b_len: float = _length(only_b)
+	assert_true(route_b_len >= MIN_LONG_ROUTE_M, "a rota longa tem pelo menos 22 m (%.1f m)" % route_b_len)
 	assert_true(route_b_len >= route_a_len * ROUTE_LONGER_FACTOR,
 		"a rota B é longa: %.1f m contra %.1f m da rota A (fator %.1f)" % [route_b_len, route_a_len, ROUTE_LONGER_FACTOR])
 	await _set_links(level, [DOOR_ROUTE_A_ONLY], true)
@@ -212,7 +214,8 @@ func test_duas_rotas_do_inicio_a_saida_cada_uma_com_a_outra_bloqueada() -> void:
 	assert_true(_passes(only_a, CROSS_CORR_HALL), "a rota A passa pela porta corredor-hall")
 	assert_false(_passes(only_a, CROSS_SALA_LAV), "a rota A não passa pela sala")
 	await _set_links(level, [DOOR_ROUTE_B_KEY], true)
-	# As duas bloqueadas: não há caminho (as rotas são as únicas saídas do início).
+	# As duas bloqueadas: não há caminho. Sem terceira rota: o único caminho alternativo ao corredor-hall passa pela porta
+	# sala-lavanderia, e o único caminho à lavanderia passa por ela (a casa não tem atalho pelo banheiro e pela despensa).
 	await _set_links(level, [DOOR_ROUTE_A_ONLY, DOOR_ROUTE_B_KEY], false)
 	var none: PackedVector3Array = _path(map, spawn, EXIT_PROXY)
 	assert_false(_reaches(none, EXIT_PROXY), "com as duas rotas bloqueadas, a saída não é alcançável")

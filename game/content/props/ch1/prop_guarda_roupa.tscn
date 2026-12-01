@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Material" path="res://content/materials/mat_plastic_dark.tres" id="ext_2"]
+[ext_resource type="Material" path="res://content/materials/mat_chrome_worn.tres" id="ext_4"]
+[ext_resource type="Material" path="res://content/materials/mat_furniture_wood.tres" id="ext_7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.012, 1.9, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.03, 0.2, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.03, 0.2, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(2.24, 0.08, 0.94)
+
+[node name="Prop" type="Node3D"]
+
+[node name="Costura_portas" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.455)
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("ext_2")
+
+[node name="Puxador_esq" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1, -0.15, 0.47)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("ext_4")
+
+[node name="Puxador_dir" type="MeshInstance3D" parent="."]
+position = Vector3(0.1, -0.15, 0.47)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("ext_4")
+
+[node name="Cornija" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.04, 0)
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("ext_7")

@@ -1,0 +1,122 @@
+F5-011 - Custo fixo do runner de testes (TEST-006)
+Tools Programmer. Data: 2026-12-01. Repositorio: D:\Dev\DeadBreath, base HEAD c07b150.
+
+ESCOPO DA MEDICAO
+- As medicoes de linha de base e depois foram feitas num snapshot do HEAD (git archive em pasta temporaria, fora do repositorio), com Docs/QA/EVIDENCE copiado para a etapa de propriedades.
+- Motivo: a arvore de trabalho esta sendo alterada por outros agentes (esconderijos, Level Designer). Em uma rodada, o carregamento falhou com erros de parse de player_root.gd (HidingComponent, Hideable) e 109 testes reprovaram. Esses erros nao vem do runner.
+- Maquina: sem outros processos Godot na maior parte das rodadas. Em algumas rodadas ha 2 processos Godot de outros agentes (anotado abaixo). Carga da CPU medida: 2% a 5%.
+
+1. DECOMPOSICAO DO CUSTO (--profile, arvore de trabalho, 3 rodadas, mesma ordem de grandeza)
+Total do runner: ~10,8 s. Soma do tempo dos proprios testes (duracao_ms): 3,5 a 3,6 s.
+Categorias (disjuntas; valores de uma rodada, variacao entre rodadas abaixo de 5%):
+  carga_script (ResourceLoader.load de 139 arquivos)   3,0 s   media 21 ms por arquivo
+      so a carga, sem nenhum teste (--filter sem correspondencia): 2,1 s
+  before_all (montagem de cenas por arquivo)            3,2 a 3,3 s   media 24 ms por arquivo
+  corpo_teste (o codigo dos testes)                      3,0 s   media 3,7 ms
+  before_each                                            0,4 a 0,5 s
+  saida (print por linha, 796 linhas)                    0,8 s (saida em arquivo); 1,1 s (pipe)
+  liberacao_teste (harness_end_test)                     0,11 s
+  flush (2 frames de fisica por teste, 1592 frames)      0,12 s   media 0,15 ms por teste
+  after_all, juiz_captura, montagem, desmontagem         < 0,05 s cada
+  descoberta                                             0,02 s
+Os cinco arquivos mais caros (carga + before_all + after_all) ficam entre 0,46 e 0,56 s cada:
+  integration/debug/test_f3008_visao_acustica.gd, integration/level/test_f3007_porta_playable.gd,
+  integration/world/test_playable_world_audio.gd, integration/world/test_playable_body_chain.gd,
+  integration/world/test_level_slots.gd. O custo fixo esta na montagem de cenas jogaveis, nao no runner.
+
+Conclusao da decomposicao: o flush de quadros e 0,12 s (1%). A hipotese do TEST-006 de que o flush
+responde pelo resto de 6,5 s nao se confirma. O resto e carga de scripts (3,0 s), montagem de cenas
+em before_all (3,2 s) e impressao (0,8 a 1,1 s).
+
+2. EXPERIMENTOS DE FLUSH (medidos com --profile)
+  a) sem flush entre testes (--flush-frames=0): flush cai para 0 s, o total cai ~0,12 s, e 2 testes
+     reprovam em integration/level/test_f4008_sandbox_ia.gd (test_mezanino_e_alcancavel_pela_escada e
+     test_rota_inteira_e_alcancavel_a_partir_do_surgimento). Explicacao: a before_all desse arquivo carrega
+     sandbox.tscn no World3D RAIZ compartilhado e espera o mapa de navegacao sincronizar (espera
+     iteration_id != 0). Como o mapa ja tem iteracao nao nula dos arquivos anteriores, a espera nao
+     acontece, e as regioes de navegacao dos arquivos anteriores ainda nao sairam do servidor de
+     navegacao. O flush de 2 frames entre testes e o que da tempo para isso. Essa e a causa da tentativa
+     anterior que quebrou os testes de navegacao.
+  b) sem flush entre testes de tests/unit/ (somente quando o proximo teste tambem e unit): flush cai de
+     0,12 s para 0,10 s, economia de ~25 ms. Nao compensa o risco. A opcao foi removida do runner.
+     Observacao: o runner nao garante, por si, que unit/ nao toque em fisica; a economia e pequena demais
+     para justificar a regra.
+
+3. MUDANCAS FEITAS (somente game/tests/run_all.gd; nenhum teste de outro agente, nenhum codigo de jogo)
+  - Opcoes novas, opt-in, sem mudar o comportamento padrao:
+      --profile             decomposicao do custo no fim da saida (categorias, 5 arquivos mais caros)
+      --flush-frames=<n>    troca o flush entre testes (padrao 2; 0 so para experimento)
+  - Saida em lote por arquivo: as linhas PASS/FAIL, notas e mensagens de cada arquivo saem em um unico
+    print, em vez de um print por linha. Texto e ordem das linhas sao os mesmos (diff de PASS/FAIL com
+    o HEAD sem tempos: identico). Economia: ~0,9 s por rodada. A saida ao vivo passa a ser por arquivo.
+    Engine ERROR pode aparecer antes das linhas do arquivo, como antes (a etapa so le SCRIPT ERROR).
+  - Nenhuma mudanca no flush padrao, no isolamento (add_isolated_world, release_and_flush), no watchdog,
+    no contrato de saida (uma linha por teste) nem na regra de exit code.
+
+4. MEDICOES DA SUITE PADRAO (3 antes, 3 depois; snapshot; Bash com saida redirecionada para arquivo)
+  ANTES (HEAD):    runner tempo_total_ms = 10651, 10437, 10652   wall = 12006, 11407, 11795 ms
+  DEPOIS (mudanca): runner tempo_total_ms =  9683,  9682,  9798   wall = 10748, 10770, 11302 ms
+  Os 796 testes passaram nas duas versoes, com o mesmo conjunto de PASS/FAIL.
+  Obs.: na rodada "depois" 1, havia 2 processos Godot de outros agentes; nas outras, 0.
+  Diferenca de contagem: o Director mediu 799 testes em 140 arquivos; no HEAD sao 796 testes em 139
+  arquivos. Os 3 a mais devem ser de trabalho ainda nao commitado.
+
+  Mesma suite com PowerShell (rodadas chamadas pelo PowerShell, saida capturada): wall = 10,09; 10,45;
+  9,55 s; runner tempo_total_ms = 9818, 9932, 9286.
+
+5. BASH x POWERSHELL
+  - Nao reproduzido o 44 a 49 s. Em 3 rodadas com Bash e saida por pipe para tail: wall = 11,6; 13,4;
+    11,7 s (1 a 2 s a mais que o PowerShell, possivelmente pelo pipe do Git Bash). Com saida para
+    arquivo: 10,7 a 11,3 s.
+  - Hipotese mais provavel para a rodada do QA: carga de outros agentes. Nao ha como confirmar sem o log.
+  - Nao foi investigado alem disso.
+
+6. PIPELINE (no snapshot com as mudancas; resultados por etapa)
+  importacao       OK   3,1 s
+  estatico         OK   8,1 s
+  runner           OK   9,3 s (17 linhas de ERROR do engine, esperadas: push_error de testes)
+  runner-property  285 testes; 1 falha, ver abaixo. Etapa 275 s.
+  runner-meta      OK   17,8 s; 26 testes passam
+  A falha de runner-property foi artefato do snapshot: o teste test_f2008_saida_bate_com_a_referencia_de_evidencia
+  le ../Docs/QA/EVIDENCE e o snapshot nao tinha Docs/ (0 de 6 arquivos comparados). Com Docs/QA/EVIDENCE
+  copiado do HEAD, o teste passa (6 de 6 arquivos, 15 asserts). O pipeline completo nao foi rodado de novo
+  depois dessa correcao; so esse teste foi rodado.
+  O pipeline no repositorio vivo nao foi rodado: a arvore tem erros de parse de outros agentes.
+  A etapa de propriedades leva 275 s. Nao medi a etapa no HEAD para comparar.
+
+7. REGRESSAO DO TEST-001 (r107)
+  Com o flush de release_and_flush zerado (sabotagem no snapshot, arquivo restaurado depois), os 2 testes
+  de test_r107_historico_no_mundo.gd continuam PASS. Ou seja: a regressao nao pega mais a remocao do flush
+  no codigo atual. Isso confirma o que o proprio arquivo diz sobre o efeito nao reproduzir mais. O teste
+  continua valendo como regressao do isolamento, mas nao como guarda do flush. Risco aceito, a registrar.
+  Meta-testes (--level=meta) no snapshot limpo: 26 de 26 PASS.
+
+8. RISCOS E PROPOSTAS
+  a) Meta de 10 s. Com a saida em lote, a suite roda em 9,3 a 9,8 s no tempo do runner, mas 10 a 11 s de
+     parede (boot e encerramento do Godot somam ~1 s). A meta de 10 s e alcancavel so no tempo interno do
+     runner, com margem pequena. Proposta: fixar a meta como "menos de 10 s no tempo_total_ms do runner e
+     menos de 11 s de parede", ou manter 10 s e reduzir a montagem de cenas (proposta b).
+  b) Montagem de cenas (3,2 s em before_all, 3,0 s de carga). E o maior custo. Os 5 arquivos mais caros
+     montam mundos jogaveis completos. Proposta para os donos desses testes (Level Designer e o agente
+     de integracao): compartilhar a cena por arquivo quando o teste so consulta, ou usar cenas menores.
+     Nao alterei nenhum desses arquivos.
+  c) Paralelismo por processo. Rodei 3 processos (um por nivel: unit, integration, scenarios) em
+     paralelo: wall 9,6 a 10,9 s. O nivel integration sozinho leva ~8 s, entao a divisao por nivel nao
+     ajuda. Uma divisao balanceada por arquivo poderia chegar a ~5 s, mas exige: (1) prefixo de
+     user://test_tmp por processo (TestCase.tmp_dir usa contador estatico, o que colide entre processos);
+     (2) cuidado com o log em user:// (rotacao). Proposta para decisao do Director; nao implementado.
+  d) Pre-carga paralela de scripts (ResourceLoader.load_threaded_request): testado no snapshot, a fase
+     levou 2,3 s, igual a carga em serie. Sem ganho. Descartado.
+  e) Flush: manter. Retirar o flush quebra test_f4008_sandbox_ia.gd. A correcao certa esta no arquivo
+     dono: a before_all deveria usar add_isolated_world() em vez do World3D raiz (proposta para o Level
+     Designer). Nao alterei.
+  f) Guarda do TEST-001 fraca (secao 7). Proposta: reescrever o R107 para falhar quando o flush for no-op,
+     ou aceitar o risco e atualizar TEST-001.
+  g) Atualizar TEST-006 em KNOWN_ISSUES.md com esta decomposicao, quando o Director autorizar (fora do
+     escopo deste card).
+
+9. ARQUIVOS
+  Alterado: game/tests/run_all.gd (126 linhas acrescidas, 5 removidas).
+  Criado: este relatorio.
+  Temporarios (snapshot e logs em pasta de rascunho da sessao) foram removidos ao fim.
+  Nada foi commitado nem enviado (push), nem baixado nada.

@@ -6,6 +6,10 @@ extends SceneTree
 ## Níveis: unit, integration, scenarios, architecture (padrão: os quatro) e meta.
 ## Opções extras, usadas pelos meta-testes: --root=<pasta> substitui as pastas padrão;
 ## --stall-frames=<n> e --wall-ms=<n> trocam os limites do watchdog.
+## Opções de medição (F5-011, fora do padrão; o comportamento padrão não muda):
+##   --profile            imprime a decomposição do custo do runner (tempo por categoria) no fim;
+##   --flush-frames=<n>   troca o número de frames de física do flush entre testes (padrão 2; 0 = sem flush,
+##                        só para experimento: quebra os testes de navegação de f4008_sandbox_ia, ver KNOWN_ISSUES).
 ##
 ## Saída: uma linha por teste (PASS/FAIL, arquivo::teste, tempo em ms) e um resumo.
 ## Código de saída: 0 só com ao menos 1 teste e nenhuma falha; 1 nos demais casos.
@@ -82,6 +86,17 @@ var _active_test: String = ""
 var _active_start_ms: int = 0
 var _seen_progress: int = 0
 var _stall_base_physics: int = 0
+## Opções de medição (ver o cabeçalho). O padrão reproduz o runner de F1-005 a F4-011.
+var _profile: bool = false
+var _flush_frames: int = TestCase.FLUSH_PHYSICS_FRAMES
+## Tempo acumulado (microssegundos) e contagem por categoria de custo, preenchidos só com --profile.
+var _prof_usec: Dictionary = {}
+var _prof_count: Dictionary = {}
+var _prof_flush_frames: int = 0
+## Custo por arquivo (carga, montagem, before_all, after_all, desmontagem), só com --profile.
+var _prof_file_usec: Dictionary = {}
+## Linhas de saída aguardando o fim do arquivo (ver _flush_output).
+var _output_lines: PackedStringArray = PackedStringArray()
 
 
 func _initialize() -> void:
@@ -133,8 +148,10 @@ func _execute() -> void:
 	else:
 		roots.append(_root_override)
 	var files: PackedStringArray = PackedStringArray()
+	var discover_start: int = Time.get_ticks_usec()
 	for root_dir: String in roots:
 		_discover(root_dir, files)
+	_prof_add("descoberta", discover_start)
 	print("Descoberta: %d arquivo(s) de teste em: %s" % [files.size(), ", ".join(PackedStringArray(roots))])
 	for file_path: String in files:
 		await _run_file(file_path)
@@ -163,6 +180,13 @@ func _parse_args() -> bool:
 			_wall_ms = int(arg.trim_prefix("--wall-ms="))
 			if _wall_ms <= 0:
 				_arg_error = "--wall-ms precisa ser positivo"
+				return false
+		elif arg == "--profile":
+			_profile = true
+		elif arg.begins_with("--flush-frames="):
+			_flush_frames = int(arg.trim_prefix("--flush-frames="))
+			if _flush_frames < 0:
+				_arg_error = "--flush-frames nao pode ser negativo"
 				return false
 		else:
 			_arg_error = "argumento desconhecido '%s'" % arg
@@ -203,7 +227,10 @@ func _discover(dir_path: String, out: PackedStringArray) -> void:
 func _run_file(file_path: String) -> void:
 	var display: String = _display_name(file_path)
 	_begin_phase(display, "(carga)", null)
+	var load_start: int = Time.get_ticks_usec()
 	var test_script: GDScript = ResourceLoader.load(file_path, "GDScript", ResourceLoader.CACHE_MODE_REUSE) as GDScript
+	_prof_add("carga_script", load_start)
+	_prof_file(display, load_start)
 	_end_phase()
 	if test_script == null or not test_script.can_instantiate():
 		_add_result(display, "(carga)", false, 0,
@@ -216,24 +243,32 @@ func _run_file(file_path: String) -> void:
 			selected.append(method_name)
 	if selected.is_empty():
 		return
+	var mount_start: int = Time.get_ticks_usec()
 	var instance: TestCase = test_script.new() as TestCase
 	if instance == null:
 		_add_result(display, "(carga)", false, 0,
 			PackedStringArray(["o script nao estende TestCase"]), 0, PackedStringArray())
 		return
 	root.add_child(instance)
+	_prof_add("montagem_arquivo", mount_start)
 
 	_begin_phase(display, "before_all", instance)
 	instance.harness_begin_test("before_all")
 	_capture.begin_window()
+	var hook_start: int = Time.get_ticks_usec()
 	await instance.call("before_all")
+	_prof_add("before_all", hook_start)
+	_prof_file(display, hook_start)
+	var judge_start: int = Time.get_ticks_usec()
 	var file_verdict: ErrorVerdict = _judge_errors(PackedStringArray(), PackedStringArray(), _capture.take_window())
+	_prof_add("juiz_captura", judge_start)
 	var file_failures: PackedStringArray = PackedStringArray(instance.failures)
 	file_failures.append_array(file_verdict.failures)
 	instance.harness_end_test()
 	_end_phase()
 
-	for test_name: String in selected:
+	for index: int in selected.size():
+		var test_name: String = selected[index]
 		var start_ms: int = Time.get_ticks_msec()
 		if not file_failures.is_empty():
 			_add_result(display, test_name, false, 0,
@@ -242,28 +277,44 @@ func _run_file(file_path: String) -> void:
 		_begin_phase(display, test_name, instance)
 		instance.harness_begin_test(test_name)
 		_capture.begin_window()
+		var each_start: int = Time.get_ticks_usec()
 		await instance.call("before_each")
+		_prof_add("before_each", each_start)
+		var body_start: int = Time.get_ticks_usec()
 		await instance.call(test_name)
+		_prof_add("corpo_teste", body_start)
+		var after_each_start: int = Time.get_ticks_usec()
 		await instance.call("after_each")
+		_prof_add("after_each", after_each_start)
+		var verdict_start: int = Time.get_ticks_usec()
 		var verdict: ErrorVerdict = _judge_errors(instance.expected_script_errors, instance.expected_engine_errors, _capture.take_window())
 		var messages: PackedStringArray = PackedStringArray(instance.failures)
 		messages.append_array(verdict.failures)
 		var notes: PackedStringArray = PackedStringArray(instance.notes)
 		notes.append_array(verdict.notes)
 		var asserts: int = instance.assert_count
+		_prof_add("juiz_captura", verdict_start)
+		var harness_end_start: int = Time.get_ticks_usec()
 		instance.harness_end_test()
+		_prof_add("liberacao_teste", harness_end_start)
 		# O watchdog só observa entre frames; um teste que termina entre dois frames também é medido aqui.
 		var test_elapsed_ms: int = Time.get_ticks_msec() - start_ms
 		if test_elapsed_ms > _wall_ms:
 			messages.append("teto de tempo de parede de %d ms excedido (o teste levou %d ms)" % [_wall_ms, test_elapsed_ms])
 		if messages.is_empty() and asserts == 0:
 			messages.append("teste sem nenhum assert: passa sem provar nada (vacuidade precisa de assert explicito, ex.: assert_true(true, 'vacuo: <motivo>'))")
+		var print_start: int = Time.get_ticks_usec()
 		_add_result(display, test_name, messages.is_empty(), Time.get_ticks_msec() - start_ms, messages, asserts, notes)
+		_prof_add("saida", print_start)
 		# R1-07: os nós do teste saem do espaço de física antes do próximo teste.
-		await instance.wait_physics_frames(TestCase.FLUSH_PHYSICS_FRAMES)
+		var flush_start: int = Time.get_ticks_usec()
+		await instance.wait_physics_frames(_flush_frames)
+		_prof_add("flush", flush_start)
+		_prof_flush_frames += _flush_frames
 		_end_phase()
 
 	_begin_phase(display, "after_all", instance)
+	var after_start: int = Time.get_ticks_usec()
 	instance.harness_begin_test("after_all")
 	_capture.begin_window()
 	await instance.call("after_all")
@@ -271,13 +322,34 @@ func _run_file(file_path: String) -> void:
 	var after_failures: PackedStringArray = PackedStringArray(instance.failures)
 	after_failures.append_array(after_verdict.failures)
 	instance.harness_end_test()
+	_prof_add("after_all", after_start)
+	_prof_file(display, after_start)
 	_end_phase()
 	if not after_failures.is_empty():
 		_add_result(display, "(after_all)", false, 0,
 			PackedStringArray(["after_all falhou: " + "; ".join(after_failures)]), 0, PackedStringArray())
 
+	var teardown_start: int = Time.get_ticks_usec()
 	root.remove_child(instance)
 	instance.free()
+	_prof_add("desmontagem_arquivo", teardown_start)
+	_flush_output()
+
+
+## Acumula o custo de uma categoria (só com --profile). start_usec vem de Time.get_ticks_usec().
+func _prof_add(key: String, start_usec: int) -> void:
+	if not _profile:
+		return
+	var elapsed: int = Time.get_ticks_usec() - start_usec
+	_prof_usec[key] = int(_prof_usec.get(key, 0)) + elapsed
+	_prof_count[key] = int(_prof_count.get(key, 0)) + 1
+
+
+## Acumula o custo de um arquivo de teste (carga, before_all, after_all), só com --profile.
+func _prof_file(display: String, start_usec: int) -> void:
+	if not _profile:
+		return
+	_prof_file_usec[display] = int(_prof_file_usec.get(display, 0)) + Time.get_ticks_usec() - start_usec
 
 
 func _begin_phase(file_name: String, test_name: String, instance: TestCase) -> void:
@@ -372,11 +444,57 @@ func _add_result(file_name: String, test_name: String, passed: bool, duration_ms
 	result.notes = notes
 	_results.append(result)
 	var status: String = "PASS" if passed else "FAIL"
-	print("%s  %s::%s  %d ms  (asserts: %d)" % [status, file_name, test_name, duration_ms, asserts])
+	_output_lines.append("%s  %s::%s  %d ms  (asserts: %d)" % [status, file_name, test_name, duration_ms, asserts])
 	for note_text: String in notes:
-		print("      nota: " + note_text)
+		_output_lines.append("      nota: " + note_text)
 	for message: String in messages:
-		print("      - " + message)
+		_output_lines.append("      - " + message)
+
+
+## Emite as linhas acumuladas em um único print. Cada print no console do Windows custa cerca de 1 ms
+## (medido com --profile: 796 linhas, 0,8 s); em lote por arquivo a ordem e o texto são os mesmos.
+func _flush_output() -> void:
+	if _output_lines.is_empty():
+		return
+	print("\n".join(_output_lines))
+	_output_lines.clear()
+
+
+## Decomposição do custo (--profile). As categorias são fatias disjuntas do tempo do runner.
+func _print_profile(elapsed_ms: int) -> void:
+	var test_sum_ms: int = 0
+	for result: RunnerResult in _results:
+		test_sum_ms += result.duration_ms
+	var order: PackedStringArray = PackedStringArray([
+		"descoberta", "carga_script", "montagem_arquivo", "before_all", "before_each", "corpo_teste",
+		"after_each", "after_all", "juiz_captura", "liberacao_teste", "saida", "flush", "desmontagem_arquivo"])
+	print("")
+	print("PERFIL (ms; categorias disjuntas; media = por chamada):")
+	print("  soma de duracao_ms dos testes (before_each + corpo + after_each + juiz + liberacao): %d" % test_sum_ms)
+	var categories_us: int = 0
+	for key: String in order:
+		if not _prof_usec.has(key):
+			continue
+		var us: int = int(_prof_usec[key])
+		var count: int = int(_prof_count.get(key, 0))
+		categories_us += us
+		print("  %-20s %9.1f  x%-5d  media %.3f" % [key, us / 1000.0, count, us / 1000.0 / maxi(count, 1)])
+	print("  soma das categorias: %.1f ms; nao medido (laco do watchdog e outros trechos pequenos): %.1f ms" % [
+		categories_us / 1000.0, elapsed_ms - categories_us / 1000.0])
+	print("  frames de fisica do flush: %d" % _prof_flush_frames)
+	# Os cinco arquivos mais caros em carga + before_all + after_all (o custo fixo por arquivo).
+	var remaining: Dictionary = _prof_file_usec.duplicate()
+	for rank: int in 5:
+		var best_name: String = ""
+		var best_us: int = -1
+		for name_key: String in remaining.keys():
+			if int(remaining[name_key]) > best_us:
+				best_us = int(remaining[name_key])
+				best_name = name_key
+		if best_us < 0:
+			break
+		print("  arquivo mais caro #%d: %s  %.1f ms (carga + before_all + after_all)" % [rank + 1, best_name, best_us / 1000.0])
+		remaining.erase(best_name)
 
 
 func _finish() -> void:
@@ -386,6 +504,7 @@ func _finish() -> void:
 	if _capture != null:
 		OS.remove_logger(_capture)
 		_capture = null
+	_flush_output()
 	var total: int = _results.size()
 	var passed_count: int = 0
 	var failed_names: PackedStringArray = PackedStringArray()
@@ -406,5 +525,7 @@ func _finish() -> void:
 		print("  falhou: " + failed)
 	if total == 0:
 		print("  nenhum teste executado (ver filtro, nivel e pastas)")
+	if _profile:
+		_print_profile(elapsed_ms)
 	print("RESULTADO: %s (codigo de saida %d)" % ["APROVADO" if ok else "REPROVADO", 0 if ok else 1])
 	quit(0 if ok else 1)

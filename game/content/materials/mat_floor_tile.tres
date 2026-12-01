@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://content/textures/external/ambientcg/Tiles142/Tiles142_1K-JPG_NormalGL.jpg" id="3_normal"]
 
 [resource]
+albedo_color = Color(0.80, 0.79, 0.76, 1)
 albedo_texture = ExtResource("1_color")
 roughness_texture = ExtResource("2_rough")
 normal_enabled = true

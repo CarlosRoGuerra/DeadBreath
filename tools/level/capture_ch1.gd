@@ -26,7 +26,7 @@ const SHOTS: Array[String] = [
 const POV_POSITIONS: Array[Vector3] = [
 	Vector3(4.2, 0.0, -8.6),
 	Vector3(3.6, 0.0, -4.4),
-	Vector3(2.0, 0.0, -1.5),
+	Vector3(1.6, 0.0, -0.5),
 ]
 
 var _out_dir: String = ""

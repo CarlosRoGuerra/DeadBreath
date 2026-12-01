@@ -54,6 +54,7 @@ signal inhaler_used()
 @onready var _sample_head: Marker3D = $PerceivableTarget/SampleHead
 @onready var _sample_torso: Marker3D = $PerceivableTarget/SampleTorso
 @onready var _sample_feet: Marker3D = $PerceivableTarget/SampleFeet
+@onready var _hiding: HidingComponent = $HidingComponent
 
 var _bound_world: AcousticWorld = null
 var _context: InteractionContext = null
@@ -88,6 +89,7 @@ func _ready() -> void:
 	_hold.setup(self, _camera)
 	_wire_threat_monitor()
 	_wire_perceivable()
+	_hiding.hidden_changed.connect(_on_hidden_changed)
 	EventBus.player_captured.connect(_on_player_captured)
 	# O AcousticWorld do nível pode entrar na árvore depois do jogador: o registro vai no fim do quadro.
 	_bind_acoustic_world.call_deferred()
@@ -247,6 +249,42 @@ func is_input_locked() -> bool:
 	return _input_locked
 
 
+## Pedido de interação de um esconderijo (Hideable.interact → request_hide): entra se está fora, sai se está dentro.
+## Com a entrada travada (captura), não faz nada.
+func request_hide(spot: Hideable) -> void:
+	if _input_locked or spot == null:
+		return
+	if _hiding.is_hidden():
+		_hiding.exit()
+	else:
+		_hiding.enter(spot)
+
+
+func get_hiding() -> HidingComponent:
+	return _hiding
+
+
+## Entrou ou saiu de um esconderijo (HidingComponent). Entrar: o corpo vai para o ponto escondido, o movimento trava e
+## os sons do corpo são abafados. Sair: o corpo volta ao ponto de aproximação, o movimento destrava. A ocultação vale
+## a partir do próximo tick (_update_perceivable).
+func _on_hidden_changed(is_hidden: bool, spot: Hideable) -> void:
+	if is_hidden:
+		_motor.set_hidden_lock(true)
+		_breath.set_muffle_db(spot.muffle_db)
+		_place_body(spot.get_hide_position())
+	else:
+		_motor.set_hidden_lock(false)
+		_breath.set_muffle_db(0.0)
+		_place_body(spot.get_approach_position())
+
+
+## Move o corpo para `position` (pés no chão) sem velocidade.
+func _place_body(position: Vector3) -> void:
+	global_position = position
+	velocity = Vector3.ZERO
+	_motor.notify_teleported()
+
+
 ## Captura do Observer (EventBus.player_captured): trava a entrada. A tela de captura cuida do fade e do reinício.
 func _on_player_captured(_enemy_id: StringName) -> void:
 	set_input_locked(true)
@@ -270,6 +308,8 @@ func _wire_perceivable() -> void:
 ## Atualiza a postura e a altura dos marcadores de amostra (cabeça, tronco e pés) com a altura dos olhos do tick.
 func _update_perceivable() -> void:
 	_perceivable.set_stance(_motor.get_stance())
+	# Ocultação deste tick: a do esconderijo em que o jogador já estava. Quem acabou de entrar ainda é visto neste tick.
+	_perceivable.set_concealment(_hiding.get_concealment())
 	var eye_height: float = _head.position.y
 	_sample_head.position.y = eye_height
 	_sample_torso.position.y = eye_height * TORSO_HEIGHT_RATIO
@@ -324,7 +364,7 @@ func _build_physiology_inputs() -> PhysiologyInputs:
 	inputs.exertion = _motor.get_exertion()
 	inputs.gait = _motor.get_gait()
 	inputs.threat = _threat_source.sample()
-	inputs.is_hidden = _context.is_hidden
+	inputs.is_hidden = _hiding.is_hidden()
 	inputs.in_safe_zone = false
 	var still_low: bool = inputs.gait == Enums.Gait.IDLE and _motor.get_stance() != Enums.Stance.STAND
 	inputs.is_resting = still_low or inputs.is_hidden

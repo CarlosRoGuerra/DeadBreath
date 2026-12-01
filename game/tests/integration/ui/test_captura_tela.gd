@@ -77,6 +77,7 @@ func test_captura_repetida_durante_o_fade_nao_reinicia_duas_vezes() -> void:
 
 ## BUG-021 (QA F4-011; correção do Director): a pausa congela a captura. Antes a tela rodava em PROCESS_MODE_ALWAYS e o
 ## reinício acontecia no meio da pausa. Agora é pausável: em pausa o fade não anda; despausado, anda.
+## (F5-005b mantém isto: a captura não pausa o mundo; ver CaptureScreen.)
 func test_tela_congela_em_pausa() -> void:
 	var parts: Dictionary = _setup()
 	var screen: CaptureScreen = parts["screen"] as CaptureScreen

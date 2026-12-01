@@ -730,6 +730,20 @@ func is_hidden() -> bool
 - A IA inspeciona por decisão própria, baseada em pistas, nunca por conhecimento da ocupação.
 - Entrar ou sair dentro do campo de visão de um inimigo resulta em descoberta (o VisionSensor vê o jogador antes da ocultação).
 
+**API real da F5-002 e decisão D5-08 (Director):**
+- `Hideable`: `occupy() -> bool`, `vacate()`, `get_hide_position()`, `get_approach_position()`, sinal `discovered(by_enemy_id)`. `interact` chama `actor.request_hide(self)`.
+- `inspect(by_enemy_id)` acha se, e só se, há ocupante e o esconderijo é `inspectable`. A IA nunca lê a ocupação: `HideableInfo` traz só `persist_id` e posição, e o cérebro decide inspecionar pela chance do perfil (AI-06).
+- `HidingComponent`: `get_spot()`, `get_concealment()`, `get_muffle_db()`.
+- `PlayerRoot`: `request_hide(spot)`, `get_hiding()`. `PlayerMotor`: `set_hidden_lock`, `is_hidden_locked`, `get_collision_mask`. `BreathEmitter`: `set_muffle_db`, `get_muffle_db` (todo som do corpo sai com intensidade − abafamento).
+- Escondido: sem integração de movimento nem gravidade e sem colisão (o olhar continua). A ocultação é lida no começo do tick do jogador: quem entra à vista é visto no próprio tick, e a ocultação vale no seguinte.
+- **D5-08, achado no esconderijo:** o esconderijo emite `discovered`, o jogador sai à força junto do inimigo, e a confirmação vem pela visão à queima-roupa nos ticks seguintes (cerca de 1 s). É uma janela curta de fuga. O cérebro não muda: a inspeção só entra como `VisualPercept` (ENM-INV-2).
+- Valores provisórios, a ratificar no playtest do usuário:
+  - guarda-roupa: proteção 1,0, abafamento 6 dB, entrada e saída 55 dB;
+  - debaixo da cama: 0,85, 3 dB, 40 dB;
+  - atrás de móvel: 0,7, 4 dB, 45 dB.
+  
+  Os 40–45 dB ficam abaixo da faixa FURNITURE de 55–70 dB (STEALTH_SYSTEM §2.1, que descreve arrastar móvel): exceção aceita.
+
 ## 10. Inventory (L1/L2) — Gameplay Engineer — Fase 5
 
 ```gdscript
@@ -831,6 +845,16 @@ EnemyController: func get_rng_state() -> int; func set_rng_state(state: int)    
 ```
 
 persist_id vazio ou repetido no escopo: `Log.error` e a entidade fica fora do snapshot (com repetição, nenhuma das duas). O estado do clima do AcousticWorld (relógio, trovão) entra como Saveable na F5-005b.
+
+**API real da F5-005b e decisão D5-09 (Director):**
+- `CheckpointManager`: `reach(checkpoint_id)`, `restore_last() -> bool` (antes `void`), `build_state()`, `begin_capture()`; sinais `checkpoint_saved`, `restore_started`, `restore_finished` e `restore_failed(reason)`.
+- `CheckpointTrigger`: Area3D na camada `trigger` que chama `reach` quando o jogador entra.
+- A `CaptureScreen` executa os 8 passos no lugar do reinício provisório (D4-04).
+- `Door` e `AcousticWorld` (relógio, clima, trovão, próximo id) são Saveables.
+- `EnemyController.reset_to` restaura orientação, olho, alvo do agente e o assentamento do mapa, e rearma a captura (GAME-014).
+- **D5-09, o mundo não pausa na captura:** a restauração (passos 4 a 8) acontece numa única chamada, sem tick de física no meio. O inimigo fica parado na área de captura até o `reset_to`, e pausar faria a sequência andar sob o menu (BUG-021).
+- Snapshot recusado: nada é aplicado, `Log.error`, `restore_failed` e reinício do capítulo; a escolha de UI é da F5-007.
+- Métricas de dificuldade não voltam atrás na recarga.
 
 ## 13. Dificuldade (L1/L2) — AI Engineer — Fase 6
 

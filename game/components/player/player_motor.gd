@@ -69,6 +69,8 @@ var _exertion: float = 0.0
 var _horizontal_speed: float = 0.0
 var _scripted: MotorInput = null
 var _input_locked: bool = false
+## Escondido (F5-002): sem movimento e sem colisão física; o olhar continua. Ver set_hidden_lock.
+var _hidden_lock: bool = false
 var _sprint_multiplier: float = 1.0
 var _sprint_allowed: bool = true
 var _pending_crouch: bool = false
@@ -185,6 +187,13 @@ func step(dt: float) -> void:
 	var move: Vector2 = input.move.limit_length(1.0)
 	var gait: Enums.Gait = _resolve_gait(input, move)
 	_gait = gait
+	if _hidden_lock and not _noclip:
+		# Escondido (F5-002): o corpo não integra movimento nem gravidade (sem a máscara de colisão cairia do piso).
+		# Fica onde o PlayerRoot o colocou; o olhar já foi aplicado acima.
+		_body.velocity = Vector3.ZERO
+		_horizontal_speed = 0.0
+		_exertion = 0.0
+		return
 	if _noclip:
 		_step_noclip(dt, move, gait, cfg)
 		return
@@ -253,6 +262,26 @@ func step(dt: float) -> void:
 
 
 ## Acréscimo da F1-008 (comando de debug): voo sem colisão na direção do olhar. Desliga a máscara de colisão.
+## Escondido (F5-002): trava o movimento e as trocas de postura, e tira a colisão do corpo (o corpo fica dentro do
+## esconderijo sem ser empurrado). O olhar e o corpo continuam detectáveis pelas áreas (captura e sensores). Destravar
+## devolve a máscara de colisão. Sem efeito no noclip (a máscara já é 0).
+func set_hidden_lock(locked: bool) -> void:
+	_hidden_lock = locked
+	if _body != null and not _noclip:
+		_body.collision_mask = 0 if locked else _default_mask
+	if locked:
+		_clear_pending()
+
+
+func is_hidden_locked() -> bool:
+	return _hidden_lock
+
+
+## Máscara de colisão do corpo agora (0 enquanto escondido). Para os testes e a depuração.
+func get_collision_mask() -> int:
+	return _body.collision_mask if _body != null else 0
+
+
 func set_noclip(enabled: bool) -> void:
 	_noclip = enabled
 	if _body != null:
@@ -349,6 +378,12 @@ func _sample_input() -> MotorInput:
 	if _input_locked:
 		_clear_pending()
 		return MotorInput.new()
+	if _hidden_lock:
+		# Escondido: só o olhar passa (a movimentação e as posturas ficam travadas), inclusive com entrada injetada.
+		var hidden_input: MotorInput = MotorInput.new()
+		hidden_input.look_delta = _pending_look
+		_clear_pending()
+		return hidden_input
 	if _scripted != null:
 		return _scripted
 	var input: MotorInput = MotorInput.new()

@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://content/materials/mat_plastic_dark.tres" id="ext_2"]
+[ext_resource type="Material" path="res://content/materials/mat_chrome_worn.tres" id="ext_4"]
+[ext_resource type="Material" path="res://content/materials/mat_paper_photo.tres" id="ext_6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.006, 0.012, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.04, 0.4, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.01, 0.16, 0.12)
+
+[node name="Prop" type="Node3D"]
+
+[node name="Costura_porta" type="MeshInstance3D" parent="."]
+position = Vector3(-0.503, 0.2, 0)
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("ext_2")
+
+[node name="Puxador" type="MeshInstance3D" parent="."]
+position = Vector3(-0.52, 0.45, 0.32)
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("ext_4")
+
+[node name="Foto_cliente" type="MeshInstance3D" parent="."]
+position = Vector3(-0.505, 0.3, 0)
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("ext_6")

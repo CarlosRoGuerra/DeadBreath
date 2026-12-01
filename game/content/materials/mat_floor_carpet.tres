@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://content/textures/external/ambientcg/Carpet016/Carpet016_1K-JPG_AmbientOcclusion.jpg" id="4_ao"]
 
 [resource]
+albedo_color = Color(0.86, 0.83, 0.79, 1)
 albedo_texture = ExtResource("1_color")
 roughness_texture = ExtResource("2_rough")
 normal_enabled = true

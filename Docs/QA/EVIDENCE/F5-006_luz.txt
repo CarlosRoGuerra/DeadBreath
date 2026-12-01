@@ -1,0 +1,24 @@
+F5-006 · Medição de luz por cômodo (após a arte)
+Método: tools/art/capture_f5006.gd com janela (1920x1080, RX 9070 XT, Vulkan). Fração de pixels com luminância > 0,05, amostragem a cada 8 px. Física do jogador congelada na captura; 90 quadros de estabilização por vista.
+
+Medição final (execuções 1 e 2 da configuração final, idênticas):
+
+vista                    | lit_fraction | alvo (LEVEL_DESIGN §5)  | situação
+pov_quarto (salas)       | 0,612        | 55% a 69%               | dentro
+pov_sala                 | 0,583        | 55% a 69%               | dentro
+pov_lavanderia           | 0,245        | 20% a 35%               | dentro
+medicao_corredor         | 0,568        | 55% a 69% (sala)        | dentro
+medicao_cozinha          | 0,632        | 40% a 70% (ART §3.4)    | dentro
+medicao_hall             | 0,649        | 40% a 70% (ART §3.4)    | dentro
+visao_geral (teto oculto)| 0,069        | sem alvo                | -
+planta (teto oculto)     | 0,162        | sem alvo                | -
+
+Antes da arte (F5-001 v0.2, mesma máquina, reproduzido nesta sessão): quarto 63,5%; sala 54,9%; lavanderia 33,7%.
+
+Mudanças de luz (só energias do ch1_terreo.tscn; posições, alcances e sombras iguais):
+- Lamp_sala 0,30 -> 0,36; Lamp_corredor 0,40 -> 0,60; Lamp_cozinha 0,40 -> 0,34;
+- Lamp_hall 0,45 -> 0,20; Lamp_lavanderia 0,25 -> 0,18;
+- Accent_banheiro 0,30 -> 0,12 (sem sombra; atravessava a parede e iluminava o hall); Accent_quintal 0,60 -> 0,10 (sem sombra; idem).
+- Lua_janela_lavanderia sem mudança (2,0).
+
+Variação: a medição sem física congelada e com 20 quadros de estabilização variou até ~30 pontos entre execuções (ex.: hall 50% a 93%). Causa: a física do jogador rodava entre as vistas. Com a física congelada e 90 quadros, as execuções repetem ao décimo. Números desta tabela vêm dessa configuração.

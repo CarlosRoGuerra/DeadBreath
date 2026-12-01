@@ -180,6 +180,9 @@ var _door_links: Array[NavigationLink3D] = []
 var _door_links_ready: bool = false
 var _doors: Dictionary = {}
 var _source_id: StringName = &""
+## F5-005b (determinismo da recarga, GAME-013/018): orientação e pitch de spawn, para reset_to voltar ao estado de carga.
+var _spawn_basis: Basis = Basis.IDENTITY
+var _eye_spawn_rotation: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -189,6 +192,8 @@ func _ready() -> void:
 		Log.error(LOG_CATEGORY, "EnemyController '%s' sem AIProfile; usando o padrão" % [name])
 		profile = AIProfile.new()
 	_source_id = _make_source_id()
+	_spawn_basis = global_transform.basis
+	_eye_spawn_rotation = _eye.rotation
 	_apply_profile()
 	_gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
 	_nav.avoidance_enabled = false
@@ -266,7 +271,12 @@ func reset_to(initial: EnemyInitialState) -> void:
 	_rng.seed = brain_seed
 	_brain = EnemyBrain.new(profile, _rng)
 	_world_query = EnemyWorldQuery.new(self, _nav.get_navigation_map(), _rng)
-	global_position = initial.spawn_position
+	# F5-005b (GAME-013/018): a recarga parte do mesmo estado que a primeira carga: orientação e olho de spawn, agente sem
+	# caminho antigo, mapa sincronizado de novo (o assentamento dos primeiros quadros recomeça).
+	global_transform = Transform3D(_spawn_basis, initial.spawn_position)
+	_eye.rotation = _eye_spawn_rotation
+	_nav.target_position = initial.spawn_position
+	_map_settled_frames = 0
 	velocity = Vector3.ZERO
 	_pending_percepts.clear()
 	# Revisão F4-010, R4-07: sons ouvidos antes do reset não chegam ao cérebro novo.

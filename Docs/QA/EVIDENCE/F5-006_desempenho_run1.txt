@@ -1,0 +1,10 @@
+Medicao F5-006: desempenho do termo do capitulo 1 com janela
+vsync=0 renderer=AMD Radeon RX 9070 XT resolucao=(1920, 1080)
+aquecimento=120 quadros medidos=300 por ponto
+quarto: media=0.663 ms p95=1.010 ms max=1.534 ms n=300 fps_medio=1507.4
+sala: media=0.712 ms p95=0.954 ms max=1.281 ms n=300 fps_medio=1404.3
+lavanderia: media=0.728 ms p95=0.942 ms max=1.381 ms n=300 fps_medio=1373.7
+corredor: media=0.663 ms p95=0.753 ms max=1.107 ms n=300 fps_medio=1508.7
+cozinha: media=0.593 ms p95=0.834 ms max=1.114 ms n=300 fps_medio=1685.6
+hall: media=0.755 ms p95=0.918 ms max=1.332 ms n=300 fps_medio=1324.3
+TOTAL: media=0.686 ms p95=0.935 ms max=1.534 ms n=1800 fps_medio=1458.2

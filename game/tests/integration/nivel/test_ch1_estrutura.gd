@@ -30,7 +30,7 @@ const EXPECTED_PICKUP_COUNT: int = 7
 const EXPECTED_TRIGGER_COUNT: int = 7
 const EXPECTED_HIDEABLE_COUNT: int = 3
 const EXPECTED_CLUE_COUNT: int = 4
-const EXPECTED_LIGHT_COUNT: int = 9
+const EXPECTED_LIGHT_COUNT: int = 10
 
 ## Cômodo -> [piso de ruído em dB, barramento de reverb] (DATA 2.3, mesma convenção da sandbox).
 const ROOM_ACOUSTIC: Dictionary = {
@@ -304,10 +304,21 @@ func test_luz_regras_de_art_direction_3() -> void:
 	var shadows_by_room: Dictionary = {}
 	var lights_by_room: Dictionary = {}
 	for node: Node in _level.get_node("Lights").get_children():
-		var light: OmniLight3D = node as OmniLight3D
+		var light: Light3D = node as Light3D
 		if light == null:
 			continue
 		omni_count += 1
+		if light.name == &"Lua_janela_lavanderia":
+			# Luz de lua: a fonte fica fora da casa (pela janela) e o alvo cai no piso da lavanderia.
+			assert_eq(_room_containing(light.global_position), &"", "a luz de lua vem de fora da casa")
+			var spot: SpotLight3D = light as SpotLight3D
+			var reach: float = light.global_position.distance_to(Vector3(2.75, 0.0, -1.0))
+			var target: Vector3 = light.global_position + (-light.global_transform.basis.z) * reach
+			assert_eq(_room_containing(Vector3(target.x, 0.5, target.z)), &"lavanderia", "o alvo da luz de lua está no piso da lavanderia")
+			assert_true(spot != null and spot.shadow_enabled, "a luz de lua tem sombra (a parede bloqueia o resto)")
+			lights_by_room[&"lavanderia"] = int(lights_by_room.get(&"lavanderia", 0)) + 1
+			shadows_by_room[&"lavanderia"] = int(shadows_by_room.get(&"lavanderia", 0)) + 1
+			continue
 		var room_id: StringName = _room_containing(light.global_position)
 		assert_true(room_id != &"", "%s está dentro de um cômodo" % light.name)
 		lights_by_room[room_id] = int(lights_by_room.get(room_id, 0)) + 1
@@ -316,7 +327,7 @@ func test_luz_regras_de_art_direction_3() -> void:
 		else:
 			no_shadow += 1
 		assert_true(light.light_energy > 0.0, "%s tem energia positiva" % light.name)
-	assert_eq(omni_count, EXPECTED_LIGHT_COUNT, "nove luzes, uma por cômodo")
+	assert_eq(omni_count, EXPECTED_LIGHT_COUNT, "dez luzes: nove por cômodo e a luz de lua da janela da lavanderia")
 	assert_true(no_shadow <= NO_SHADOW_TOTAL_MAX, "luzes sem sombra no máximo %d (%d)" % [NO_SHADOW_TOTAL_MAX, no_shadow])
 	for room_id: StringName in ROOM_ACOUSTIC.keys():
 		assert_true(int(lights_by_room.get(room_id, 0)) >= 1, "o cômodo %s tem uma luz" % room_id)

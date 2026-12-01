@@ -1,0 +1,88 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://components/world/hideable.gd" id="1_hide"]
+[ext_resource type="Script" path="res://components/acoustics/noise_emitter.gd" id="2_noise"]
+
+[sub_resource type="StandardMaterial3D" id="Material_wood"]
+albedo_color = Color(0.36, 0.26, 0.18, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_0"]
+size = Vector3(1.6, 0.08, 2.0)
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Material_wood")
+size = Vector3(1.6, 0.08, 2.0)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(1.6, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Material_wood")
+size = Vector3(1.6, 0.6, 0.04)
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(0.04, 0.6, 2.0)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Material_wood")
+size = Vector3(0.04, 0.6, 2.0)
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(0.04, 0.6, 2.0)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Material_wood")
+size = Vector3(0.04, 0.6, 2.0)
+
+[node name="Hideable" type="Node3D"]
+script = ExtResource("1_hide")
+persist_id = &"hide_under_bed"
+hide_type = &"under_bed"
+visual_protection = 0.85
+enter_noise_db = 40.0
+exit_noise_db = 40.0
+muffle_db = 3.0
+
+[node name="Walls" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="SlabCollision" type="CollisionShape3D" parent="Walls"]
+shape = SubResource("Shape_0")
+position = Vector3(0.0, 0.6, -1.0)
+
+[node name="BackPanelCollision" type="CollisionShape3D" parent="Walls"]
+shape = SubResource("Shape_1")
+position = Vector3(0.0, 0.3, -1.96)
+
+[node name="LeftPanelCollision" type="CollisionShape3D" parent="Walls"]
+shape = SubResource("Shape_2")
+position = Vector3(-0.78, 0.3, -1.0)
+
+[node name="RightPanelCollision" type="CollisionShape3D" parent="Walls"]
+shape = SubResource("Shape_3")
+position = Vector3(0.78, 0.3, -1.0)
+
+[node name="SlabMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_0")
+position = Vector3(0.0, 0.6, -1.0)
+
+[node name="BackPanelMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_1")
+position = Vector3(0.0, 0.3, -1.96)
+
+[node name="LeftPanelMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_2")
+position = Vector3(-0.78, 0.3, -1.0)
+
+[node name="RightPanelMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_3")
+position = Vector3(0.78, 0.3, -1.0)
+
+[node name="HidePoint" type="Marker3D" parent="."]
+position = Vector3(0.0, 0.0, -1.0)
+
+[node name="NoiseEmitter" type="Node3D" parent="."]
+script = ExtResource("2_noise")
+source_id = &"player_hideable"

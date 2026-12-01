@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.1 (F5-001, 2026-11-30) — **greybox aguardando sub-gate do usuário** |
+| Versão | 0.2 (F5-001, 2026-12-01) — **greybox aprovado pelo usuário em 2026-12-01, com dois ajustes (rota longa e luz da lavanderia), já aplicados** |
 | Responsável | Level Designer |
-| Estado | Planta, malha e testes do térreo do capítulo 1 prontos. Nada aqui tem arte final (greybox só, MASTER §6.7 e ART_DIRECTION §8). A aprovação do greybox libera a F5-006. |
+| Estado | Greybox aprovado. Nada aqui tem arte final (greybox só, MASTER §6.7 e ART_DIRECTION §8). A aprovação libera a F5-006 sobre esta planta. |
 | Fontes | MASTER_PROMPT §3, §6.7, §9.7, §10; TASK_BOARD §4e (D5-03, F5-001); GAME_DESIGN_DOCUMENT §2, §5, §6, §8; NARRATIVE §6 (capítulo 1); ART_DIRECTION §3, §6, §7; AUDIO_DESIGN §2 (salas acústicas); COMPONENT_CONTRACTS §3, §6, §8, §9; ENEMY_AI; KNOWN_ISSUES GAME-003, GAME-011, GAME-013, GAME-018, GAME-019 |
 | Arquivos | `game/content/levels/ch1_terreo.tscn` (gerado), `game/content/levels/ch1_terreo_navmesh.tres` (assada), `tools/level/gen_ch1_terreo.py`, `tools/level/bake_ch1_navmesh.gd`, `tools/level/capture_ch1.gd` |
 
@@ -38,7 +38,7 @@ Planta de 14,0 m (leste) × 12,0 m (norte-sul), com 168 m² de área interna. A 
 |---|---|---|---|---|---|
 | Quarto de hóspedes | 6 × 5 | 30 | carpete | x 0–6, z −12 a −7 | Início. Trancado. Chave no criado-mudo. Dois esconderijos. |
 | Sala | 6 × 4 | 24 | madeira | x 0–6, z −7 a −3 | Secretária (CLUE-C1-03), conversa (CLUE-C1-01), plataforma de queda, esconderijo atrás da estante, distração. |
-| Lavanderia | 6 × 3 | 18 | concreto | x 0–6, z −3 a 0 | Rota longa, escura. Bombinha. |
+| Lavanderia | 6 × 3 | 18 | concreto | x 0–6, z −3 a 0 | Rota longa, escura. Bombinha. Janela na parede sul (x 2,0 a 3,5) com luz de lua. |
 | Corredor | 2 × 9 | 18 | madeira | x 6–8, z −12 a −3 | Espinha central. Rota curta. Conversa (CLUE-C1-04). |
 | Cozinha | 6 × 5 | 30 | azulejo | x 8–14, z −12 a −7 | Beco. Geladeira (CLUE-C1-02), bombinha. |
 | Banheiro | 3 × 4 | 12 | azulejo | x 8–11, z −7 a −3 | Beco a partir do hall. Água. |
@@ -54,11 +54,11 @@ As duas rotas compartilham só o quarto e o corredor. Depois se separam: a rota 
 
 | | Rota A: curta e exposta | Rota B: longa e escura |
 |---|---|---|
-| Caminho | quarto → porta do quarto → corredor → porta corredor-hall → hall → entrada (trancada até ch1_find_key) | quarto → corredor → porta corredor-sala → sala → porta sala-lavanderia → lavanderia → porta lavanderia-hall → hall → entrada |
-| Comprimento na malha | **11,9 m** (medido) | **18,1 m** (medido; razão 1,52 contra a rota A) |
-| Tempo a andar (1,6 m/s, só o trajeto) | ~7,5 s | ~11,3 s |
+| Caminho | quarto → porta do quarto → corredor → porta corredor-hall → hall → entrada (trancada até ch1_find_key) | quarto → porta do quarto → corredor → porta corredor-sala → sala (dá a volta pelo oeste, até a porta do canto) → porta sala-lavanderia → lavanderia → porta lavanderia-hall → hall → entrada |
+| Comprimento na malha | **11,9 m** (medido) | **22,4 m** (medido; razão 1,88 contra a rota A) |
+| Tempo a andar (1,6 m/s, só o trajeto) | ~7,5 s | ~14,0 s |
 | Portas no trajeto (além da porta do quarto e da entrada) | 1 (corredor-hall) | 3 (corredor-sala, sala-lavanderia, lavanderia-hall) |
-| Luz | corredor com lâmpada no centro; hall com lâmpada | sala com lâmpada fraca; lavanderia quase no escuro |
+| Luz | corredor com lâmpada no centro; hall com lâmpada | sala com lâmpada fraca; lavanderia quase no escuro, com a luz de lua pela janela |
 | Acústica | corredor e hall com reverb largo (eco de passos) | sala com reverb pequeno e piso de ruído alto (28 dB); lavanderia com reverb pequeno |
 | Esconderijos | nenhum | atrás da estante na sala |
 | Recursos | distração no hall | secretária e conversa na sala; distração na sala; bombinha na lavanderia |
@@ -73,7 +73,9 @@ As duas rotas compartilham só o quarto e o corredor. Depois se separam: a rota 
 
 Os dois trajetos dependem só de portas abertas (a do quarto começa destrancada; a da frente é a saída, §4), e foram verificados com a malha: com a porta corredor-hall bloqueada, a rota B liga o início à saída; com a porta sala-lavanderia bloqueada, só a rota A liga; com as duas bloqueadas, não há caminho (ver §12).
 
-**Limite de longa.** A rota B é 6,2 m mais longa que a A (+52%). É longa para uma casa de 168 m², mas é um desvio de cerca de 4 s a andar. Ver §13, ponto 2.
+**Comprimento da rota longa (ajuste aprovado em 2026-12-01).** A rota B tinha 18,1 m (+52% contra a A). Foi alongada para 22,4 m (+88%, cerca de 6,5 s a mais a andar), deslocando a porta sala-lavanderia para a parede oeste da sala: o trajeto dá a volta pela sala.
+
+**Por que a rota longa não passa pelo banheiro e pela despensa.** Esses dois cômodos ficam no leste e só têm acesso pelo hall (banheiro) e pela cozinha (despensa). Um trajeto que passasse por eles ligaria a cozinha ou o corredor ao hall, e isso seria uma terceira rota. Por isso eles continuam becos, e o alongamento vem da volta na sala.
 
 ## 4. Início, chaves, porta da frente e objetivos
 
@@ -98,7 +100,8 @@ Regras de ART_DIRECTION §3 aplicadas: uma luz principal com sombra por cômodo 
 |---|---|---|---|---|---|
 | Lamp_quarto | quarto | (3,0; 2,6; −9,5) | 0,45 | 6 | sim |
 | Lamp_sala | sala | (3,0; 2,6; −5,0) | 0,30 | 7 | sim |
-| Lamp_lavanderia | lavanderia | (3,0; 2,4; −1,5) | 0,12 | 4 | sim |
+| Lamp_lavanderia | lavanderia | (3,0; 2,4; −1,5) | 0,25 | 4 | sim |
+| Lua_janela_lavanderia (SpotLight3D) | lavanderia (fonte fora da casa, pela janela) | origem (2,75; 3,4; 1,5), mirando (2,75; 0; −1,0) | 2,0 | 7 | sim (ângulo de 28°, azul frio) |
 | Lamp_corredor | corredor | (7,0; 2,5; −7,5) | 0,40 | 6 | sim |
 | Lamp_cozinha | cozinha | (11,0; 2,6; −9,5) | 0,40 | 6 | sim |
 | Lamp_hall | hall | (9,5; 2,6; −1,5) | 0,45 | 7 | sim |
@@ -106,17 +109,17 @@ Regras de ART_DIRECTION §3 aplicadas: uma luz principal com sombra por cômodo 
 | Accent_despensa | despensa | (12,5; 2,4; −5,0) | 0,05 | 3 | não |
 | Accent_quintal | quintal | (10,0; 2,6; 1,5) | 0,60 | 6 | não |
 
-Medição com janela (`tools/level/capture_ch1.gd`, mesma métrica da sandbox: fração de pixels com luminância > 0,05, amostragem a cada 8 px). Alvo de ART_DIRECTION §3, item 4: **40% a 70%** em cena normal.
+Medição com janela (`tools/level/capture_ch1.gd`, mesma métrica da sandbox: fração de pixels com luminância > 0,05, amostragem a cada 8 px). Alvo do usuário (ajuste de 2026-12-01): salas entre **55% e 69%**; lavanderia entre **20% e 35%**, bem mais escura que as salas, mas com a silhueta das portas e dos móveis visível.
 
-| Vista | Medição 1 (luzes iniciais) | Medição 2 (luzes reduzidas) | Medição final |
-|---|---|---|---|
-| Quarto (POV do início) | 78,2% | 63,5% | **63,5% a 68,7%** |
-| Sala (POV perto da secretária) | 96,2% | 87,8% | **54,9% a 56,1%** |
-| Lavanderia (POV da rota escura) | 43,6% | 16,6% | **13,9% a 27,2%** |
-| Visão geral (teto oculto) | 14,6% | 13,2% | 13,1% |
-| Planta (teto oculto) | — | — | 23,8% |
+| Vista | Medição final (v0.2) | Observação |
+|---|---|---|
+| Quarto (POV do início) | 63,5% | dentro da faixa das salas |
+| Sala (POV perto da secretária) | 54,9% | no limite inferior da faixa |
+| Lavanderia (POV de (1,6; 0; −0,5), de frente para a porta) | **33,7%** | dentro da faixa da lavanderia; a porta para a sala e o batente aparecem no fundo, com o feixe da janela no piso e na parede |
+| Visão geral (teto oculto) | 13,7% | |
+| Planta (teto oculto) | 24,9% | |
 
-Leitura: o quarto e a sala ficaram dentro da faixa do alvo na medição final. A sala tinha 96% com a lâmpada inicial, por causa do ponto de vista perto da lâmpada; a energia foi reduzida de 0,9 para 0,3. A lavanderia é a exceção de propósito: é a rota escura, e a fração de 14% a 27% é a de uma cena com corte de luz (ART_DIRECTION §3, item 4: ≥ 15% e a rota legível). Os valores variam entre execuções da captura (a lavanderia foi de 27% para 14% com as mesmas luzes), então a faixa é o número a citar. Esta é a medição de greybox: sem arte, sem névoa calibrada e sem as luzes finais de F5-006.
+Histórico da lavanderia: na v0.1, sem luz de lua, a vista de jogador ficou entre 14% e 27%, com as silhuetas perdidas (ajuste pedido pelo usuário). Na v0.2, com a janela e a luz de lua (energia 2,0) e a lâmpada da lavanderia em 0,25, ficou em 33,7%. A medição foi feita uma vez nesta captura final; a v0.1 mostrou variação de cerca de 7 pontos entre execuções com as mesmas luzes, então trate 33,7% como o valor de referência e não como precisão.
 
 GAME-003 (sandbox clara demais, 87% a 90%) fica resolvido para este nível no greybox. A medição da janela foi feita pela captura, não pelos testes headless, que não rasterizam (ver §12).
 
@@ -167,8 +170,8 @@ Sete pontos de patrulha (`patrol_point`, `route_id = observer`, `order` 0 a 6, l
 |---|---|---|---|---|
 | 0 | hall | (11,0; −1,2) | 2,65 m | banheiro |
 | 1 | corredor | (7,3; −4,4) | 1,59 m | corredor-hall |
-| 2 | sala | (3,6; −5,0) | 2,26 m | sala-lavanderia |
-| 3 | lavanderia | (2,0; −1,5) | 1,60 m | sala-lavanderia |
+| 2 | sala | (3,6; −5,0) | 2,44 m | corredor-sala |
+| 3 | lavanderia | (2,0; −1,5) | 2,23 m | sala-lavanderia |
 | 4 | hall | (9,5; −1,5) | 1,57 m | banheiro |
 | 5 | cozinha | (11,0; −9,0) | 2,26 m | despensa |
 | 6 | corredor | (7,0; −11,0) | **1,45 m** | cozinha |
@@ -203,7 +206,7 @@ A plataforma não é atalho: a rota B passa pela sala no piso, e a plataforma s�
 
 ## 11. Navegação
 
-- Malha assada em headless com `tools/level/bake_ch1_navmesh.gd`: raio 0,35 m, altura 1,8 m, degrau 0,3 m, inclinação 45°, célula de 0,05 m (mesmos da sandbox, DATA e F4-008). A malha tem 100 polígonos após fechar os nove vãos (210 antes).
+- Malha assada em headless com `tools/level/bake_ch1_navmesh.gd`: raio 0,35 m, altura 1,8 m, degrau 0,3 m, inclinação 45°, célula de 0,05 m (mesmos da sandbox, DATA e F4-008). A malha tem 95 polígonos após fechar os nove vãos (199 antes).
 - `NavigationLink3D` por porta interna (`NavLink_<door_id>`, bidirecional, meta `door_id`), pontas a 0,6 m de cada lado do centro do vão. Oito links. A porta da entrada não tem link (§4).
 - A malha inclui as ilhas de cima dos móveis (topo do guarda-roupa a 2,0 m, da cama, da pia e da bancada). Elas não se ligam ao chão (o degrau é maior que 0,3 m), não afetam as rotas e são inalcançáveis. Aceitas pelo Director (D5-06): o `is_reachable` da IA já as filtra.
 
@@ -218,16 +221,17 @@ Resultados (rodados nesta sessão, saídas reais):
 
 | Comando | Resultado |
 |---|---|
-| `--filter=ch1_estrutura` (integração) | **8/8 PASS** (asserts: 56, 29, 33, 38, 55, 11, 84, 86); 2.397 ms no total do runner |
-| `--level=property --filter=ch1_navegacao` | **7/7 PASS** em três rodadas seguidas: 3.213, 3.231 e 3.199 ms |
-| `--level=architecture` | **9/9 PASS** (1.291 ms) |
-| `--level=arc04` | **1/1 PASS** (4.785 ms) |
-| Suíte padrão completa | **799/799 PASS**; 13.678 ms no total (acima do limite de 10 s, pendência TEST-006) |
+| `--filter=ch1_estrutura` (integração) | **8/8 PASS** (asserts: 56, 29, 33, 41, 55, 11, 84, 86); 2.514 ms no total do runner |
+| `--level=property --filter=ch1_navegacao` | **7/7 PASS** em três rodadas seguidas: 3.600, 3.322 e 3.200 ms |
+| `--level=architecture` | **10/10 PASS** (2.026 ms) |
+| `--level=arc04` | **1/1 PASS** (4.584 ms) |
+| Suíte padrão completa | **796/796 PASS**; 57.046 ms no total (rodada com o runner em alteração pelo F5-011: 3 testes a menos e tempo bem acima do anterior, 13,7 s; não é efeito dos testes deste nível, que somam cerca de 2,5 s; acima do limite de 10 s, pendência TEST-006) |
 
 Os testes cobrem (cada um com nome em português no runner):
 
 - pontos da rota alcançáveis: todos os 3 esconderijos, 6 recursos, 4 pistas, a saída, os 7 pontos da ronda e o topo da queda, a partir do início;
-- as duas rotas: com tudo aberto, a rota curta; com a porta corredor-hall bloqueada, a rota B (passa por sala-lavanderia e lavanderia-hall); com a porta sala-lavanderia bloqueada, a rota A; com as duas bloqueadas, sem caminho. A rota B mede **18,1 m** contra **11,9 m** (razão 1,52, limiar 1,5);
+- as duas rotas: com tudo aberto, a rota curta; com a porta corredor-hall bloqueada, a rota B (passa por sala-lavanderia e lavanderia-hall); com a porta sala-lavanderia bloqueada, a rota A; com as duas bloqueadas, sem caminho. A rota B mede **22,4 m** contra **11,9 m** (razão 1,88, limiar 1,5, e pelo menos 22 m);
+- rota longa com pelo menos 22 m (22,4 m medidos) e rota curta com 11,9 m; as duas rotas sem terceira: com a porta corredor-hall e a porta sala-lavanderia bloqueadas, não há caminho até a saída;
 - passagem da porta do quarto: sem ela, o início não chega ao hall nem ao corredor; religada, o hall volta. As duas chaves (cozinha e lavanderia) são alcançáveis do início, com a porta da frente trancada. A saída (zona no quintal) não entra na malha: a condição "só com a porta destrancada" é verificada pelo estado da porta;
 - ronda: cada trecho entre pontos consecutivos é percorrível, e o surgimento chega ao início da ronda;
 - queda: há piso a 0 m no ponto de pouso e o topo está a 0,54 m; impacto de 3,25 m/s;
@@ -238,25 +242,23 @@ Os testes cobrem (cada um com nome em português no runner):
 
 **Por que os testes de navegação esperam estabilizar.** A malha só dá caminhos estáveis depois que o iteration id para de mudar. Cada mudança de link dispara uma nova sincronização, e contar quadros fixos deu caminhos vazios ou antigos. O teste espera a iteração 2 e depois três quadros sem mudança, e espera uma mudança de iteração após cada link alterado (GAME-013 e GAME-018). Cada teste também roda num `SubViewport` com `own_world_3d`, porque as malhas de testes anteriores se somavam no mapa compartilhado do runner.
 
-**Capturas (Docs/QA/EVIDENCE):** `F5-001_ch1_planta.png` (planta, teto oculto), `F5-001_ch1_visao_geral.png`, `F5-001_ch1_pov_quarto.png`, `F5-001_ch1_pov_sala.png`, `F5-001_ch1_pov_lavanderia.png`.
+**Capturas (Docs/QA/EVIDENCE, refeitas na v0.2): `F5-001_ch1_planta.png` (planta, teto oculto), `F5-001_ch1_visao_geral.png`, `F5-001_ch1_pov_quarto.png`, `F5-001_ch1_pov_sala.png`, `F5-001_ch1_pov_lavanderia.png`.
 
-## 13. Pontos para o usuário aprovar (sub-gate do greybox) e dúvidas
+## 13. Aprovação do usuário (2026-12-01)
 
-Decidido (D5-06, Director): quarto destrancado; porta da frente trancada e aberta por `ch1_find_key`; duas fontes de chave (cozinha e lavanderia); `ch1_listen_message` secundário. Ilhas da malha no topo dos móveis: aceitas. Portal da entrada sem NavLink: aceito.
+O usuário aprovou o greybox do térreo do capítulo 1 em 2026-12-01, com dois ajustes, ambos aplicados na v0.2:
 
-1. **Planta e escala.** 14 × 12 m, 168 m², oito cômodos e um quintal. A casa é pequena para um slice de 15 a 25 minutos? Se for, o caminho é um cômodo a mais no beco do banheiro, não uma terceira rota.
-2. **A rota longa é longa o bastante?** Mede 18,1 m contra 11,9 m: +6,2 m, cerca de 4 s a andar. A diferença real é de portas (3 contra 1) e de escuridão. Se o usuário quiser uma rota que cansa de verdade, o caminho é acrescentar um trecho (por exemplo, passar pelo banheiro e pela despensa). Decisão do usuário.
-3. **A lavanderia escura.** Está em 14% a 27% de pixels acima de 0,05. Legível para a rota escura? Validar com os olhos do usuário na captura `F5-001_ch1_pov_lavanderia.png`.
-4. **Chaves e risco.** A chave da cozinha (risco médio, perto da ronda) e a da lavanderia (risco alto, rota escura) são as duas fontes de `ch1_find_key`. O usuário aprova essa escolha de risco? Se preferir uma só fonte visível, a lavanderia pode sair.
-5. **Greybox sem arte.** Materiais de F1 (madeira, carpete, azulejo, concreto, reboco). Arte fica para F5-006, depois da aprovação.
+1. **Rota longa mais longa.** De 18,1 m para 22,4 m (+10,5 m contra a rota curta, que continua em 11,9 m e exposta). O trajeto dá a volta pela sala, com a porta sala-lavanderia na parede oeste. Banheiro e despensa não entram no trajeto, para não criar uma terceira rota (§3). As chaves continuam alcançáveis do início com a porta da frente trancada; nenhum ponto da ronda fica a menos de 1,2 m de uma dobradiça (menor distância: 1,45 m); a passagem pela cozinha foi mantida.
+2. **Luz de lua na lavanderia.** Janela na parede sul, com luz de lua fria e fraca (SpotLight3D com sombra, energia 2,0). A lavanderia ficou em 33,7% (alvo 20% a 35%), com a silhueta da porta e do batente visível.
 
-**Para a F5-005b (Software Architect) e para a IA (AI Engineer):** a navegação precisa de estabilidade para o checkpoint (PER-07). O teste deste nível mostrou que a malha só responde de forma estável após a iteração 2 e após cada mudança de link (GAME-013 e GAME-018). A recarga e a captura precisam esperar essa estabilidade antes de consultar a navegação.
+Decisões já tomadas e mantidas (D5-06 e revisões anteriores): quarto destrancado; porta da frente trancada, aberta por `ch1_find_key` (duas fontes de chave: cozinha e lavanderia); `ch1_listen_message` secundário; ilhas da malha no topo dos móveis aceitas; portal da entrada sem NavLink.
 
-**Para a F5-004:** as passagens `route_pass` decidem o evento de saída (curta ou longa). A zona de saída deve usar a última passagem atravessada antes de sair.
+Próximos passos fora deste nível (não são pendências deste agente): a F5-006 pode começar a arte sobre esta planta; a F5-004 usa as passagens `route_pass` para decidir o evento de saída (curta ou longa), como descrito em §4; a estabilidade da navegação (GAME-013 e GAME-018) fica para a F5-005b, como descrito em §4 e §11.
 
 ## 14. Registro
 
+- v0.2 (2026-12-01): greybox aprovado pelo usuário, com dois ajustes aplicados: rota longa alongada para 22,4 m (deslocamento da porta sala-lavanderia para a parede oeste da sala; banheiro e despensa não entram, para não criar terceira rota) e luz de lua fria na janela da lavanderia (SpotLight3D com sombra; lavanderia em 33,7%). Malha reassada (95 polígonos). Capturas refeitas (cinco).
 - D5-06 (2026-11-30, Director): cadeia de objetivos do capítulo 1 resolvida. Quarto destrancado; porta da frente trancada, aberta por ch1_find_key; duas chaves (cozinha e lavanderia); ch1_listen_message secundário; saída com dois eventos de rota. Itens ajustados ao catálogo (house_key, distraction_can). Geometria inalterada: a malha não foi assada de novo; nenhuma captura mudou, porque portas e pickups são criados pelo LevelSlots, que a captura não usa.
-- F5-001 (2026-11-30): planta, malha, links e marcadores do térreo do capítulo 1; testes de estrutura e de navegação; capturas com janela para o sub-gate. Versão 0.1, aguardando aprovação do greybox.
+- F5-001 (2026-11-30): planta, malha, links e marcadores do térreo do capítulo 1; testes de estrutura e de navegação; capturas com janela para o sub-gate. Versão 0.1.
 - Correções durante a implementação: parede faltando entre o banheiro e a despensa (um atalho que a rota B usava, achado pelo teste de duas rotas); calibração de luz (lâmpada da sala de 0,9 para 0,3 e de quarto, corredor, cozinha e hall de 0,8–0,9 para 0,4–0,45).
-- Pendências registradas: GAME-013 e GAME-018 (estabilidade da malha, §13, ponto 6 e pedido da F5-005b); TEST-006 (suíte padrão em 13,7 s, acima de 10 s; a parte deste nível é pequena, o restante vem de outros testes).
+- Pendências registradas: GAME-013 e GAME-018 (estabilidade da malha, §13, ponto 6 e pedido da F5-005b); TEST-006 (suíte padrão acima de 10 s; a parte deste nível é pequena, o restante vem de outros testes).

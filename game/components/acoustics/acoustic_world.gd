@@ -21,6 +21,7 @@ signal noise_resolved_for_player(event: NoiseEvent, result: PropagationResult)
 signal thunder_started(duration_s: float)
 
 const GROUP: StringName = &"acoustic_world"
+const SAVEABLE_GROUP: StringName = &"saveable"
 const PROCESS_PRIORITY: int = -60
 const LOG_CATEGORY: StringName = &"acoustics"
 const CONFIG_PATH: String = "res://content/data/acoustics/acoustic_config.tres"
@@ -53,6 +54,8 @@ const NEAR_MARGIN_DB: float = 10.0
 ## Semente do RNG próprio da acústica (estimativa de posição dos HeardNoise, F4-002). Separado do RNG do clima: o
 ## snapshot da F5 guarda cada um em rng_states (DATA §6).
 @export var acoustics_seed: int = 1
+## Papel Saveable (F5-005b, COMPONENT_CONTRACTS §12): relógio, clima, trovão e legendas. Os RNG saem por get_rng_states.
+@export var persist_id: StringName = &"acoustic_world"
 
 var _queue: Array[NoiseEvent] = []
 var _ear: Node3D = null
@@ -75,6 +78,7 @@ var _subtitle_last_s: Dictionary = {}
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	add_to_group(SAVEABLE_GROUP)
 	process_physics_priority = PROCESS_PRIORITY
 	_weather_rng.seed = weather_seed
 	_acoustics_rng.seed = acoustics_seed
@@ -82,6 +86,30 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	advance(delta)
+
+
+## Papel Saveable (F5-005b): relógio, trovão, clima do piso, id dos eventos e cooldown das legendas. A fila de sons
+## pendentes não entra: o CheckpointManager a resolve (flush) antes de gravar, e o carregamento a descarta.
+func save_state() -> Dictionary:
+	return {
+		"clock_s": _clock_s,
+		"next_id": _next_id,
+		"weather_offset_db": _weather_offset_db,
+		"thunder_remaining_s": _thunder_remaining_s,
+		"next_thunder_in_s": _next_thunder_in_s,
+		"subtitle_last_s": _subtitle_last_s.duplicate(),
+	}
+
+
+func load_state(data: Dictionary) -> void:
+	_queue.clear()
+	_clock_s = float(data.get("clock_s", _clock_s))
+	_next_id = int(data.get("next_id", _next_id))
+	_thunder_remaining_s = maxf(0.0, float(data.get("thunder_remaining_s", 0.0)))
+	_next_thunder_in_s = float(data.get("next_thunder_in_s", -1.0))
+	var subtitles: Variant = data.get("subtitle_last_s", {})
+	_subtitle_last_s = (subtitles as Dictionary).duplicate() if subtitles is Dictionary else {}
+	_set_weather_offset(float(data.get("weather_offset_db", 0.0)))
 
 
 ## Estado dos RNG do mundo acústico para o snapshot (F5-005a, D5-02; pendência da F4-002): clima e posição estimada.

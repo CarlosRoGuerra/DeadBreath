@@ -4,8 +4,9 @@ extends Node3D
 ## Componente-filho do jogador, no grupo "perceivable". Expõe os pontos de amostra (cabeça, tronco e pés, em coordenadas
 ## globais), a exposição à luz, o fator de postura e a ocultação. Os dados vêm de componentes irmãos, ligados por
 ## injeção (set_light_probe, set_stance, set_concealment); este arquivo não conhece o nó do dono (ARC-01).
-## Ocultação: 0 até a F5 (esconderijos).
-## Autor: AI Engineer (F4-001).
+## Ocultação (F5-002): o PlayerRoot a define com a proteção do esconderijo (HidingComponent.get_concealment), no começo
+## do tick. Fora de esconderijo, 0. O VisionSensor a aplica como (1 − concealment) na visibilidade.
+## Autor: AI Engineer (F4-001); ocultação ligada pelo Gameplay Engineer (F5-002).
 
 const GROUP: StringName = &"perceivable"
 const LOG_CATEGORY: StringName = &"perception"

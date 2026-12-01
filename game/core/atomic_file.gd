@@ -43,6 +43,9 @@ static func write_text(path: String, text: String) -> Error:
 		f.close()
 		return ERR_FILE_CANT_WRITE
 	f.store_buffer(bytes)
+	# GAME-001 (F5-005b): o Godot 4.7.2 só expõe flush() (fflush), sem fsync. Esvazia o buffer da aplicação antes de
+	# fechar; a garantia de disco numa queda de energia continua dependendo do sistema (fsync exigiria GDExtension).
+	f.flush()
 	var write_err: Error = f.get_error()
 	f.close()
 	if write_err != OK:

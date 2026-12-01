@@ -4,9 +4,12 @@ extends Interactable
 ## coube no inventário (InventoryComponent.accept_count) e se remove. O que não coube fica no mundo, com a quantidade
 ## restante. Sem inventário na cena (testes de interação), a quantidade inteira é emitida, como antes.
 ## persist_id é obrigatório (ARC-02): sem ele o pickup fica inerte e registra Log.error.
-## Saveable (consumido ou não) fica com o checkpoint (F5-005b).
+## F5-005b: não é Saveable. Pegar o pickup o remove do mundo (queue_free, como antes). O CheckpointManager guarda a
+## lista dos consumidos (consumed_pickups) e a quantidade restante dos parciais, e respawna o que foi pego depois do
+## checkpoint (DATA_STRUCTURES §6). O grupo "pickup" é o que ele varre.
 
 const LOG_CATEGORY: StringName = &"interaction"
+const GROUP: StringName = &"pickup"
 
 @export var persist_id: StringName = &""
 @export var item_id: StringName = &""
@@ -17,6 +20,7 @@ var _consumed: bool = false
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	if persist_id.is_empty():
 		_inert = true
 		Log.error(LOG_CATEGORY, "pickup '%s' sem persist_id; fica inerte e não é salvo" % name)
