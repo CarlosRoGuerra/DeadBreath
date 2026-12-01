@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:39:46 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 62 arquivo(s) de teste em: res://tests/property
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Vector3]')
+   at: test_f5000_v2_rastejando_a_0_8_a_1_0_m_da_trajetoria_no_escuro_e_confirmado (res://tests/property/qa/test_f5000_v2_passagem.gd:117)
+   GDScript backtrace (most recent call first):
+       [0] test_f5000_v2_rastejando_a_0_8_a_1_0_m_da_trajetoria_no_escuro_e_confirmado (res://tests/property/qa/test_f5000_v2_passagem.gd:117)
+       [1] _load_level (res://tests/property/qa/test_f5000_v2_passagem.gd:25)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f5000_v2_passagem.gd::test_f5000_v2_rastejando_a_0_8_a_1_0_m_da_trajetoria_no_escuro_e_confirmado  1770 ms  (asserts: 1)
+      nota: trajetória do Observer sem jogador: x 20.75..22.87, z -4.11..-1.06, 2400 quadros; pontos andáveis na área: 464; a menos de 0,8 m: 0; entre 0,8 e 1,2 m: 0
+      - res://tests/property/qa/test_f5000_v2_passagem.gd:116 -> assert_true: esperado verdadeiro | há pontos andáveis a 0,8–1,0 m da trajetória do Observer (0)
+      - erro de script em tempo de execucao: Out of bounds get index '0' (on base: 'Array[Vector3]') (res://tests/property/qa/test_f5000_v2_passagem.gd:117, funcao test_f5000_v2_rastejando_a_0_8_a_1_0_m_da_trajetoria_no_escuro_e_confirmado)
+
+RESUMO: total=1 passou=0 falhou=1 sem_assert=0 tempo_total_ms=3354
+  falhou: property/qa/test_f5000_v2_passagem.gd::test_f5000_v2_rastejando_a_0_8_a_1_0_m_da_trajetoria_no_escuro_e_confirmado
+RESULTADO: REPROVADO (codigo de saida 1)

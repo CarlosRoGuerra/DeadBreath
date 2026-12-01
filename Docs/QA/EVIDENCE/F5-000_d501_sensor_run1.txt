@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:14:23 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 125 arquivo(s) de teste em: res://tests/unit, res://tests/integration, res://tests/scenarios
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_1_2_a_2_0_m_fora_do_cone_nao_sao_vistos  1 ms  (asserts: 6)
+FAIL  integration/qa/test_f5000_d501_sensor.gd::test_d501_agachado_0_9_m_ao_lado_e_visto_pelo_plano  1 ms  (asserts: 1)
+      nota: agachado 0,9 m ao lado: centro a 1.36 m do olho em 3D (plano 0,9 m); visibilidade 0.3574
+      - res://tests/integration/qa/test_f5000_d501_sensor.gd:157 -> assert_almost_eq: esperado 0.3588609375 +/- 0.0005, obtido 0.35739787538808 | agachado a 0,9 m no plano, ao lado: visto
+FAIL  integration/qa/test_f5000_d501_sensor.gd::test_d501_agachado_colado_atras_no_escuro_e_visto  0 ms  (asserts: 1)
+      - res://tests/integration/qa/test_f5000_d501_sensor.gd:95 -> assert_almost_eq: esperado 0.3596484375 +/- 0.0005, obtido 0.35818537508881 | agachado colado atrás, no escuro: visto (0,6 · 0,6)
+FAIL  integration/qa/test_f5000_d501_sensor.gd::test_d501_controle_cone_a_frente_a_1_5_m_e_visto  0 ms  (asserts: 1)
+      - res://tests/integration/qa/test_f5000_d501_sensor.gd:144 -> assert_almost_eq: esperado 0.208154296875 +/- 0.0005, obtido 0.0344167031712 | rastejando a 1,5 m à frente: visto pela fórmula
+FAIL  integration/qa/test_f5000_d501_sensor.gd::test_d501_em_pe_colado_atras_no_escuro_e_visto  0 ms  (asserts: 1)
+      - res://tests/integration/qa/test_f5000_d501_sensor.gd:103 -> assert_almost_eq: esperado 0.5994140625 +/- 0.0005, obtido 0.59851312489505 | em pé colado atrás, no escuro: visto (0,6)
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_jogador_colado_atras_de_porta_fechada_nao_e_visto  1 ms  (asserts: 2)
+      nota: porta fechada: visibilidade atrás da porta 0.0000; sem a porta (controle) 0.0346
+FAIL  integration/qa/test_f5000_d501_sensor.gd::test_d501_limite_de_1_metro_no_plano  0 ms  (asserts: 2)
+      - res://tests/integration/qa/test_f5000_d501_sensor.gd:113 -> assert_almost_eq: esperado 0.597702890625 +/- 0.0005, obtido 0.59680195326446 | 0,99 m atrás, no escuro: visto
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_rastejando_colado_atras_de_parede_nao_e_visto  1 ms  (asserts: 1)
+FAIL  integration/qa/test_f5000_d501_sensor.gd::test_d501_rastejando_colado_atras_no_escuro_e_visto_com_a_formula  1 ms  (asserts: 2)
+      nota: rastejando colado atrás (0,5 m no plano, escuro): visibilidade 0.0347; fórmula 0.2098
+      - res://tests/integration/qa/test_f5000_d501_sensor.gd:86 -> assert_almost_eq: esperado 0.209794921875 +/- 0.0005, obtido 0.03469014064777 | rastejando colado atrás, no escuro: visto pela fórmula (0,6 · 0,35)
+      - res://tests/integration/qa/test_f5000_d501_sensor.gd:87 -> assert_true: esperado verdadeiro | a visibilidade de rastejando colado (0.035) passa o mínimo de confirmação de perto (0,2; D4-10)
+
+RESUMO: total=9 passou=3 falhou=6 sem_assert=0 tempo_total_ms=2357
+  falhou: integration/qa/test_f5000_d501_sensor.gd::test_d501_agachado_0_9_m_ao_lado_e_visto_pelo_plano
+  falhou: integration/qa/test_f5000_d501_sensor.gd::test_d501_agachado_colado_atras_no_escuro_e_visto
+  falhou: integration/qa/test_f5000_d501_sensor.gd::test_d501_controle_cone_a_frente_a_1_5_m_e_visto
+  falhou: integration/qa/test_f5000_d501_sensor.gd::test_d501_em_pe_colado_atras_no_escuro_e_visto
+  falhou: integration/qa/test_f5000_d501_sensor.gd::test_d501_limite_de_1_metro_no_plano
+  falhou: integration/qa/test_f5000_d501_sensor.gd::test_d501_rastejando_colado_atras_no_escuro_e_visto_com_a_formula
+RESULTADO: REPROVADO (codigo de saida 1)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 20 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

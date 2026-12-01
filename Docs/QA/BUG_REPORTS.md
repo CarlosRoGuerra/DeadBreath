@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Atualizado | 2026-11-30 (F4-011 v4: BUG-017 FECHADO e BUG-025 FECHADO pelo QA (correções do Director, D4-11 e D4-12); BUG-023 e BUG-024 confirmados FECHADOS; BUG-022 ACEITO (GAME-018); BUG-018 a BUG-021 FECHADOS na v2; BUG-010 a BUG-015 inalterados; BUG-014 e BUG-016 fechados em F3-011) |
+| Atualizado | 2026-11-30 (F5-000 v2: BUG-026 FECHADO pelo QA (correção do Director no piso de luz de perto e na altura de 0,3 m; observação O8 sobre o tempo de confirmação de rastejar); BUG-017 e BUG-025 FECHADOS (F4-011 v4); BUG-023 e BUG-024 FECHADOS; BUG-022 ACEITO (GAME-018); BUG-018 a BUG-021 FECHADOS na v2; BUG-010 a BUG-015 inalterados; BUG-014 e BUG-016 fechados em F3-011) |
 | Severidades | CRÍTICO (bloqueia o jogo ou corrompe dados) · ALTO (quebra mecânica central ou gera informação falsa para a IA) · MÉDIO · BAIXO |
 | Estados | ABERTO · EM CORREÇÃO · CORRIGIDO (aguarda verificação) · FECHADO (verificado por quem não corrigiu) · ACEITO (decisão do Director, com reavaliação marcada) · REABERTO (verificação falhou) |
 
@@ -91,6 +91,19 @@
 | Ressalvas (não reabrem) | (1) Com o objeto no arco, o Observer fica parado no quintal sem destino alcançável por ~117 s; o link fica desligado (confinamento de D4-09; o Observer não ronda o quintal). Observação O5. (2) Porta travada por objeto ignora a interação do jogador (F3: `door.gd`, `if _moving: return`). Observação O6, BAIXO. (3) Parada de 8,07 s no autotravamento, perto do limite |
 | Teste | `game/tests/property/qa/test_f4011_v4_verificacao.gd` (quatro testes de BUG-017) e `game/tests/property/qa/test_f4011_v3_travamento.gd::test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao` |
 | Evidência | `Docs/QA/EVIDENCE/F4-011_v4_run6_verificacao.txt`; `F4-011_v4_pipeline_run1.txt`; histórico em `F4-011_v3_run5_travamento.txt` |
+
+### BUG-026: rastejando colado no escuro, entre 0,8 e 1,0 m no plano, era visto com 0,035 e não confirmava (F5-000; FECHADO v2)
+| Campo | Valor |
+|---|---|
+| Severidade | MÉDIO (proposta do QA na F5-000 v1) |
+| Estado | **FECHADO** em 2026-11-30 (QA F5-000 v2, verificado por quem não corrigiu). Correção do Director em `game/components/perception/vision_sensor.gd`: na faixa de perto (D5-01), o piso de luz de 0,6 vale mesmo com a distância 3D acima de 1,5 m (`light_factor(exposure, distance, peripheral)`); a faixa exige o centro do alvo até `PERIPHERAL_MAX_RISE_M` = 0,3 m acima do olho, para que alguém logo acima da cabeça não seja visto sem o cone (ex.: guarda-corpo do mezanino) |
+| Histórico | F5-000 v1: rastejando a 0,5 m no plano dava 0,208 (confirma); a 0,8 e 1,0 m dava 0,035 (visto, nunca confirmado), porque o centro do rastejando fica cerca de 1,4 m abaixo do olho e a distância 3D passava de 1,5 m |
+| Verificação v2 (jogador real `player.tscn`, luz fixa de exposição 0) | Rastejando atrás a 0,3, 0,5, 0,8 e 1,0 m: 0,208 em todos (antes 0,035 a 0,8 e 1,0 m). Zero a 1,2 m e mais, em todas as posturas. Agachado (0,358) e em pé (0,598) inalterados (`test_f5000_d501_jogador_real.gd`) |
+| Verificação v2 (passagem real na sandbox, a 0,8–1,0 m da rota, o mesmo ponto nas três posturas, exposição 0,46) | O Observer vê o jogador em 17,0–17,1 s, a 0,99 m. Visibilidade máxima: rastejando 0,2077 (antes 0,035), agachado 0,358, em pé 0,598. CHASE: agachado em 18,7 s, em pé em 18,1 s; rastejando não entra em CHASE nos 40 s (ver O8) |
+| Verificação v2 (mezanino, jogador real na borda da plataforma em y = 1,15 m, Observer no chão atrás) | Rastejando e agachado na borda, atrás a 0,8 m: 0,209 e 0,359 (vistos). Em pé na borda, atrás: centro 0,388 m acima do olho, fora da faixa de perto; o cone vale e não é visto (0). De frente, em pé: 0,598 (controle) |
+| Observação O8 (não reabre o BUG) | A confirmação acumula visibilidade × tempo, com teto de 0,6 s (DATA §3.3). Com 0,208, rastejar precisa de cerca de 2,9 s dentro da zona de visão; uma passagem a 1 m dura cerca de 1 s, então não confirma. Agachado precisa de cerca de 1,7 s e em pé de cerca de 1 s. O erro corrigido foi o limiar (visibilidade); a diferença restante é de tempo. Decisão do Director: aceitar, ou definir tempo próprio para rastejar |
+| Teste | `game/tests/integration/qa/test_f5000_v2_bug026.gd` (3), `test_f5000_d501_jogador_real.gd` (1), `test_f5000_d501_sensor.gd` (9), `game/tests/property/qa/test_f5000_v2_passagem.gd` (3); Director: `test_bug026_rastejando_colado_no_escuro_tem_o_piso_de_luz_de_perto` e `test_d501_logo_acima_da_cabeca_o_cone_vale` |
+| Evidência | `Docs/QA/EVIDENCE/F5-000_v2_bug026_mezanino_run2.txt`; `F5-000_v2_passagem_posturas_run1.txt`; `F5-000_v2_standard_f5000_run1.txt`; `F5-000_v2_property_f5000_run1.txt`; `F5-000_v2_pipeline_run1.txt`; histórico em `F5-000_d501_jogador_real_run2.txt` e `F5-000_passagem_run1.txt` |
 
 ### BUG-025: impacto ouvido pela passagem entre salas tem estimativa fora da área andável e o Observer vai direto a SEARCH, sem investigar (F4-011 v3; FECHADO v4)
 | Campo | Valor |

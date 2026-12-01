@@ -1,0 +1,51 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:12:05 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 59 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f5000_esconderijo.gd::test_f5000_mapa_de_esconderijos_fora_da_rota  2503 ms  (asserts: 1)
+      nota: rota do Observer: 8 pontos de ronda; 77 segmentos de caminho
+      nota: pontos andáveis a pelo menos 2.0 m do caminho: 182
+      nota: candidato (22.0, 0.1, -5.0): exposição 0.323; distância ao caminho do Observer 3.16 m
+      nota: candidato (20.5, 0.1, -5.5): exposição 0.355; distância ao caminho do Observer 3.54 m
+      nota: candidato (23.5, 0.1, -5.5): exposição 0.355; distância ao caminho do Observer 4.30 m
+      nota: candidato (23.5, 0.1, -0.5): exposição 0.376; distância ao caminho do Observer 2.91 m
+      nota: candidato (23.0, 0.1, -5.5): exposição 0.381; distância ao caminho do Observer 4.03 m
+      nota: candidato (21.0, 0.1, -5.5): exposição 0.381; distância ao caminho do Observer 3.50 m
+      nota: candidato (21.5, 0.1, -5.5): exposição 0.397; distância ao caminho do Observer 3.54 m
+      nota: candidato (22.5, 0.1, -5.5): exposição 0.397; distância ao caminho do Observer 3.81 m
+      nota: candidato (23.5, 0.1, -5.0): exposição 0.403; distância ao caminho do Observer 3.91 m
+      nota: candidato (22.0, 0.1, -5.5): exposição 0.403; distância ao caminho do Observer 3.64 m
+      nota: candidato (20.5, 0.1, -5.0): exposição 0.403; distância ao caminho do Observer 3.04 m
+      nota: candidato (23.5, 0.1, -1.0): exposição 0.428; distância ao caminho do Observer 2.69 m
+      nota: candidato (23.0, 0.1, -5.0): exposição 0.432; distância ao caminho do Observer 3.61 m
+      nota: candidato (21.0, 0.1, -5.0): exposição 0.432; distância ao caminho do Observer 3.00 m
+      nota: candidato (20.5, 0.1, -4.5): exposição 0.445; distância ao caminho do Observer 2.55 m
+      nota: candidato (23.5, 0.1, -4.5): exposição 0.445; distância ao caminho do Observer 3.54 m
+      nota: candidato (21.5, 0.1, -5.0): exposição 0.451; distância ao caminho do Observer 3.04 m
+      nota: candidato (22.5, 0.1, -5.0): exposição 0.451; distância ao caminho do Observer 3.35 m
+      nota: candidato (23.0, 0.1, -0.5): exposição 0.462; distância ao caminho do Observer 2.46 m
+      nota: candidato (23.5, 0.1, -1.5): exposição 0.469; distância ao caminho do Observer 2.55 m
+      nota: candidato (20.5, 0.1, -4.0): exposição 0.478; distância ao caminho do Observer 2.06 m
+      nota: candidato (21.0, 0.1, -4.5): exposição 0.478; distância ao caminho do Observer 2.50 m
+      nota: candidato (23.0, 0.1, -4.5): exposição 0.478; distância ao caminho do Observer 3.20 m
+      nota: candidato (23.5, 0.1, -2.0): exposição 0.478; distância ao caminho do Observer 2.50 m
+      nota: candidato (23.5, 0.1, -4.0): exposição 0.478; distância ao caminho do Observer 3.20 m
+      nota: candidato (19.0, 1.15, -4.0): exposição 0.484; distância ao caminho do Observer 2.83 m
+      nota: candidato (22.5, 0.1, -4.5): exposição 0.499; distância ao caminho do Observer 2.92 m
+      nota: candidato (21.5, 0.1, -4.5): exposição 0.499; distância ao caminho do Observer 2.55 m
+      nota: candidato (23.5, 0.1, -2.5): exposição 0.500; distância ao caminho do Observer 2.55 m
+      nota: candidato (23.5, 0.1, -3.5): exposição 0.500; distância ao caminho do Observer 2.92 m
+      nota: candidato (19.0, 1.15, -5.5): exposição 0.503; distância ao caminho do Observer 4.03 m
+      nota: candidato (15.0, 1.15, -5.0): exposição 0.506; distância ao caminho do Observer 4.32 m
+      nota: candidato (17.0, 1.15, -5.0): exposição 0.506; distância ao caminho do Observer 4.13 m
+      nota: candidato (23.5, 0.1, -3.0): exposição 0.508; distância ao caminho do Observer 2.69 m
+      nota: candidato (23.0, 0.1, -4.0): exposição 0.516; distância ao caminho do Observer 2.83 m
+      nota: candidato (23.0, 0.1, -2.0): exposição 0.516; distância ao caminho do Observer 2.00 m
+      nota: candidato (23.0, 0.1, -1.0): exposição 0.517; distância ao caminho do Observer 2.24 m
+      nota: candidato (15.5, 1.15, -5.0): exposição 0.518; distância ao caminho do Observer 4.37 m
+      nota: candidato (16.5, 1.15, -5.0): exposição 0.518; distância ao caminho do Observer 4.21 m
+      nota: candidato (16.0, 1.15, -5.0): exposição 0.522; distância ao caminho do Observer 4.29 m
+      nota: total de candidatos medidos: 182
+
+RESUMO: total=1 passou=1 falhou=0 sem_assert=0 tempo_total_ms=4822
+RESULTADO: APROVADO (codigo de saida 0)

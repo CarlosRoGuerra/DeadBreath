@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:17:20 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 60 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f5000_passagem.gd::test_f5000_passagem_agachado_no_escuro_sobre_a_rota  1307 ms  (asserts: 1)
+      nota: agachado no escuro (exposição 0.03), corredor: CHASE true (em 16.67 s); primeira visão 7.82 s; distância mínima 0.49 m; visibilidade máxima 0.3580; postura 1
+PASS  property/qa/test_f5000_passagem.gd::test_f5000_passagem_em_pe_no_escuro_sobre_a_rota  1439 ms  (asserts: 1)
+      nota: em pé no escuro (exposição 0.76), corredor: CHASE true (em 14.75 s); primeira visão 7.88 s; distância mínima 0.48 m; visibilidade máxima 0.5981; postura 0
+PASS  property/qa/test_f5000_passagem.gd::test_f5000_passagem_rastejando_no_escuro_sobre_a_rota  1418 ms  (asserts: 1)
+      nota: rastejando no escuro (exposição 0.03), corredor: CHASE true (em 20.02 s); primeira visão 7.77 s; distância mínima 0.48 m; visibilidade máxima 0.2083; postura 2
+      nota: rastejando sobre a rota: resultado { "chase": true, "chase_s": 20.0166666666667, "min_distance": 0.47745275497437, "max_visibility": 0.20829017618757, "first_seen_s": 7.76666666666667 }
+
+RESUMO: total=3 passou=3 falhou=0 sem_assert=0 tempo_total_ms=6462
+RESULTADO: APROVADO (codigo de saida 0)

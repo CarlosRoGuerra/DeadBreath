@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 1.0 (F4-012, 2026-11-30) |
+| Versão | 1.1 (2026-11-30: D5-01, percepção de muito perto; 1.0 na F4-012) |
 | Estado | **Validado**: revisão técnica F4-010 (com nova verificação) e validação independente F4-011 v4 do QA (APROVADO COM RESSALVAS, sem ALTO aberto) |
 | Código | `game/sim/ai/` (EnemyBrain, PerceptionMemory, AIProfile, tipos); `game/components/perception/` (VisionSensor, HearingSensor, PerceivableTarget, LightExposureProbe); `game/components/enemy/` (EnemyController, EnemyWorldQuery, EnemyDoorLinkGate, EnemyCaptureArea); `game/components/player/player_threat_monitor.gd`; `game/presentation/ui/capture_screen.gd`; `game/presentation/audio/adaptive_music.gd` |
 | Conteúdo | `game/content/enemies/observer.tscn`; `game/content/data/ai/{observer,aggressive,leader}.tres`; `game/content/levels/sandbox_ia.tscn` (cena principal), `sandbox_navmesh.tres` |
@@ -28,9 +28,9 @@ A IA recebe informação do jogador só por dois caminhos (FW-INV-1):
 **Visão (DATA §3.2)**
 
 ```
-fora do FOV (cone total) ou além do alcance → 0
+além do alcance → 0; fora do FOV (cone total) → 0, exceto colado: a até 1,0 m no plano e não acima da cabeça (D5-01)
 visibilidade = fração de linha de visão · (1 − (d/alcance)²) · lerp(0,1; 1; luz) · postura · (1 − ocultação)
-luz mínima 0,6 a até 1,5 m; postura: em pé 1, agachado 0,6, rastejando 0,35; ocultação 0 até a F5
+luz mínima 0,6 a até 1,5 m ou colado; postura: em pé 1, agachado 0,6, rastejando 0,35; ocultação 0 até a F5
 ```
 
 - A linha de visão é medida por raios até os pontos de amostra, contra mundo, props e `vision_occluder`.
@@ -147,6 +147,6 @@ Veja `Docs/QA/PERFORMANCE.md`:
 ## 8. Pendências
 
 - **F5:** esconderijos (inspeção já tem o caminho: `inspect_hideable`, AI-08), checkpoints (`reset_to`, rearme da captura), queda alcançável no nível, inimigo confinado que não ronda (GAME-019), porta travada que ignora o jogador (GAME-020), determinismo da primeira carga (GAME-018).
-- **Decisão de design no Gate F4:** percepção de muito perto. O Observer pode passar a 0 m do jogador agachado no escuro sem vê-lo: os corpos não colidem e, colado, o jogador fica fora do cone de visão.
+- **Decidido no Gate F4 (D5-01):** percepção de muito perto. A até 1,0 m no plano o cone não se aplica: o Observer não passa mais por dentro do jogador agachado no escuro sem vê-lo.
 - **F6:** esquadrão (`SquadCoordinator`, falas de esquadrão), ruído de colegas (GAME-017), otimização da propagação (GAME-016).
 - **Escuta do usuário:** falas e música provisórias (procedurais).

@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:41:42 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 127 arquivo(s) de teste em: res://tests/unit, res://tests/integration, res://tests/scenarios
+PASS  integration/perception/test_vision_sensor.gd::test_agachado_e_rastejando_multiplicam_a_visibilidade  1 ms  (asserts: 2)
+PASS  integration/perception/test_vision_sensor.gd::test_ai03_em_pe_iluminado_a_8_m_vale_0_75  0 ms  (asserts: 3)
+PASS  integration/perception/test_vision_sensor.gd::test_alcance_12_m_vale_0_4375_e_16_m_zera  0 ms  (asserts: 3)
+PASS  integration/perception/test_vision_sensor.gd::test_borda_do_cone_50_dentro_60_fora  0 ms  (asserts: 2)
+PASS  integration/perception/test_vision_sensor.gd::test_bug026_rastejando_colado_no_escuro_tem_o_piso_de_luz_de_perto  0 ms  (asserts: 2)
+PASS  integration/perception/test_vision_sensor.gd::test_c4_no_escuro_a_8_m_usa_o_piso_de_luz  0 ms  (asserts: 1)
+PASS  integration/perception/test_vision_sensor.gd::test_c5_no_escuro_a_1_m_tem_o_minimo_de_0_6  0 ms  (asserts: 1)
+PASS  integration/perception/test_vision_sensor.gd::test_corpo_do_alvo_nao_se_oclui_mas_uma_parede_com_o_mesmo_volume_bloqueia  0 ms  (asserts: 2)
+PASS  integration/perception/test_vision_sensor.gd::test_corpos_de_jogador_e_de_inimigo_nao_ocluem  0 ms  (asserts: 2)
+PASS  integration/perception/test_vision_sensor.gd::test_d501_colado_atras_de_uma_parede_nao_e_visto  0 ms  (asserts: 1)
+PASS  integration/perception/test_vision_sensor.gd::test_d501_colado_o_cone_nao_vale_mas_luz_e_linha_de_visao_valem  0 ms  (asserts: 3)
+PASS  integration/perception/test_vision_sensor.gd::test_d501_jogador_embaixo_do_olho_e_visto  0 ms  (asserts: 1)
+PASS  integration/perception/test_vision_sensor.gd::test_d501_logo_acima_da_cabeca_o_cone_vale  0 ms  (asserts: 2)
+PASS  integration/perception/test_vision_sensor.gd::test_fora_do_fov_zera_e_o_percept_nao_vaza_a_posicao  0 ms  (asserts: 4)
+PASS  integration/perception/test_vision_sensor.gd::test_oclusao_parcial_por_parede_e_por_vision_occluder  0 ms  (asserts: 3)
+PASS  integration/perception/test_vision_sensor.gd::test_ocultacao_de_0_5_reduz_pela_metade  0 ms  (asserts: 1)
+PASS  integration/perception/test_vision_sensor.gd::test_parede_total_bloqueia_qualquer_camada_de_oclusao  0 ms  (asserts: 6)
+
+RESUMO: total=17 passou=17 falhou=0 sem_assert=0 tempo_total_ms=2527
+RESULTADO: APROVADO (codigo de saida 0)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 20 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -23,6 +23,16 @@ const LIGHT_FLOOR: float = 0.1
 ## Até esta distância, a luz mínima sobe para CLOSE_LIGHT_MIN (DATA §3.2: "se d ≤ 1,5 m").
 const CLOSE_RANGE_M: float = 1.5
 const CLOSE_LIGHT_MIN: float = 0.6
+## D5-01 (decisão do usuário no Gate F4; observação O1 da validação F4-011): a até esta distância no plano (do olho ao
+## centro do alvo), o cone não se aplica. Colado no inimigo, o jogador ficava fora do cone (embaixo ou atrás) e os
+## corpos não colidem: o Observer passava por dentro do jogador agachado sem vê-lo. Continuam valendo o alcance, a
+## linha de visão, a luz, a postura e a ocultação; a confirmação segue DATA §3.3.
+## BUG-026 (QA F5-000): rastejando, o centro do alvo fica ~1,4 m abaixo do olho; a 0,8 m no plano a distância 3D já
+## passava de 1,5 m e o piso de luz de perto não valia (visibilidade 0,035: visto, nunca confirmado). Na faixa de perto
+## o piso de luz também vale. A faixa só conta com o centro do alvo até PERIPHERAL_MAX_RISE_M acima do olho: o
+## inimigo não vê, sem o cone, alguém logo acima da cabeça (ex.: no guarda-corpo do mezanino).
+const PERIPHERAL_RANGE_M: float = 1.0
+const PERIPHERAL_MAX_RISE_M: float = 0.3
 const EPSILON_M: float = 0.000001
 
 ## Alcance e cone de visão. Os valores são os do OBSERVER (DATA §3.1); o EnemyController os copia do AIProfile (F4-004).
@@ -49,10 +59,10 @@ static func distance_factor(distance_m: float, range_m: float) -> float:
 	return 1.0 - ratio * ratio
 
 
-## Fator de luz (DATA §3.2): lerp(0,1; 1,0; exposição), com piso de 0,6 a até 1,5 m.
-static func light_factor(exposure: float, distance_m: float) -> float:
+## Fator de luz (DATA §3.2): lerp(0,1; 1,0; exposição), com piso de 0,6 a até 1,5 m ou na faixa de perto (D5-01).
+static func light_factor(exposure: float, distance_m: float, peripheral: bool = false) -> float:
 	var factor: float = lerpf(LIGHT_FLOOR, 1.0, clampf(exposure, 0.0, 1.0))
-	if distance_m <= CLOSE_RANGE_M:
+	if distance_m <= CLOSE_RANGE_M or peripheral:
 		factor = maxf(factor, CLOSE_LIGHT_MIN)
 	return factor
 
@@ -96,21 +106,29 @@ func evaluate(target: PerceivableTarget) -> VisualPercept:
 	if los <= 0.0:
 		return VisualPercept.create(0.0, Vector3.ZERO, now_s)
 	var visibility: float = visibility_of(los, distance_factor(distance_m, sight_range_m),
-		light_factor(target.get_light_exposure(), distance_m), target.get_stance_factor(), target.get_concealment())
+		light_factor(target.get_light_exposure(), distance_m, in_peripheral_range(to_centre)), target.get_stance_factor(),
+		target.get_concealment())
 	if visibility <= 0.0:
 		return VisualPercept.create(0.0, Vector3.ZERO, now_s)
 	return VisualPercept.create(visibility, centre, now_s)
 
 
-## Dentro do alcance e do cone de visão (ângulo até o centro ≤ fov/2). Centro coincidente com o olho: visto.
+## Dentro do alcance e do cone de visão (ângulo até o centro ≤ fov/2). Centro coincidente com o olho: visto. A até
+## PERIPHERAL_RANGE_M no plano, dentro do alcance vale em qualquer direção (D5-01).
 func _in_view(to_centre: Vector3, distance_m: float) -> bool:
 	if sight_range_m <= 0.0 or distance_m > sight_range_m:
 		return false
-	if distance_m <= EPSILON_M:
+	if distance_m <= EPSILON_M or in_peripheral_range(to_centre):
 		return true
 	var forward: Vector3 = (-global_transform.basis.z).normalized()
 	var cos_to_centre: float = forward.dot(to_centre) / distance_m
 	return cos_to_centre >= cos(deg_to_rad(fov_deg * 0.5))
+
+
+## D5-01: o centro do alvo está a até PERIPHERAL_RANGE_M do olho no plano horizontal e no máximo
+## PERIPHERAL_MAX_RISE_M acima dele (o cone não se aplica e vale o piso de luz de perto).
+static func in_peripheral_range(to_centre: Vector3) -> bool:
+	return to_centre.y <= PERIPHERAL_MAX_RISE_M and Vector2(to_centre.x, to_centre.z).length() <= PERIPHERAL_RANGE_M
 
 
 ## Fração dos pontos de amostra com linha de visão livre (raios do olho até cada ponto).

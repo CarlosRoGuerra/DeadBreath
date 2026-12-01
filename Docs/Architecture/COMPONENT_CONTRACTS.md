@@ -587,7 +587,7 @@ func receive(heard: HeardNoise) -> void         ## chamado somente pelo Acoustic
 func drain() -> Array[HeardNoise]               ## consumido pelo EnemyController no seu tick
 ```
 
-A fórmula de visibilidade está em DATA_STRUCTURES §3.2.
+A fórmula de visibilidade está em DATA_STRUCTURES §3.2. D5-01: a até `VisionSensor.PERIPHERAL_RANGE_M` (1,0 m no plano, com o centro do alvo até `PERIPHERAL_MAX_RISE_M` = 0,3 m acima do olho) o cone não se aplica e vale o piso de luz de perto (`static in_peripheral_range(to_centre)`; `light_factor(exposure, distance, peripheral)`).
 
 **Invariante FW-INV-1 (firewall):** o único caminho de informação do jogador para a IA é `VisionSensor.evaluate(PerceivableTarget)` e `HearingSensor.receive(HeardNoise)`. Verificado pelo teste estático ARC-01 e pelo teste de invariância AI-06.
 

@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:41:37 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 127 arquivo(s) de teste em: res://tests/unit, res://tests/integration, res://tests/scenarios
+2026-11-30 23:41:39 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+2026-11-30 23:41:40 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+PASS  integration/qa/test_f5000_d501_jogador_real.gd::test_d501_jogador_real_em_pe_agachado_e_rastejando_atras_do_observer  399 ms  (asserts: 7)
+      nota: em pé, atrás 0.3 m: centro a 0.819 m do olho em 3D; visibilidade 0.5984
+      nota: em pé, atrás 0.5 m: centro a 0.911 m do olho em 3D; visibilidade 0.5981
+      nota: em pé, atrás 0.8 m: centro a 1.105 m do olho em 3D; visibilidade 0.5971
+      nota: em pé, atrás 1.0 m: centro a 1.257 m do olho em 3D; visibilidade 0.5963
+      nota: em pé, atrás 1.2 m: centro a 1.421 m do olho em 3D; visibilidade 0.0000
+      nota: em pé, atrás 1.5 m: centro a 1.682 m do olho em 3D; visibilidade 0.0000
+      nota: em pé, atrás 2.0 m: centro a 2.140 m do olho em 3D; visibilidade 0.0000
+      nota: em pé, ao lado 1,2 m: centro a 1.421 m do olho em 3D; visibilidade 0.0000
+      nota: em pé, ao lado 2,0 m: centro a 2.140 m do olho em 3D; visibilidade 0.0000
+      nota: em pé, à frente 1,5 m (controle, no cone): centro a 1.682 m do olho em 3D; visibilidade 0.0989
+      nota: agachado, atrás 0.3 m: centro a 1.127 m do olho em 3D; visibilidade 0.3582
+      nota: agachado, atrás 0.5 m: centro a 1.196 m do olho em 3D; visibilidade 0.3580
+      nota: agachado, atrás 0.8 m: centro a 1.349 m do olho em 3D; visibilidade 0.3574
+      nota: agachado, atrás 1.0 m: centro a 1.477 m do olho em 3D; visibilidade 0.3569
+      nota: agachado, atrás 1.2 m: centro a 1.619 m do olho em 3D; visibilidade 0.0000
+      nota: agachado, atrás 1.5 m: centro a 1.852 m do olho em 3D; visibilidade 0.0000
+      nota: agachado, atrás 2.0 m: centro a 2.276 m do olho em 3D; visibilidade 0.0000
+      nota: agachado, ao lado 1,2 m: centro a 1.619 m do olho em 3D; visibilidade 0.0000
+      nota: agachado, ao lado 2,0 m: centro a 2.276 m do olho em 3D; visibilidade 0.0000
+      nota: agachado, à frente 1,5 m (controle, no cone): centro a 1.852 m do olho em 3D; visibilidade 0.0592
+      nota: rastejando, atrás 0.3 m: centro a 1.394 m do olho em 3D; visibilidade 0.2084
+      nota: rastejando, atrás 0.5 m: centro a 1.451 m do olho em 3D; visibilidade 0.2083
+      nota: rastejando, atrás 0.8 m: centro a 1.579 m do olho em 3D; visibilidade 0.2080
+      nota: rastejando, atrás 1.0 m: centro a 1.689 m do olho em 3D; visibilidade 0.2077
+      nota: rastejando, atrás 1.2 m: centro a 1.815 m do olho em 3D; visibilidade 0.0000
+      nota: rastejando, atrás 1.5 m: centro a 2.026 m do olho em 3D; visibilidade 0.0000
+      nota: rastejando, atrás 2.0 m: centro a 2.420 m do olho em 3D; visibilidade 0.0000
+      nota: rastejando, ao lado 1,2 m: centro a 1.815 m do olho em 3D; visibilidade 0.0000
+      nota: rastejando, ao lado 2,0 m: centro a 2.420 m do olho em 3D; visibilidade 0.0000
+      nota: rastejando, à frente 1,5 m (controle, no cone): centro a 2.026 m do olho em 3D; visibilidade 0.0344
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_1_2_a_2_0_m_fora_do_cone_nao_sao_vistos  0 ms  (asserts: 6)
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_agachado_0_9_m_ao_lado_e_visto  1 ms  (asserts: 1)
+      nota: agachado 0,9 m ao lado: centro a 1.36 m do olho em 3D; visibilidade 0.3574
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_agachado_colado_atras_no_escuro_e_visto  0 ms  (asserts: 2)
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_controle_cone_a_frente_e_avaliado_pela_formula  0 ms  (asserts: 1)
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_em_pe_colado_atras_no_escuro_e_visto  0 ms  (asserts: 1)
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_jogador_colado_atras_de_porta_fechada_nao_e_visto  1 ms  (asserts: 2)
+      nota: porta fechada: visibilidade atrás da porta 0.0000; sem a porta (controle) 0.3571
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_limite_de_1_metro_no_plano  1 ms  (asserts: 2)
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_rastejando_colado_atras_de_parede_nao_e_visto  0 ms  (asserts: 1)
+PASS  integration/qa/test_f5000_d501_sensor.gd::test_d501_rastejando_colado_atras_no_escuro_e_avaliado  0 ms  (asserts: 2)
+      nota: rastejando colado atrás (0,5 m no plano, escuro): centro a 1.505 m do olho em 3D; visibilidade 0.2081; fórmula 0.0347; mínimo de confirmação de perto 0.20
+2026-11-30 23:41:40 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+2026-11-30 23:41:40 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+PASS  integration/qa/test_f5000_v2_bug026.gd::test_f5000_v2_controle_mezanino_em_pe_de_frente_e_visto  36 ms  (asserts: 1)
+      nota: mezanino, em pé na borda, atrás do Observer: centro a 0.800 m no plano, 0.388 m acima do olho (3D 0.889 m); visibilidade 0.5981
+2026-11-30 23:41:40 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+2026-11-30 23:41:41 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+PASS  integration/qa/test_f5000_v2_bug026.gd::test_f5000_v2_mezanino_jogador_real_na_borda_atras_do_observer  47 ms  (asserts: 4)
+      nota: mezanino, rastejando na borda, atrás do Observer: centro a 0.800 m no plano, -0.212 m acima do olho (3D 0.828 m); visibilidade 0.2094
+      nota: mezanino, agachado na borda, atrás do Observer: centro a 0.800 m no plano, 0.063 m acima do olho (3D 0.803 m); visibilidade 0.3591
+      nota: mezanino, em pé na borda, atrás do Observer: centro a 0.800 m no plano, 0.388 m acima do olho (3D 0.889 m); visibilidade 0.0000
+2026-11-30 23:41:41 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+2026-11-30 23:41:41 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+PASS  integration/qa/test_f5000_v2_bug026.gd::test_f5000_v2_rastejando_atras_a_0_8_e_1_0_m_no_plano_e_visto  42 ms  (asserts: 2)
+      nota: rastejando atrás a 0.8 m no chão: centro -1.362 m acima do olho; visibilidade 0.2080
+      nota: rastejando atrás a 1.0 m no chão: centro -1.362 m acima do olho; visibilidade 0.2077
+
+RESUMO: total=13 passou=13 falhou=0 sem_assert=0 tempo_total_ms=3435
+RESULTADO: APROVADO (codigo de saida 0)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 20 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

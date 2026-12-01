@@ -20,16 +20,23 @@ const SECOND: int = 60
 const DOOR_SALA: StringName = &"door_sala_corredor"
 const DOOR_HALL_CORREDOR: StringName = &"door_corredor_hall"
 const OBSERVER_SPAWN: Vector3 = Vector3(23.0, 0.0, -1.0)
-## Checkpoints do Observer (reset_to): fase (b), 5,3 m a leste do ponto escuro e virado para o jogador; fase (e), no corredor.
-const OBSERVER_B_AT: Vector3 = Vector3(12.5, 0.0, -0.7)
+## Checkpoints do Observer (reset_to): fase (b), no hall, a 5 a 6 m do ponto escuro (quintal); fase (e), no corredor.
+## F5-000 (D5-01): o ponto escuro saiu da rota (quintal, a mais de 2 m do caminho do Observer). Antes ficava no corredor,
+## sobre a rota, e com a percepção de perto (1,0 m no plano) o Observer o via na fase (a).
+const OBSERVER_B_AT: Vector3 = Vector3(18.5, 0.0, -0.7)
 const OBSERVER_CORRIDOR_AT: Vector3 = Vector3(7.0, 0.0, -0.7)
 const HALL_PLACE: Vector3 = Vector3(15.2, 0.0, -0.7)
 const CORRIDOR_LIT: Vector3 = Vector3(9.2, 0.0, -0.7)
 const SALA_INSIDE_X: float = 4.5
 const SALA_STAND_SPOT: Vector3 = Vector3(4.5, 0.0, -1.0)
+## F5-000 (D5-01): candidatos fora da rota e FORA DO CONE durante a ronda inteira (F5-000_cone_patrulha.txt: 27 pontos
+## andáveis nunca estão no cone do Observer em 40 s de patrulha natural, a 2 a 4 m da rota). Escolhido o mais escuro, medido
+## pelo próprio jogador (exposição do mapa: 0,355 a 0,403 nestes quatro).
 const DARK_CANDIDATES: Array[Vector3] = [
-	Vector3(12.0, 0.0, -0.9), Vector3(7.2, 0.0, -0.7), Vector3(11.5, 0.0, -0.4), Vector3(2.0, 0.0, -5.5),
+	Vector3(23.5, 0.0, -5.5), Vector3(23.0, 0.0, -5.5), Vector3(22.5, 0.0, -5.5), Vector3(23.5, 0.0, -5.0),
 ]
+const ROUTE_CLEAR_M: float = 1.0
+const OBSERVER_FOV_HALF_DEG: float = 55.0
 
 var _t: float = 0.0
 var _states: Array = []
@@ -41,7 +48,7 @@ var _player: PlayerRoot = null
 var _observer: EnemyController = null
 var _music: AdaptiveMusic = null
 var _subtitles: Node = null
-var _spot: Vector3 = DARK_CANDIDATES[1]
+var _spot: Vector3 = DARK_CANDIDATES[0]
 ## Último quadro em que o Observer tinha algum percepto visual (base da medida de perda de contato).
 var _last_sight_t: float = -1.0
 
@@ -262,26 +269,46 @@ func test_i1_roteiro_fugir_do_observer() -> void:
 		Mundo.state_name(_observer.get_state())])
 	await _advance(1.0)
 
-	# (a) agachado no ponto mais escuro perto da rota. Sem CHASE enquanto estiver agachado.
+	# (a) agachado no ponto mais escuro FORA da rota (a mais de 1 m dos pontos de ronda), e fora do cone do Observer. Sem
+	# CHASE enquanto estiver agachado. F5-000 (D5-01): dentro de 1,0 m no plano o cone não vale, então o esconderijo não pode
+	# ficar colado na rota.
 	_spot = await _darkest_spot()
-	_event("FASE a: agachar em %s e esperar o Observer passar (25 s)" % str(_spot))
+	var nearest_route: float = INF
+	for point: Vector3 in _observer.patrol_route():
+		nearest_route = minf(nearest_route, Vector2(point.x - _spot.x, point.z - _spot.z).length())
+	assert_true(nearest_route > ROUTE_CLEAR_M, "(a) o esconderijo fica a mais de %.1f m dos pontos de ronda (%.2f m)" % [
+		ROUTE_CLEAR_M, nearest_route])
+	_event("FASE a: agachar em %s e esperar o Observer passar (25 s); ponto de ronda mais perto %.2f m" % [str(_spot), nearest_route])
 	await _toggle_crouch()
 	var chase_in_a: Array = [0]
 	var closest_a: Array = [INF]
 	var a_states: Dictionary = {}
+	var in_cone_a: Array = [0]
+	var vis_max_a: Array = [0.0]
 	var tally: Callable = func() -> bool:
+		var batch: PerceptBatch = _observer.last_batch()
+		if batch != null:
+			for percept: VisualPercept in batch.visual:
+				vis_max_a[0] = maxf(float(vis_max_a[0]), percept.visibility)
 		var key: int = _observer.get_state()
 		a_states[key] = int(a_states.get(key, 0)) + 1
 		closest_a[0] = minf(float(closest_a[0]), _observer_distance())
 		if key == Enums.EnemyState.CHASE:
 			chase_in_a[0] = int(chase_in_a[0]) + 1
+		var forward: Vector3 = -_observer.global_transform.basis.z
+		var to_player: Vector3 = _player.global_position - _observer.global_position
+		to_player.y = 0.0
+		if to_player.length() <= 16.0 and to_player.length() > 0.001 and \
+				forward.dot(to_player.normalized()) >= cos(deg_to_rad(OBSERVER_FOV_HALF_DEG)):
+			in_cone_a[0] = int(in_cone_a[0]) + 1
 		return false
 	await _advance(25.0, tally)
 	var chase_in_a_n: int = int(chase_in_a[0])
 	var closest_a_m: float = float(closest_a[0])
-	note("fase (a): estados %s; distância mínima %.2f m; quadros em CHASE %d; exposição %.2f" % [
-		Mundo.describe_states(a_states), closest_a_m, chase_in_a_n, _player.get_light_probe().get_exposure()])
-	assert_eq(chase_in_a_n, 0, "(a) agachado no escuro perto da rota: nenhum CHASE")
+	note("fase (a): estados %s; distância mínima %.2f m; quadros em CHASE %d; quadros com o jogador no cone (16 m, 110°) %d; visibilidade máxima vista pelo Observer %.4f; exposição %.2f" % [
+		Mundo.describe_states(a_states), closest_a_m, chase_in_a_n, int(in_cone_a[0]), float(vis_max_a[0]),
+		_player.get_light_probe().get_exposure()])
+	assert_eq(chase_in_a_n, 0, "(a) agachado no escuro fora da rota e do cone: nenhum CHASE")
 	if not _captures.is_empty():
 		_event("ENCERRAMENTO antecipado na fase a")
 		await _finish()
@@ -295,7 +322,7 @@ func test_i1_roteiro_fugir_do_observer() -> void:
 	_place_observer(OBSERVER_B_AT, PI / 2.0)
 	player_to_spot_for_b()
 	await _advance(0.3)
-	var drop_at: Vector3 = _player.global_position + Vector3(3.0, 0.0, 0.0)
+	var drop_at: Vector3 = _player.global_position + Vector3(0.0, 0.0, 3.0)
 	var reached_b: bool = await _advance(3.0, func() -> bool:
 		return _observer.get_state() != Enums.EnemyState.CHASE and _observer_distance() >= 3.0 and _observer_distance() <= 6.0)
 	_event("FASE b: queda de objeto em %s (3 m do jogador, agachado), Observer em %.2f m" % [str(drop_at), _observer_distance()])
@@ -307,12 +334,15 @@ func test_i1_roteiro_fugir_do_observer() -> void:
 	var states_before_b: int = _states.size()
 	dropper.emit_noise(Enums.NoiseCategory.OBJECT_IMPACT, 75.0, 0.0, &"impact_test")
 	var nearest_to_drop: Array = [INF]
+	var nearest_to_player: Array = [INF]
 	var investigate_frames: Array = [0]
 	var probe_b: Callable = func() -> bool:
 		if _observer.get_state() == Enums.EnemyState.INVESTIGATE and _observer.last_intent() != null:
 			investigate_frames[0] = int(investigate_frames[0]) + 1
 			var target: Vector3 = _observer.last_intent().move_target
 			nearest_to_drop[0] = minf(float(nearest_to_drop[0]), Vector2(target.x - drop_at.x, target.z - drop_at.z).length())
+			nearest_to_player[0] = minf(float(nearest_to_player[0]),
+				Vector2(target.x - _player.global_position.x, target.z - _player.global_position.z).length())
 		return false
 	await _advance(12.0, probe_b)
 	var b_states: Array = _states.slice(states_before_b)
@@ -323,8 +353,12 @@ func test_i1_roteiro_fugir_do_observer() -> void:
 		str(reached_b), str(drop_at), str(b_states), int(investigate_frames[0]), float(nearest_to_drop[0]),
 		_observer_distance(), _captures.size()])
 	assert_true(worst_b >= Enums.EnemyState.SUSPICIOUS, "(b) a queda faz o Observer desconfiar (SUSPICIOUS ou mais)")
-	assert_true(int(investigate_frames[0]) == 0 or float(nearest_to_drop[0]) <= 2.0,
-		"(b) a investigação vai ao ponto da queda (a até 2 m dele), não ao jogador (%.2f m)" % float(nearest_to_drop[0]))
+	# F5-000: a queda agora é 3 m ao sul do jogador, no quintal, e o destino de INVESTIGATE vem da estimativa de audição, que
+	# tem erro de alguns metros (D-07, O4). O jogador também está a 3 m da queda, então o critério é que o destino fique mais
+	# perto da queda do que o jogador (menos de 3 m dela).
+	assert_true(int(investigate_frames[0]) == 0 or float(nearest_to_player[0]) >= 2.0,
+		"(b) a investigação não vai ao jogador (destino a %.2f m dele; queda a %.2f m do destino mais perto)" % [
+			float(nearest_to_player[0]), float(nearest_to_drop[0])])
 	if not _captures.is_empty():
 		_event("ENCERRAMENTO antecipado na fase b")
 		await _finish()

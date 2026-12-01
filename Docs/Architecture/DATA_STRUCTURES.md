@@ -427,12 +427,16 @@ O jogador corre a 4,8 m/s. Só o Aggressive é mais rápido: contra ele, quebrar
 ### 3.2 Visibilidade
 
 ```
-se ângulo > fov/2 ou d > sight_range: visibility = 0
+se d > sight_range: visibility = 0
+colado = d_plano ≤ 1.0 e centro do alvo até 0.3 acima do olho      (D5-01)
+se ângulo > fov/2 e não colado: visibility = 0
 los_fraction    = pontos de amostragem visíveis / total            (raycast contra mundo e props)
 distance_factor = 1 − (d / sight_range)²
-light_factor    = lerp(0.1, 1.0, light_exposure);  se d ≤ 1.5: max(light_factor, 0.6)
+light_factor    = lerp(0.1, 1.0, light_exposure);  se d ≤ 1.5 ou colado: max(light_factor, 0.6)
 visibility      = los_fraction · distance_factor · light_factor · stance_factor · (1 − concealment)
 ```
+
+**Decisão D5-01 (decisão do usuário no Gate F4; observação O1 da validação F4-011):** a até 1,0 m no plano horizontal (do olho ao centro do alvo), o cone de visão não se aplica. Colado no inimigo, o jogador ficava fora do cone (embaixo ou atrás) e os corpos não colidem: o Observer passava por dentro do jogador agachado no escuro sem vê-lo. Alcance, linha de visão, postura, ocultação e a confirmação (§3.3) continuam valendo. Colado, vale o piso de luz de 0,6 mesmo com a distância 3D acima de 1,5 m (BUG-026: o centro do jogador rastejando fica ~1,4 m abaixo do olho). A faixa só conta com o centro do alvo até 0,3 m acima do olho: ninguém é visto sem o cone logo acima da cabeça do inimigo. No escuro, colado: agachado ≈ 0,36, rastejando ≈ 0,21, ambos acima do mínimo de confirmação de perto (0,2). A confirmação continua acumulando visibilidade × tempo: rastejando, uma passagem curta a cerca de 1 m pode não confirmar (precisa de cerca de 2,9 s na faixa; agachado 1,7 s, em pé 1,0 s). Aceito pelo Director (observação O8 da verificação F5-000 v2): rastejar continua a postura mais furtiva.
 
 ### 3.3 Suspeita, confirmação e transições
 

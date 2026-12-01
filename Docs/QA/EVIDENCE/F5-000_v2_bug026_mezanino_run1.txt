@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:38:10 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 127 arquivo(s) de teste em: res://tests/unit, res://tests/integration, res://tests/scenarios
+2026-11-30 23:38:12 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+2026-11-30 23:38:12 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+PASS  integration/qa/test_f5000_v2_bug026.gd::test_f5000_v2_controle_mezanino_em_pe_de_frente_e_visto  76 ms  (asserts: 1)
+      nota: mezanino, em pé na borda, atrás do Observer: centro a 0.800 m no plano, 0.388 m acima do olho (3D 0.889 m); visibilidade 0.5981
+2026-11-30 23:38:12 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+2026-11-30 23:38:13 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+FAIL  integration/qa/test_f5000_v2_bug026.gd::test_f5000_v2_mezanino_jogador_real_na_borda_atras_do_observer  101 ms  (asserts: 4)
+      nota: mezanino, rastejando na borda, atrás do Observer: centro a 0.800 m no plano, -0.212 m acima do olho (3D 0.828 m); visibilidade 0.2094
+      nota: mezanino, agachado na borda, atrás do Observer: centro a 0.800 m no plano, -0.212 m acima do olho (3D 0.828 m); visibilidade 0.2094
+      nota: mezanino, em pé na borda, atrás do Observer: centro a 0.800 m no plano, -0.212 m acima do olho (3D 0.828 m); visibilidade 0.2094
+      - res://tests/integration/qa/test_f5000_v2_bug026.gd:137 -> assert_true: esperado verdadeiro | precondição: em pé, o centro fica -0.212 m acima do olho (acima do limite de 0,3 m)
+      - res://tests/integration/qa/test_f5000_v2_bug026.gd:139 -> assert_almost_eq: esperado 0.0 +/- 0.0005, obtido 0.20943824771307 | mezanino, em pé na borda, atrás: fora do cone e fora da faixa de perto, não visto
+2026-11-30 23:38:13 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+2026-11-30 23:38:13 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+PASS  integration/qa/test_f5000_v2_bug026.gd::test_f5000_v2_rastejando_atras_a_0_8_e_1_0_m_no_plano_e_visto  75 ms  (asserts: 2)
+      nota: rastejando atrás a 0.8 m no chão: centro -1.362 m acima do olho; visibilidade 0.2080
+      nota: rastejando atrás a 1.0 m no chão: centro -1.362 m acima do olho; visibilidade 0.2077
+
+RESUMO: total=3 passou=2 falhou=1 sem_assert=0 tempo_total_ms=2644
+  falhou: integration/qa/test_f5000_v2_bug026.gd::test_f5000_v2_mezanino_jogador_real_na_borda_atras_do_observer
+RESULTADO: REPROVADO (codigo de saida 1)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 20 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

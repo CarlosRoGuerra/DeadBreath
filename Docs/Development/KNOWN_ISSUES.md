@@ -20,7 +20,7 @@
 
 | ID | Problema | Severidade | Situação |
 |---|---|---|---|
-| ARCH-001 | **Precisão de float no save** (achado da F2-004): o JSON do Godot 4.7 grava floats com 15 dígitos. Medido: 96% de 200 mil doubles mudam no ida e volta pelo JSON; `var_to_str` muda 34% (1 ulp); `var_to_bytes`/base64 é exato. Sem tratamento, o PER-07 (reprodutibilidade após carregar) quebra no transporte. | Alta para a F5 | **Decisão até a abertura da F5** (ADR de persistência). Recomendação: o snapshot guarda o estado de simulação em base64 de `var_to_bytes`, ou codifica floats por bits. Hoje o PER-07 valida o ida e volta em memória (exato) |
+| ARCH-001 | **Precisão de float no save** (achado da F2-004): o JSON do Godot 4.7 grava floats com 15 dígitos. Medido: 96% de 200 mil doubles mudam no ida e volta pelo JSON; `var_to_str` muda 34% (1 ulp); `var_to_bytes`/base64 é exato. Sem tratamento, o PER-07 (reprodutibilidade após carregar) quebra no transporte. | Alta para a F5 | **Decidido na abertura da F5: D5-02** (TASK_BOARD §4e): envelope JSON com o estado de simulação em base64 de `var_to_bytes`, com hash SHA-256; implementação na F5-005. Recomendação: o snapshot guarda o estado de simulação em base64 de `var_to_bytes`, ou codifica floats por bits. Hoje o PER-07 valida o ida e volta em memória (exato) |
 
 ## Riscos do projeto
 

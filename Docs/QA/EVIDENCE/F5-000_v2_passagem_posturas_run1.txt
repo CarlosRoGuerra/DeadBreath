@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 23:41:16 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 62 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f5000_v2_passagem.gd::test_f5000_v2_agachado_a_0_8_a_1_0_m_da_rota_no_escuro  1348 ms  (asserts: 2)
+      nota: pontos a 0,8–1,0 m da rota: 29; medidos 29; o mais escuro (6.5, 0.1, -2.0) (exposição 0.46)
+      nota: agachado no escuro (exposição 0.46), a 0,8–1,0 m da rota: vê o jogador em 17.05 s, a 0.99 m; visibilidade máxima 0.3580; CHASE true (em 18.72 s)
+PASS  property/qa/test_f5000_v2_passagem.gd::test_f5000_v2_em_pe_a_0_8_a_1_0_m_da_rota_no_escuro  1501 ms  (asserts: 2)
+      nota: pontos a 0,8–1,0 m da rota: 29; medidos 29; o mais escuro (6.5, 0.1, -2.0) (exposição 0.46)
+      nota: em pé no escuro (exposição 0.46), a 0,8–1,0 m da rota: vê o jogador em 17.12 s, a 0.99 m; visibilidade máxima 0.5981; CHASE true (em 18.12 s)
+PASS  property/qa/test_f5000_v2_passagem.gd::test_f5000_v2_rastejando_a_0_8_a_1_0_m_da_rota_no_escuro  1496 ms  (asserts: 4)
+      nota: pontos a 0,8–1,0 m da rota: 29; medidos 29; o mais escuro (6.5, 0.1, -2.0) (exposição 0.46)
+      nota: rastejando no escuro (exposição 0.46), a 0,8–1,0 m da rota: vê o jogador em 17.00 s, a 0.99 m; visibilidade máxima 0.2077; CHASE false (em -1.00 s)
+
+RESUMO: total=3 passou=3 falhou=0 sem_assert=0 tempo_total_ms=6664
+RESULTADO: APROVADO (codigo de saida 0)

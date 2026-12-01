@@ -151,6 +151,76 @@ func test_fora_do_fov_zera_e_o_percept_nao_vaza_a_posicao() -> void:
 	assert_true(behind_percept.position.is_equal_approx(Vector3.ZERO), "sem visibilidade, posição zerada")
 
 
+func test_d501_colado_o_cone_nao_vale_mas_luz_e_linha_de_visao_valem() -> void:
+	# D5-01: a até 1,0 m no plano, visto em qualquer direção. Atrás a 0,8 m, no escuro: (1 − (0,8/16)²) × 0,6.
+	var world: Node3D = add_isolated_world()
+	var sensor: VisionSensor = _sensor(world)
+	var behind_near: PerceivableTarget = _target(world, Vector3(0.0, 0.0, 0.8))
+	var behind_far: PerceivableTarget = _target(world, Vector3(0.0, 0.0, 1.2))
+	await wait_physics_frames(SETTLE_FRAMES)
+	var near_percept: VisualPercept = sensor.evaluate(behind_near)
+	assert_almost_eq(near_percept.visibility, (1.0 - pow(0.8 / 16.0, 2.0)) * 0.6, TOL, "atrás a 0,8 m, no escuro: visto")
+	assert_true(near_percept.position.is_equal_approx(Vector3(0.0, 1.0, 0.8)), "o percept traz o centro do alvo")
+	assert_almost_eq(sensor.evaluate(behind_far).visibility, 0.0, TOL, "atrás a 1,2 m: fora do cone, não visto")
+
+
+func test_d501_jogador_embaixo_do_olho_e_visto() -> void:
+	# O caso da validação F4-011 (O1): o inimigo passa por dentro do jogador agachado. Centro do alvo 0,4 m abaixo do olho.
+	var world: Node3D = add_isolated_world()
+	var sensor: VisionSensor = _sensor(world)
+	var target: PerceivableTarget = PerceivableTarget.new()
+	target.position = Vector3(0.0, 0.0, 0.0)
+	world.add_child(target)
+	var typed: Array[Marker3D] = [_marker(target, Vector3(0.0, 1.0, 0.0)), _marker(target, Vector3(0.0, 0.6, 0.0)),
+		_marker(target, Vector3(0.0, 0.2, 0.0))]
+	target.sample_points = typed
+	target.set_stance(Enums.Stance.CROUCH)
+	await wait_physics_frames(SETTLE_FRAMES)
+	var percept: VisualPercept = sensor.evaluate(target)
+	assert_almost_eq(percept.visibility, (1.0 - pow(0.4 / 16.0, 2.0)) * 0.6 * 0.6, TOL, "agachado embaixo do olho, no escuro: visto")
+
+
+func test_d501_colado_atras_de_uma_parede_nao_e_visto() -> void:
+	var world: Node3D = add_isolated_world()
+	var sensor: VisionSensor = _sensor(world)
+	var target: PerceivableTarget = _target(world, Vector3(0.0, 0.0, 0.8))
+	_wall(world, Vector3(0.0, 1.5, 0.4), Vector3(4.0, 3.0, 0.1), LAYER_WORLD_STATIC)
+	await wait_physics_frames(SETTLE_FRAMES)
+	assert_almost_eq(sensor.evaluate(target).visibility, 0.0, TOL, "a 0,8 m atrás de uma parede: a linha de visão vale")
+
+
+func test_bug026_rastejando_colado_no_escuro_tem_o_piso_de_luz_de_perto() -> void:
+	# Olho a 1,62 m (o do Observer) e alvo rastejando com centro a 0,2 m, 0,8 m atrás: distância 3D de 1,63 m, além dos
+	# 1,5 m do piso de luz. Na faixa de perto (D5-01) o piso vale: (1 − (d/16)²) × 0,6 × 0,35.
+	var world: Node3D = add_isolated_world()
+	var sensor: VisionSensor = VisionSensor.new()
+	sensor.position = Vector3(0.0, 1.62, 0.0)
+	world.add_child(sensor)
+	var target: PerceivableTarget = PerceivableTarget.new()
+	target.position = Vector3(0.0, 0.0, 0.8)
+	world.add_child(target)
+	var typed: Array[Marker3D] = [_marker(target, Vector3(0.0, 0.3, 0.0)), _marker(target, Vector3(0.0, 0.2, 0.0)),
+		_marker(target, Vector3(0.0, 0.1, 0.0))]
+	target.sample_points = typed
+	target.set_stance(Enums.Stance.CRAWL)
+	await wait_physics_frames(SETTLE_FRAMES)
+	var d: float = Vector3(0.0, -1.42, 0.8).length()
+	assert_true(d > VisionSensor.CLOSE_RANGE_M, "pré-condição: distância 3D além do piso de luz (%.3f m)" % d)
+	assert_almost_eq(sensor.evaluate(target).visibility, (1.0 - pow(d / 16.0, 2.0)) * 0.6 * 0.35, TOL,
+		"rastejando colado no escuro: piso de luz de perto (acima do mínimo de 0,2 para confirmar)")
+
+
+func test_d501_logo_acima_da_cabeca_o_cone_vale() -> void:
+	# Centro do alvo 1,0 m acima do olho, 0,5 m atrás (ex.: no guarda-corpo do mezanino): fora da faixa de perto e do cone.
+	var world: Node3D = add_isolated_world()
+	var sensor: VisionSensor = _sensor(world)
+	var target: PerceivableTarget = _target(world, Vector3(0.0, 1.0, 0.5))
+	_lamp(target)
+	await wait_physics_frames(SETTLE_FRAMES)
+	assert_false(VisionSensor.in_peripheral_range(Vector3(0.0, 1.0, 0.5)), "pré-condição: fora da faixa de perto")
+	assert_almost_eq(sensor.evaluate(target).visibility, 0.0, TOL, "logo acima e atrás, iluminado: não visto")
+
+
 func test_borda_do_cone_50_dentro_60_fora() -> void:
 	# 50° < 55° (visto: 0,75); 60° > 55° (zero). Centro a 8 m do olho, na mesma altura.
 	var world: Node3D = add_isolated_world()

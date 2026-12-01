@@ -346,6 +346,144 @@ ENEMY_AI.md.
 
 ---
 
+## 4e. FASE 5 — Vertical slice (aberta em 2026-11-30, com o Gate F4 aprovado)
+
+Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (inventário), §11 (objetivos), §12 (checkpoint, com a D5-02); DATA_STRUCTURES §4, §6 (reescrito pela F5-005a antes da implementação) e §8 (só o que a F5 persiste). Critério do gate (ROADMAP):
+- PER-01..10, INV-01..03, OBJ-01..03 e STL-04..06 verdes;
+- playtest com o usuário (EXP-01..06);
+- LEVEL_DESIGN.md, INVENTORY_SYSTEM.md e CHECKPOINT_SYSTEM.md escritos.
+
+**Decisões (Director e usuário)**
+- **D5-01 (usuário, no Gate F4; observação O1 da validação F4-011):** percepção de muito perto. A até 1,0 m no plano, e com o centro do alvo até 0,3 m acima do olho, o cone de visão não se aplica e vale o piso de luz de perto. Alcance, linha de visão, postura, ocultação e confirmação continuam valendo (DATA_STRUCTURES §3.2; BUG-026).
+- **D5-02 (ARCH-001, persistência):** o snapshot de checkpoint é um envelope JSON legível com o estado de simulação gravado de forma exata.
+  - O envelope tem `schema_version`, `chapter_id`, `checkpoint_id`, `timestamp_utc`, `engine_version`, `payload_encoding` = `godot_var_b64`, `payload_sha256` e `payload`.
+  - O `payload` é o base64 de `var_to_bytes(estado)`: floats de 64 bits, inteiros de 64 bits (o estado dos RNG deixa de ser string), vetores e StringName exatos.
+  - A leitura usa `bytes_to_var`, nunca a variante com objetos: o arquivo não instancia código.
+  - O hash detecta arquivo corrompido (PER-08). A versão da engine fica fixada (4.7.2); trocar de versão exige migração (RSK-08).
+  - A F5-005a reescreve DATA §6 e SYSTEM_ARCHITECTURE §8/§14 antes de implementar. Motivo: o JSON muda 96% dos doubles no ida e volta, e o PER-07 exige continuação idêntica.
+- **D5-03 (conteúdo do slice):** capítulo 1, THE INTRUSION (NARRATIVE.md), num nível novo do térreo parcial da casa, não a sandbox.
+  - Um inimigo (THE OBSERVER), 3 esconderijos, 2 rotas alternativas entre o início e a saída, 2 objetivos com pré-requisito, recursos (bombinha, água, objetos de distração).
+  - As pistas CLUE-C1-01..04 entram como documento, foto e gravação, com legenda.
+  - Narrativa N-01..N-05: os padrões propostos em NARRATIVE.md §9, sem objeção do usuário até aqui (protagonista sem nome; Vitor, Rocha e Nando; twist decidido no roteiro do slice; três finais; gravações em português do Brasil com legenda).
+- **D5-04 (arte do slice, proposta do Director):** ambiente com assets CC0 (D-06) e materiais procedurais; inimigos continuam greybox (D4-05) até a decisão D-05. Confirmar com o usuário na aprovação do greybox.
+
+**Ondas e escritores**
+- **Onda A (paralela):** F5-001 (Level Designer) ∥ F5-003 (Gameplay Engineer "inventário") ∥ F5-004 (Gameplay Engineer "objetivos") ∥ F5-005a (Software Architect: contrato D5-02, papel Saveable, SnapshotSchema).
+  - Só o "inventário" altera `player_root.gd` e `player.tscn` nesta onda; o "objetivos" não toca no jogador.
+  - Só o Level Designer altera `content/levels/` e `tools/level/`.
+- **Sub-gate do usuário:** aprovação do greybox do térreo (F5-001) antes da F5-006.
+- **Onda B:** F5-002 (Gameplay + AI: esconderijos, desenvolvidos na sandbox e depois postos no nível) ∥ F5-005b (Software Architect: CheckpointManager e sequência de captura).
+- **Onda C:** F5-006 arte ∥ F5-007 fuga e roteiro; depois F5-008 revisão, F5-009 QA (com o playtest do usuário) e F5-010 documentação.
+
+**Pendências de fases anteriores tratadas aqui**
+- ARCH-001 (D5-02).
+- GAME-001 (fsync): reavaliar com o CheckpointManager.
+- GAME-003: iluminação mais escura que a da sandbox, no alvo de ART_DIRECTION §3.
+- GAME-005: usar a água.
+- GAME-011: queda alcançável no nível.
+- GAME-013 e GAME-018: determinismo da navegação na recarga, exigido pelo PER-07 com inimigo.
+- GAME-014: rearme da captura.
+- GAME-019: ronda do inimigo confinado; pontos de patrulha fora do giro dos painéis.
+- GAME-020: porta travada e o jogador.
+- TEST-006: tempo da suíte padrão.
+- F4-002: acessor do estado do RNG acústico para o snapshot.
+
+### F5-000 · Percepção de muito perto (D5-01)
+- **Responsável:** Director (implementação) · QA Engineer (verificação) · **Esforço:** LOW · **Status:** DONE (verificação F5-000 v2 do QA: APROVADO; BUG-026 fechado; O8 aceito).
+  - `VisionSensor.PERIPHERAL_RANGE_M` = 1,0 m, `PERIPHERAL_MAX_RISE_M` = 0,3 m, piso de luz de perto na faixa (BUG-026).
+  - 5 testes em `tests/integration/perception/test_vision_sensor.gd`, com mutação pega.
+  - O QA verificou a D5-01 (v1: APROVADO COM RESSALVA, BUG-026) e adaptou o roteiro de playtest (esconderijo a 4,3 m da rota). Na v2, BUG-026 fechado. O8 aceito: rastejando, uma passagem de 1 s a cerca de 1 m é vista, mas não confirma (precisa de cerca de 2,9 s na faixa).
+
+### F5-001 · Planta e greybox do térreo parcial
+- **Responsável:** Level Designer · **Esforço:** HIGH · **Depende de:** F4 · **Status:** READY
+- **Descrição:** planta do térreo da casa dos Teixeira para o capítulo 1, em `content/levels/ch1_terreo.tscn`. Inclui:
+  - salas da narrativa (sala com a secretária eletrônica, cozinha com a geladeira, corredor, hall e cômodos de serviço);
+  - 2 rotas alternativas do início à saída, com riscos diferentes (corredor curto e exposto contra volta longa por áreas escuras);
+  - 3 posições de esconderijo (marcadores do grupo `hideable_slot` para a F5-002) e pontos de recurso e de pista;
+  - salas e portais acústicos; portas (uma trancada no início, aberta por objetivo);
+  - rota do Observer com pontos fora do giro dos painéis (GAME-019);
+  - malha de navegação assada com links de porta (`tools/level/bake_navmesh.gd`);
+  - luz no alvo de ART_DIRECTION §3 (GAME-003); um ponto de queda alcançável (GAME-011).
+  
+  Entrega a primeira versão de `Docs/Design/LEVEL_DESIGN.md`.
+- **Testes:**
+  - pontos da rota alcançáveis;
+  - as duas rotas ligam o início à saída, cada uma com a outra bloqueada;
+  - nenhum ponto de patrulha a menos de 1,2 m de uma dobradiça;
+  - esconderijos e pistas alcançáveis;
+  - grafo acústico montado;
+  - medição de luz no alvo;
+  - ARC-02 (unicidade de `persist_id`) com alvo real.
+- **Evidências:** saídas dos testes e capturas de tela do greybox para a aprovação do usuário (sub-gate).
+
+### F5-002 · Esconderijos: Hideable, HidingComponent e inspeção pela IA
+- **Responsável:** Gameplay Engineer + AI Engineer · **Esforço:** EXTRA HIGH · **Depende de:** F4-004 (no nível: F5-001) · **Status:** BACKLOG (onda B)
+- **Descrição:**
+  - `Hideable` e `HidingComponent` (COMPONENT_CONTRACTS §9). Entrar e sair: interação com ruído (`enter_noise_db`, `exit_noise_db`), ocultação no `PerceivableTarget` e `is_hidden` no tick do PlayerRoot.
+  - Escondido, a respiração continua e é abafada (`muffle_db`).
+  - Inspeção pelo inimigo: `EnemyWorldQuery.hideables_near` com o grupo `hideable`, e `inspect(by_enemy_id)` (ENM-INV-2, AI-08 real). A IA decide por pistas, nunca pela ocupação.
+  - Tipos do slice: guarda-roupa, debaixo da cama e atrás de móvel.
+- **Testes:**
+  - STL-04 (escondido, calmo, fora da visão: o inimigo passa a 2 m sem detectar, 20 rodadas);
+  - STL-05 (perseguição, quebra de linha de visão e esconderijo levam a RETURN sem captura);
+  - STL-06 (entrar à vista do inimigo é descoberta; os ruídos de entrada e saída saem);
+  - AI-08 com esconderijo real;
+  - AI-06 continua (a ocupação não vaza para a IA).
+
+### F5-003 · Inventário básico e UI mínima
+- **Responsável:** Gameplay Engineer · **Esforço:** MEDIUM · **Depende de:** F2-005 · **Status:** READY
+- **Descrição:**
+  - `InventoryModel` (L1) no contrato §10 com `ItemCatalog` e `ItemDefinition` (DATA §4): capacidade, pilha, cargas, `use()` com `ItemUseResult`.
+  - `Inventory` (L2, Saveable).
+  - Migração da bombinha da F2 (3 doses por unidade) sem mudar o comportamento verificado (PHY e testes da F2).
+  - Itens do slice: bombinha, água (uso: GAME-005), objeto de distração e chave.
+  - UI mínima: lista, usar e quantidade; tecla no remapeamento.
+- **Testes:** INV-01..03; a bombinha continua passando nos testes da F2; uso da água; pickup que não cabe fica no mundo; serialização com `to_dict`/`from_dict` idempotente.
+
+### F5-004 · Objetivos: ObjectiveGraph e ObjectiveManager
+- **Responsável:** Gameplay Engineer · **Esforço:** HIGH · **Depende de:** F1 · **Status:** READY
+- **Descrição:**
+  - `ObjectiveGraph` (L1, §11): conclusão por qualquer condição (OR), cada uma com pré-requisitos (AND), recompensas entregues uma vez.
+  - `ObjectiveManager` (L2, Saveable) recebe eventos por id (interação, pickup, área, pista lida) e publica as mudanças no EventBus.
+  - Dica mínima de objetivo na UI.
+  - Definições do slice em `.tres` (dois objetivos e o objetivo de fuga), escritas com o Level Designer.
+- **Testes:** OBJ-01..03; evento repetido não conclui duas vezes; `to_dict`/`from_dict` idempotente; objetivo bloqueado não aparece.
+
+### F5-005 · Checkpoint, Saveable, sequência de captura e estado dos RNG
+- **Responsável:** Software Architect · **Esforço:** EXTRA HIGH · **Depende de:** F5-003, F5-004 · **Status:** READY (F5-005a) · BACKLOG (F5-005b)
+- **F5-005a (onda A):**
+  - D5-02 nos documentos (DATA §6, SYSTEM_ARCHITECTURE §8 e §14);
+  - `SnapshotSchema` (L1: montar, validar, migrar, envelope e hash);
+  - papel Saveable e varredura do grupo;
+  - acessores do estado dos RNG (fisiologia, acústica F4-002, inimigos).
+- **F5-005b (onda B):**
+  - `CheckpointManager` (L2) com `reach` e `restore_last`;
+  - a sequência de captura completa de §12 (8 passos), no lugar da tela provisória (D4-04);
+  - rearme da captura (GAME-014);
+  - `EnemyController.reset_to` com o estado inicial do checkpoint;
+  - determinismo da navegação na recarga (GAME-013, GAME-018);
+  - fsync (GAME-001).
+- **Testes:** PER-01..10, com o PER-07 campo a campo nos dois pontos de DATA §6.1 e com o inimigo em cena; snapshot inválido, versão maior e hash errado (PER-08); falha simulada de gravação (PER-09).
+
+### F5-006 · Arte básica do slice
+- **Responsável:** Art & Environment · **Esforço:** HIGH · **Depende de:** F5-001 aprovado pelo usuário · **Status:** BACKLOG
+- **Descrição:** materiais e props do térreo (D5-04: CC0 com licença registrada em ASSET_LICENSES e materiais procedurais), iluminação final do slice e névoa (ART_DIRECTION). Inimigos continuam greybox. Medição com janela do custo de GPU (F7 traz a medição completa).
+- **Testes:** luz no alvo de ART_DIRECTION §3; licenças conferidas (RSK-11); desempenho com janela registrado.
+
+### F5-007 · Sequência de fuga, roteiro do slice e playtest
+- **Responsável:** Director + Level Designer + QA · **Esforço:** EXTRA HIGH · **Depende de:** F5-001..F5-006 · **Status:** BACKLOG
+- **Descrição:**
+  - Roteiro do slice: início, as duas rotas, os objetivos, as pistas CLUE-C1-01..04, a saída.
+  - Sequência de fuga completa; demo de 15 a 25 minutos.
+  - Pistas em texto e gravação (português do Brasil com legenda; voz: decidir com o usuário entre gravação e provisória).
+  - Playtest com o usuário guiado por questionário (EXP-01..06) e métricas automáticas (tempo até a primeira detecção, fugas com sprint, taxa de captura por perseguição).
+- **Testes:** o roteiro completo roda de ponta a ponta em headless com entradas simuladas (as duas rotas); EXP-01..06 com o usuário.
+
+### F5-008 · Revisão técnica — Technical Reviewer · HIGH · BACKLOG
+### F5-009 · Validação de QA (com o playtest do usuário) — QA Engineer · EXTRA HIGH · BACKLOG
+### F5-010 · Documentação — Director · LOW · BACKLOG
+LEVEL_DESIGN.md (final), INVENTORY_SYSTEM.md, CHECKPOINT_SYSTEM.md; ENEMY_AI.md com esconderijos.
+
 ## 5. Backlog das Fases 5–6 (resumo; cards completos ao abrir cada fase — DIR-02)
 
 | ID | Tarefa | Responsável | Esforço | Depende de |
