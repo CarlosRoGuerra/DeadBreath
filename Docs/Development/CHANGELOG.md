@@ -4,7 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
-### Fase 4 — IA inimiga (2026-11-30; Gate F4 aguardando aprovação do usuário)
+### Fase 4 — IA inimiga (2026-11-30; Gate F4 aprovado pelo usuário em 2026-11-30)
 
 #### Adicionado
 - THE OBSERVER: inimigo greybox que patrulha a casa, abre portas, desconfia, investiga sons, persegue, perde o contato, procura e volta à rota; captura com tela provisória e reinício.

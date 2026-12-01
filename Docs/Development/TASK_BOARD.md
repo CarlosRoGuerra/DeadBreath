@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Atualizado | 2026-11-20 |
-| Fase atual | **FASE 3 — Furtividade e áudio** (Gate F2 aprovado pelo usuário em 2026-11-20) |
+| Atualizado | 2026-11-30 |
+| Fase atual | **FASE 5 — Vertical slice** (Gate F4 aprovado pelo usuário em 2026-11-30) |
 | Estados | BACKLOG · READY · IN_PROGRESS · REVIEW · TESTING · APPROVED · BLOCKED |
 
 Uma tarefa só fica **APPROVED** com: implementação concluída, critérios atendidos, testes executados (com saída registrada), revisão técnica concluída e documentação atualizada.

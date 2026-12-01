@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Atualizado | 2026-11-20 |
-| Fase atual | **FASE 4 — IA inimiga** (Gate F3 aprovado em 2026-11-24) |
+| Atualizado | 2026-11-30 |
+| Fase atual | **FASE 5 — Vertical slice** (Gate F4 aprovado pelo usuário em 2026-11-30) |
 | Responsável | Project Director |
 
 Cada fase termina num **gate**. A fase seguinte só começa com o gate aprovado: critérios cumpridos, testes executados com evidência, revisão técnica concluída, documentação atualizada e aprovação do usuário.
@@ -119,7 +119,7 @@ Protótipo controlável em primeira pessoa numa sandbox greybox.
 
 **Gate F4:** AI-01..08, PHY-12 e ARC-01 verdes; medição de desempenho registrada; playtest curto na sandbox; ENEMY_AI.md escrito.
 
-**Gate F4: PRONTO, aguardando a aprovação do usuário** (2026-11-30).
+**Gate F4: APROVADO pelo usuário em 2026-11-30** ("aprovado pode implementar", em resposta ao pedido de aprovação do gate; o "pode implementar" autorizou a percepção de muito perto, D5-01, primeira decisão da F5).
 1. AI-01..08, PHY-12 e ARC-01: ✔ verdes. O ARC-01 é por texto, com resíduo aceito (GAME-015); o AI-06 é a prova comportamental do firewall.
 2. Medição de desempenho: ✔ `Docs/QA/PERFORMANCE.md`. Fora do orçamento: a propagação de um som com 3 inimigos (PERF-001, GAME-016), com plano antes da F6.
 3. Playtest curto na sandbox: ✔ roteiro automatizado do QA (5 fases: passar despercebido, investigação, perseguição, perda de contato, captura), em duas execuções idênticas. Proposto ao usuário um playtest manual de `sandbox_ia.tscn`.
