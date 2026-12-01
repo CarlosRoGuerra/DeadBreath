@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 20:42:04 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 55 arquivo(s) de teste em: res://tests/property
+2026-11-30 20:42:05 [WARN] [audio] sem arquivo para impact_test (marcha )
+FAIL  property/qa/test_f4011_correcoes.gd::test_i_investigacao_a_partir_do_canto_do_degrau_do_hall_prende_o_observer  998 ms  (asserts: 1)
+      nota: investigação a partir do canto do degrau (impacto no corredor): chegou a 3 m do impacto false; maior parada 13.5 s; colisão final Degrau_01; estados SEARCH:1200; posição (17.87591, 0.0, -0.990957)
+      - res://tests/property/qa/test_f4011_correcoes.gd:367 -> assert_true: esperado verdadeiro | investigação a partir do degrau: chega ao impacto ou não fica parado (parada 13.5 s; chegou false)
+
+RESUMO: total=1 passou=0 falhou=1 sem_assert=0 tempo_total_ms=2427
+  falhou: property/qa/test_f4011_correcoes.gd::test_i_investigacao_a_partir_do_canto_do_degrau_do_hall_prende_o_observer
+RESULTADO: REPROVADO (codigo de saida 1)

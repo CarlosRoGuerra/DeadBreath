@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:51:40 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 55 arquivo(s) de teste em: res://tests/property
+FAIL  property/qa/test_f4011_correcoes.gd::test_a_objeto_no_arco_de_outra_porta_nao_prende_o_observer_para_sempre  3631 ms  (asserts: 3)
+      nota: objeto no arco de door_hall_quintal (outra porta), 120 s: { "worst_stall_s": 17.8, "toggles": 13, "entries": 1, "passed": false, "final": "PATROL" }
+      - res://tests/property/qa/test_f4011_correcoes.gd:85 -> assert_true: esperado verdadeiro | a parada máxima fica abaixo de 9 s (17.8 s)
+2026-11-24 09:51:45 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+FAIL  property/qa/test_f4011_correcoes.gd::test_b_obstaculo_no_meio_da_rota_sem_porta_nao_prende_o_observer  702 ms  (asserts: 1)
+      nota: obstáculo de 1 m no meio da rota (sem porta), 60 s: chegou ao ponto: false; maior parada 57.4 s; posição final (0.0, -0.009203, 3.439997); estado PATROL
+      - res://tests/property/qa/test_f4011_correcoes.gd:124 -> assert_true: esperado verdadeiro | obstáculo fora de porta: o Observer contorna ou desiste (parada 57.4 s; chegou false)
+2026-11-24 09:51:45 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+2026-11-24 09:51:46 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+2026-11-24 09:51:46 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/qa/test_f4011_correcoes.gd::test_c_rastejando_colado_e_iluminado_e_confirmado_longe_nao_confirma_parado  384 ms  (asserts: 3)
+      nota: rastejando, iluminado, 2,4 m: { "chase_s": 1.73333333333333, "distance": 0.83000099658966 }
+      nota: rastejando, iluminado, 2,7 m: { "chase_s": 2.75, "distance": 0.48000168800354 }
+      nota: rastejando, no escuro, 2,0 m: { "chase_s": -1.0, "distance": -1.0 }
+FAIL  property/qa/test_f4011_correcoes.gd::test_d_porta_aberta_pelo_inimigo_sai_com_fonte_dele_e_nao_volta_ao_sensor_dele  376 ms  (asserts: 4)
+      nota: porta aberta pelo Observer: fontes dos ruídos de porta ouvidos pelo jogador ["enemy_observer"]; sons no sensor do Observer nos 6 quadros seguintes 0; eventos de inimigo na memória do monitor logo depois 0
+      - res://tests/property/qa/test_f4011_correcoes.gd:201 -> assert_true: esperado verdadeiro | o monitor do jogador recebe a porta do inimigo como som de inimigo
+PASS  property/qa/test_f4011_correcoes.gd::test_e_pausa_na_captura_congela_a_contagem_e_o_reinicio_vem_depois  412 ms  (asserts: 4)
+      nota: captura: fade antes da pausa 1.00; durante 3 s de pausa: fade 1.00, reinícios 0; após despausar, reinício em 90 quadros; capturas 1
+PASS  property/qa/test_f4011_correcoes.gd::test_f_porta_aberta_pelo_jogador_sai_com_a_fonte_da_porta  351 ms  (asserts: 2)
+      nota: porta aberta pelo jogador: fontes dos ruídos de porta ["door_sala_cozinha"]
+
+RESUMO: total=6 passou=3 falhou=3 sem_assert=0 tempo_total_ms=7728
+  falhou: property/qa/test_f4011_correcoes.gd::test_a_objeto_no_arco_de_outra_porta_nao_prende_o_observer_para_sempre
+  falhou: property/qa/test_f4011_correcoes.gd::test_b_obstaculo_no_meio_da_rota_sem_porta_nao_prende_o_observer
+  falhou: property/qa/test_f4011_correcoes.gd::test_d_porta_aberta_pelo_inimigo_sai_com_fonte_dele_e_nao_volta_ao_sensor_dele
+RESULTADO: REPROVADO (codigo de saida 1)

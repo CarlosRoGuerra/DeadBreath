@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:06:14 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 49 arquivo(s) de teste em: res://tests/property
+SCRIPT ERROR: Parse Error: The method "set_scripted_input()" is not present on the inferred type "PlayerRoot" (but may be present on a subtype). (Warning treated as error.)
+   at: GDScript::reload (res://tests/property/qa/test_f4011_portas.gd:235)
+   GDScript backtrace (most recent call first):
+       [0] _run_file (res://tests/run_all.gd:206)
+       [1] _execute (res://tests/run_all.gd:140)
+       [2] _process (res://tests/run_all.gd:97)
+ERROR: Failed to load script "res://tests/property/qa/test_f4011_portas.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _run_file (res://tests/run_all.gd:206)
+       [1] _execute (res://tests/run_all.gd:140)
+       [2] _process (res://tests/run_all.gd:97)
+FAIL  property/qa/test_f4011_portas.gd::(carga)  0 ms  (asserts: 0)
+      - script nao carrega: erro de parse ou aviso tratado como erro (veja SCRIPT ERROR acima)
+PASS  property/qa/test_f4011_visao.gd::test_v1_vision_occluder_esconde_o_jogador  42 ms  (asserts: 4)
+      nota: vision_occluder a meio caminho: visibilidade sem objeto 0.750, com objeto 0.000
+      nota: 3 s escondido atrás do vision_occluder: PATROL:180
+PASS  property/qa/test_f4011_visao.gd::test_v2_objeto_movel_na_camada_2_tambem_esconde  4 ms  (asserts: 1)
+      nota: objeto móvel (camada 2) no caminho: visibilidade 0.000
+FAIL  property/qa/test_f4011_visao.gd::test_v3_limite_do_cone_de_visao_fica_em_55_graus  4 ms  (asserts: 2)
+      nota: cone de 110°: alvo a 54° visibilidade 0.000; alvo a 56° visibilidade 0.000
+      - res://tests/property/qa/test_f4011_visao.gd:93 -> assert_true: esperado verdadeiro | a 54° (dentro do cone): visto, visibilidade 0.000
+2026-11-24 09:06:16 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+FAIL  property/qa/test_f4011_visao.gd::test_v4_rastejando_perto_e_iluminado_nao_vai_a_chase  143 ms  (asserts: 3)
+      nota: rastejando a 1,5 m, iluminado: visibilidade 0.347; 10 s: PATROL:25, SUSPICIOUS:27, INVESTIGATE:548
+      - res://tests/property/qa/test_f4011_visao.gd:110 -> assert_almost_eq: esperado 0.35 +/- 0.001, obtido 0.34692369366383 | rastejando, iluminado, a 1,5 m: 0,35
+2026-11-24 09:06:16 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/qa/test_f4011_visao.gd::test_v5_agachado_iluminado_a_3_m_vai_a_chase  51 ms  (asserts: 1)
+      nota: agachado, iluminado, a 3 m: CHASE em 62 quadros (1.03 s)
+PASS  property/qa/test_f4011_visao.gd::test_v6_limiares_de_exposicao_a_8_m_em_pe  4 ms  (asserts: 4)
+      nota: a 8 m em pé: exposição 0,15 → 0.1762; 0,47 → 0.3922; 0,49 → 0.4057 (limiar de confirmação 0,40)
+2026-11-24 09:06:16 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/qa/test_f4011_visao.gd::test_v7_exposicao_015_a_8_m_nao_confirma_de_longe_mas_confirma_de_perto  110 ms  (asserts: 2)
+      nota: exposição 0,15, alvo parado a 8 m: estados PATROL:53, SUSPICIOUS:53, INVESTIGATE:277, CHASE:1; CHASE em 384 quadros, a 0.47 m do alvo
+
+RESUMO: total=8 passou=5 falhou=3 sem_assert=1 tempo_total_ms=2407
+  falhou: property/qa/test_f4011_portas.gd::(carga)
+  falhou: property/qa/test_f4011_visao.gd::test_v3_limite_do_cone_de_visao_fica_em_55_graus
+  falhou: property/qa/test_f4011_visao.gd::test_v4_rastejando_perto_e_iluminado_nao_vai_a_chase
+RESULTADO: REPROVADO (codigo de saida 1)

@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:12:53 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 50 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f4011_captura.gd::test_c1_captura_so_em_chase_e_uma_vez_so  520 ms  (asserts: 5)
+      nota: captura em 60 quadros; estado no quadro da captura: CHASE; capturas 1; reinícios 1
+FAIL  property/qa/test_f4011_captura.gd::test_c2_nao_ha_captura_com_o_jogo_pausado  313 ms  (asserts: 3)
+      nota: CHASE em 61 quadros (estado CHASE ao pausar); capturas com o jogo pausado: 1; depois de despausar: 1
+      - res://tests/property/qa/test_f4011_captura.gd:97 -> assert_eq: esperado 0, obtido 1 | com o jogo pausado não há captura
+FAIL  property/qa/test_f4011_captura.gd::test_c3_pausa_durante_a_contagem_da_captura_documenta_bug  298 ms  (asserts: 3)
+      nota: tela de captura: pausa aberta com a contagem em curso; reinícios durante a pausa de 3 s: 1 (primeiro reinício no quadro 150 da pausa); menu aberto: false
+      - res://tests/property/qa/test_f4011_captura.gd:131 -> assert_eq: esperado 0, obtido 1 | BUG-021 reproduzido: o reinício acontece com o jogo pausado (esperado: 0 durante a pausa)
+PASS  property/qa/test_f4011_captura.gd::test_c4_capturado_segurando_um_objeto_nao_arremessa_e_mantem_a_mao  371 ms  (asserts: 5)
+      nota: capturado segurando um objeto no quadro 58; locked=true; ainda segura após 'throw': true
+
+RESUMO: total=4 passou=2 falhou=2 sem_assert=0 tempo_total_ms=3135
+  falhou: property/qa/test_f4011_captura.gd::test_c2_nao_ha_captura_com_o_jogo_pausado
+  falhou: property/qa/test_f4011_captura.gd::test_c3_pausa_durante_a_contagem_da_captura_documenta_bug
+RESULTADO: REPROVADO (codigo de saida 1)

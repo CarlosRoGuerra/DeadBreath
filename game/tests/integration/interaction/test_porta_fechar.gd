@@ -159,6 +159,31 @@ func test_painel_que_bate_num_corpo_para_e_faz_som_de_40_db() -> void:
 	assert_not_null(batida, "a batida faz door_normal de 40 dB")
 
 
+func test_get_blocker_devolve_o_corpo_que_trava_e_null_depois_de_liberar() -> void:
+	# BUG-017 v3 (QA F4-011): o inimigo precisa saber se é ele quem trava o painel.
+	var root: Node3D = add_child_autofree(Node3D.new()) as Node3D
+	_world(root)
+	var door: Door = _spawn(root, Door.State.OPEN)
+	var obstacle: StaticBody3D = StaticBody3D.new()
+	obstacle.collision_layer = OBSTACLE_LAYER
+	obstacle.position = Vector3(0.45, 1.0, 0.0)
+	var shape_node: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = Vector3(0.3, 2.0, 0.3)
+	shape_node.shape = box
+	obstacle.add_child(shape_node)
+	root.add_child(obstacle)
+	await wait_physics_frames(SETTLE_FRAMES)
+	assert_null(door.get_blocker(), "parada e livre: sem bloqueador")
+	door.interact(_context(false))
+	await wait_physics_frames(BLOCK_FRAMES)
+	assert_eq(door.get_blocker(), obstacle, "travada: o bloqueador é o corpo no arco")
+	obstacle.queue_free()
+	await wait_physics_frames(BLOCK_FRAMES)
+	assert_null(door.get_blocker(), "o corpo saiu: sem bloqueador")
+	assert_false(door.is_blocked(), "e o painel volta a andar")
+
+
 func test_segunda_interacao_com_a_porta_em_movimento_nao_inverte() -> void:
 	var root: Node3D = add_child_autofree(Node3D.new()) as Node3D
 	_world(root)

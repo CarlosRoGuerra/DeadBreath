@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:07:29 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 49 arquivo(s) de teste em: res://tests/property
+FAIL  property/qa/test_f4011_firewall.gd::test_jogador_fora_de_visao_e_silencioso_dah_a_mesma_decisao_em_dois_lugares  909 ms  (asserts: 7)
+      nota: sala (1.5, 0.0, -1.0): quadros com o jogador visível 0; eventos de ruído do jogador 2
+      nota: cozinha (9.0, 0.0, -4.5): quadros com o jogador visível 0; eventos de ruído do jogador 2
+      nota: estados do Observer na janela (sala): 2 tipos; primeiros 3 quadros: [[0, (21.0, 0.0, -2.0), 1.2, (21.0, 0.0, -2.0), &"", &""], [0, (21.0, 0.0, -2.0), 1.2, (21.0, 0.0, -2.0), &"", &""], [0, (21.0, 0.0, -2.0), 1.2, (21.0, 0.0, -2.0), &"", &""]]
+      - res://tests/property/qa/test_f4011_firewall.gd:69 -> assert_eq: esperado 0, obtido 2 | pré-condição: o jogador não faz ruído na sala (silêncio)
+      - res://tests/property/qa/test_f4011_firewall.gd:70 -> assert_eq: esperado 0, obtido 2 | pré-condição: o jogador não faz ruído na cozinha (silêncio)
+      - res://tests/property/qa/test_f4011_firewall.gd:79 -> assert_eq: esperado -1, obtido 51 | as decisões do Observer são idênticas em todos os quadros (primeiro diferente: 51)
+PASS  property/qa/test_f4011_portas.gd::test_d1_porta_trancada_no_caminho_nao_e_atravessada_e_nao_prende_o_observer  1300 ms  (asserts: 6)
+      nota: porta trancada: Observer em x < 5.3: false; pontos da rota alcançáveis visitados: 4; maior parada 7.1 s; capturas 0; estado final SEARCH
+PASS  property/qa/test_f4011_portas.gd::test_d2_porta_fechada_no_caminho_e_aberta_pelo_observer  885 ms  (asserts: 4)
+      nota: porta fechada na rota: chegou ao corredor: true em 21.4 s; porta quintal-hall aberta pelo Observer: true; porta hall-corredor: true
+PASS  property/qa/test_f4011_portas.gd::test_d3_trancar_a_porta_enquanto_o_observer_se_aproxima_nao_o_deixa_passar  1890 ms  (asserts: 3)
+      nota: porta trancada ao se aproximar (t=13.15 s): Observer passou para o corredor: false; maior parada 7.1 s; estado final PATROL
+FAIL  property/qa/test_f4011_portas.gd::test_d4_objeto_no_arco_do_painel_trava_a_porta_e_o_observer_fica_preso_documenta_bug  2666 ms  (asserts: 2)
+      nota: objeto no arco (camada 2): porta bloqueada em 4560 quadros; Observer passou: false; maior parada 76.7 s; ângulo do painel 64.3°; estado PATROL
+      - res://tests/property/qa/test_f4011_portas.gd:221 -> assert_true: esperado verdadeiro | o Observer não fica preso ao objeto no arco por 30 s ou mais (BUG-017: maior parada 76.7 s)
+PASS  property/qa/test_f4011_portas.gd::test_d5_jogador_no_arco_da_porta_nao_e_penetrado_nem_empurrado  871 ms  (asserts: 2)
+      nota: jogador no arco (45°): penetração em 0 quadros; deslocamento 0.000 m; porta bloqueada pelo jogador: false; porta aberta pelo Observer: false; ângulo 0.0°
+PASS  property/qa/test_f4011_visao.gd::test_v1_vision_occluder_esconde_o_jogador  38 ms  (asserts: 4)
+      nota: vision_occluder a meio caminho: visibilidade sem objeto 0.750, com objeto 0.000
+      nota: 3 s escondido atrás do vision_occluder: PATROL:180
+PASS  property/qa/test_f4011_visao.gd::test_v2_objeto_movel_na_camada_2_tambem_esconde  5 ms  (asserts: 1)
+      nota: objeto móvel (camada 2) no caminho: visibilidade 0.000
+PASS  property/qa/test_f4011_visao.gd::test_v3_cone_de_55_graus_com_o_olho_nivelado  4 ms  (asserts: 2)
+      nota: olho nivelado, cone de 110°: alvo a 54° visibilidade 0.859; alvo a 56° visibilidade 0.000
+PASS  property/qa/test_f4011_visao.gd::test_v3b_olho_em_patrulha_olha_para_o_chao_e_estreita_o_cone_documenta_bug  5 ms  (asserts: 3)
+      nota: olho em patrulha: inclinação -30.0°; alvo a 47° (ao nível dos olhos) visibilidade 0.859; alvo a 52° visibilidade 0.000
+2026-11-24 09:07:39 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/qa/test_f4011_visao.gd::test_v4_rastejando_perto_e_iluminado_nao_vai_a_chase  135 ms  (asserts: 3)
+      nota: rastejando a 1,5 m, iluminado: visibilidade 0.347; 10 s: PATROL:25, SUSPICIOUS:27, INVESTIGATE:548
+2026-11-24 09:07:40 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/qa/test_f4011_visao.gd::test_v5_agachado_iluminado_a_3_m_vai_a_chase  52 ms  (asserts: 1)
+      nota: agachado, iluminado, a 3 m: CHASE em 62 quadros (1.03 s)
+PASS  property/qa/test_f4011_visao.gd::test_v6_limiares_de_exposicao_a_8_m_em_pe  5 ms  (asserts: 4)
+      nota: a 8 m em pé: exposição 0,15 → 0.1762; 0,47 → 0.3922; 0,49 → 0.4057 (limiar de confirmação 0,40)
+2026-11-24 09:07:40 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/qa/test_f4011_visao.gd::test_v7_exposicao_015_a_8_m_nao_confirma_de_longe_mas_confirma_de_perto  114 ms  (asserts: 2)
+      nota: exposição 0,15, alvo parado a 8 m: estados PATROL:53, SUSPICIOUS:53, INVESTIGATE:277, CHASE:1; CHASE em 384 quadros, a 0.47 m do alvo
+
+RESUMO: total=14 passou=12 falhou=2 sem_assert=0 tempo_total_ms=11053
+  falhou: property/qa/test_f4011_firewall.gd::test_jogador_fora_de_visao_e_silencioso_dah_a_mesma_decisao_em_dois_lugares
+  falhou: property/qa/test_f4011_portas.gd::test_d4_objeto_no_arco_do_painel_trava_a_porta_e_o_observer_fica_preso_documenta_bug
+RESULTADO: REPROVADO (codigo de saida 1)

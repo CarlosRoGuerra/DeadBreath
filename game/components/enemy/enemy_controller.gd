@@ -31,6 +31,9 @@ extends CharacterBody3D
 ##   este inimigo como ator (ruído de 50 dB sai da própria porta). O agente espera a porta abrir. Se a porta relata
 ##   bloqueio (o painel encosta no inimigo, camadas 2, 3 e 4), o inimigo recua RETREAT_M para fora do arco e espera de
 ##   novo: a porta nunca empurra nem prende o inimigo. Porta trancada não é rota (EnemyDoorLinkGate).
+## - Travamento (D4-11, validação F4-011 v2): subida de degrau (STEP_HEIGHT_M), desvio e desistência do destino
+##   (STUCK_TIMEOUT_S) e suspensão de link de porta que só volta com a porta destravada (LINK_SUSPEND_S). Ver as
+##   constantes.
 ## - Passos (PHY-12 e legendas): a cada STRIDE_*_M percorrido no chão, FOOTSTEP (andar) ou RUNNING (perseguição), com o
 ##   modificador de superfície de NoiseLevels. A marcha vem da velocidade do intent e do perfil.
 ## - reset_to: cérebro novo, semente do RNG de volta ao valor inicial, posição de spawn, captura rearmada. Estado
@@ -62,7 +65,47 @@ const STRIDE_WALK_M: float = 0.7
 const STRIDE_RUN_M: float = 1.1
 const SPEED_EPSILON: float = 0.001
 const LOOK_EPSILON_M: float = 0.001
-const PITCH_MAX_DEG: float = 30.0
+## BUG-019 (QA F4-011): com 30°, o olho mirava o chão da rota e o cone efetivo encolhia de 55° para cerca de 48,5°.
+const PITCH_MAX_DEG: float = 10.0
+## BUG-017 (QA F4-011): a passagem por porta desiste depois deste tempo (painel travado por um objeto no arco) e o link
+## daquela porta fica desligado por LINK_SUSPEND_S, para a navegação procurar outro caminho; depois é religado.
+const PASSAGE_TIMEOUT_S: float = 6.0
+const LINK_SUSPEND_S: float = 12.0
+## BUG-017 reaberto (QA F4-011 v2): o link religado a cada 12 s levava o Observer de volta ao arco travado. Agora o
+## link só volta com a porta destravada (painel parado ou livre). Se a porta não está travada (o bloqueio era outro),
+## cada nova suspensão do mesmo link dobra o tempo, até LINK_SUSPEND_MAX_S; a contagem esquece depois de
+## LINK_STRIKE_MEMORY_S com o link ligado.
+const LINK_SUSPEND_MAX_S: float = 120.0
+const LINK_STRIKE_MEMORY_S: float = 60.0
+## BUG-017, segundo caso, e BUG-023 (QA F4-011 v2): tentando andar e sem sair do lugar (menos de STUCK_MOVE_M) por
+## STUCK_TIMEOUT_S, o inimigo está preso. A recuperação, em ordem:
+##   1. porta travada (painel parado no meio do arco) com link a até STUCK_LINK_RADIUS_M: suspende esse link;
+##   2. até MAX_DETOURS desvios para o lado (DETOUR_SIDE_M, recuando DETOUR_BACK_M), escolhidos por test_move;
+##   3. desiste: suspende o link de porta próximo ou, sem porta, marca o destino como bloqueado por BLOCKED_TARGET_S
+##      (EnemyWorldQuery.mark_blocked: o cérebro troca de destino pelas regras de inalcançável) e recua.
+## A malha não conhece objetos dinâmicos (um objeto arremessado no caminho): sem isso, o inimigo ficava parado.
+const STUCK_TIMEOUT_S: float = 2.0
+const STUCK_MOVE_M: float = 0.3
+const STUCK_LINK_RADIUS_M: float = 2.5
+const MAX_DETOURS: int = 2
+const DETOUR_SIDE_M: float = 1.0
+const DETOUR_BACK_M: float = 0.3
+const DETOUR_TIMEOUT_S: float = 2.5
+## Um novo travamento a mais que isto do anterior é outro obstáculo: a contagem de desvios recomeça.
+const DETOUR_RESET_M: float = 2.0
+## test_move do desvio sai 5 cm acima do piso, para o contato com o chão não contar como obstáculo.
+const DETOUR_PROBE_LIFT_M: float = 0.05
+const BLOCKED_TARGET_S: float = 20.0
+## BUG-024 (QA F4-011 v2): a malha é assada com agent_max_climb de 0,3 m (sandbox_navmesh.tres) e passa pela escada,
+## mas a cápsula (raio 0,3 m) trata a quina de um degrau de 0,18 m como parede (normal a ~66° da vertical) e parava no
+## degrau. O corpo sobe o que a malha considera caminhável: degrau de até STEP_HEIGHT_M, só em geometria estática
+## (camada 1; objeto dinâmico não vira degrau). Teste com test_move: sobe, avança STEP_PROBE_M (o centro da cápsula
+## passa a menos de 0,21 m da quina, onde o contato já é chão) e desce até um piso.
+const STEP_HEIGHT_M: float = 0.3
+const STEP_PROBE_M: float = 0.12
+const STEP_MIN_RISE_M: float = 0.01
+const STEP_DOWN_EXTRA_M: float = 0.05
+const FLOOR_NORMAL_MIN_Y: float = 0.7071
 const TARGET_EPSILON_M: float = 0.05
 const MAP_WAIT_LIMIT_FRAMES: int = 120
 const MAP_SETTLE_FRAMES: int = 2
@@ -118,6 +161,23 @@ var _door_mid: Vector3 = Vector3.ZERO
 var _retreat_point: Vector3 = Vector3.ZERO
 var _has_retreat: bool = false
 var _passage: DoorPassage = DoorPassage.NONE
+var _passage_s: float = 0.0
+var _door_link: NavigationLink3D = null
+## Links suspensos por BUG-017: [link, instante mínimo de religar (s)].
+var _suspended_links: Array = []
+## Suspensões por link (instance id): [suspensões seguidas, instante em que foi religado (s)].
+var _link_strikes: Dictionary = {}
+var _stuck_s: float = 0.0
+var _stuck_anchor: Vector3 = Vector3.ZERO
+## BUG-023: desvio em curso (ponto e tempo), desvios já tentados para o destino atual e onde foi o último travamento.
+var _detour_active: bool = false
+var _detour_point: Vector3 = Vector3.ZERO
+var _detour_s: float = 0.0
+var _detours: int = 0
+var _detour_target: Vector3 = Vector3.ZERO
+var _last_stuck_at: Vector3 = Vector3.ZERO
+var _door_links: Array[NavigationLink3D] = []
+var _door_links_ready: bool = false
 var _doors: Dictionary = {}
 var _source_id: StringName = &""
 
@@ -202,6 +262,11 @@ func reset_to(initial: EnemyInitialState) -> void:
 	# Revisão F4-010, R4-07: sons ouvidos antes do reset não chegam ao cérebro novo.
 	_hearing.drain()
 	_clear_passage()
+	_restore_suspended_links()
+	_end_detour()
+	_detours = 0
+	_stuck_s = 0.0
+	_stuck_anchor = initial.spawn_position
 	_has_nav_target = false
 	_stride_m = 0.0
 	_last_batch = null
@@ -319,26 +384,206 @@ func _look(target: Vector3) -> void:
 	_eye.rotation.x = clampf(pitch, -deg_to_rad(PITCH_MAX_DEG), deg_to_rad(PITCH_MAX_DEG))
 
 
+## Fonte de ruído deste inimigo (BUG-020): a Door a usa no ruído que este inimigo causa ao abri-la.
+func noise_source_id() -> StringName:
+	return _source_id
+
+
 ## Movimento: passagem por porta (espera ou recuo) ou o próximo ponto do caminho, então física do corpo e passos.
 func _drive(speed: float, delta: float) -> void:
+	_resume_suspended_links()
 	_update_passage()
+	if _passage != DoorPassage.NONE:
+		_passage_s += delta
+		if _passage_s >= PASSAGE_TIMEOUT_S:
+			_give_up_passage()
+	if _detour_active and (_passage != DoorPassage.NONE or speed <= SPEED_EPSILON):
+		_end_detour()
 	var horizontal: Vector3 = Vector3.ZERO
 	if _passage == DoorPassage.RETREAT:
 		horizontal = _toward(_retreat_point, RETREAT_SPEED_MS)
 		if _flat_distance(global_position, _retreat_point) <= DOOR_ARRIVE_M:
 			_passage = DoorPassage.WAIT
 			horizontal = Vector3.ZERO
+	elif _detour_active:
+		horizontal = _detour_motion(speed, delta)
 	elif _passage == DoorPassage.NONE and speed > SPEED_EPSILON and not _nav.is_navigation_finished():
 		horizontal = _toward(_nav.get_next_path_position(), speed)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
-	if is_on_floor():
+	var grounded: bool = is_on_floor()
+	if grounded:
 		velocity.y = 0.0
 	else:
 		velocity.y -= _gravity * delta
+	# Só tenta subir depois de bater numa parede no tick anterior (a quina do degrau conta como parede): sem test_move
+	# a cada tick em piso livre.
+	if grounded and is_on_wall() and horizontal.length() > SPEED_EPSILON and _try_step_up(horizontal * delta):
+		velocity.y = 0.0
 	var before: Vector3 = global_position
 	move_and_slide()
 	_accumulate_steps(before, speed)
+	_watch_stuck(horizontal, delta)
+
+
+## BUG-024: sobe um degrau de até STEP_HEIGHT_M quando o movimento horizontal do tick bate numa face não horizontal de
+## geometria estática. Só move o corpo se houver espaço acima, à frente, e piso (normal de chão) no alto. Devolve se
+## subiu.
+func _try_step_up(motion: Vector3) -> bool:
+	var start: Transform3D = global_transform
+	var blocked: KinematicCollision3D = KinematicCollision3D.new()
+	if not test_move(start, motion, blocked):
+		return false
+	if blocked.get_normal().y >= FLOOR_NORMAL_MIN_Y or not _is_static_world(blocked.get_collider()):
+		return false
+	var up: Vector3 = Vector3.UP * STEP_HEIGHT_M
+	var raised: Transform3D = start.translated(up)
+	var up_hit: KinematicCollision3D = KinematicCollision3D.new()
+	if test_move(start, up, up_hit):
+		raised = start.translated(up_hit.get_travel())
+	var probe: Vector3 = motion.normalized() * maxf(motion.length(), STEP_PROBE_M)
+	if test_move(raised, probe):
+		return false
+	var forward: Transform3D = raised.translated(probe)
+	var drop: Vector3 = Vector3.DOWN * (raised.origin.y - start.origin.y + STEP_DOWN_EXTRA_M)
+	var down_hit: KinematicCollision3D = KinematicCollision3D.new()
+	if not test_move(forward, drop, down_hit):
+		return false
+	if down_hit.get_normal().y < FLOOR_NORMAL_MIN_Y:
+		return false
+	var landing: Transform3D = forward.translated(down_hit.get_travel())
+	var rise: float = landing.origin.y - start.origin.y
+	if rise <= STEP_MIN_RISE_M or rise > STEP_HEIGHT_M + 0.001:
+		return false
+	global_transform = landing
+	return true
+
+
+## Geometria estática do mundo (camada 1): degrau, piso, parede. Objetos dinâmicos (camada 2) não viram degrau.
+func _is_static_world(collider: Object) -> bool:
+	var body: StaticBody3D = collider as StaticBody3D
+	return body != null and (body.collision_layer & WORLD_STATIC_MASK) != 0
+
+
+## BUG-017 e BUG-023: tentando andar sem sair do lugar, fora de uma passagem de porta e de um desvio, por
+## STUCK_TIMEOUT_S.
+func _watch_stuck(desired: Vector3, delta: float) -> void:
+	if desired.length() <= SPEED_EPSILON or _passage != DoorPassage.NONE or _detour_active:
+		_stuck_s = 0.0
+		_stuck_anchor = global_position
+		return
+	if _flat_distance(global_position, _stuck_anchor) >= STUCK_MOVE_M:
+		_stuck_s = 0.0
+		_stuck_anchor = global_position
+		return
+	_stuck_s += delta
+	if _stuck_s >= STUCK_TIMEOUT_S:
+		_stuck_s = 0.0
+		_stuck_anchor = global_position
+		_recover_from_stuck(desired)
+
+
+## Recuperação de travamento, na ordem do cabeçalho de STUCK_TIMEOUT_S.
+func _recover_from_stuck(desired: Vector3) -> void:
+	if _suspend_nearest_door_link(true):
+		return
+	if _flat_distance(_nav_target, _detour_target) > TARGET_EPSILON_M \
+			or _flat_distance(global_position, _last_stuck_at) > DETOUR_RESET_M:
+		_detours = 0
+		_detour_target = _nav_target
+	_last_stuck_at = global_position
+	if _detours < MAX_DETOURS:
+		_detours += 1
+		if _start_detour(desired, _detours % 2 == 1):
+			return
+	_detours = 0
+	if not _suspend_nearest_door_link(false) and _world_query != null and _has_nav_target:
+		_world_query.mark_blocked(_nav_target, BLOCKED_TARGET_S)
+	_has_nav_target = false
+	_start_back_off(desired)
+
+
+## Desvio para um lado livre (o primeiro lado alterna a cada tentativa); sem lado livre, para trás. Devolve se começou.
+func _start_detour(desired: Vector3, right_first: bool) -> bool:
+	var forward: Vector3 = Vector3(desired.x, 0.0, desired.z).normalized()
+	if forward.is_zero_approx():
+		return false
+	var right: Vector3 = forward.cross(Vector3.UP)
+	var side: float = 1.0 if right_first else -1.0
+	if _begin_detour_if_free(right * side * DETOUR_SIDE_M - forward * DETOUR_BACK_M):
+		return true
+	if _begin_detour_if_free(-right * side * DETOUR_SIDE_M - forward * DETOUR_BACK_M):
+		return true
+	return _start_back_off(desired)
+
+
+## Recuo de DOOR_RETREAT_M contra a direção em que estava preso, se o espaço estiver livre.
+func _start_back_off(desired: Vector3) -> bool:
+	var forward: Vector3 = Vector3(desired.x, 0.0, desired.z).normalized()
+	if forward.is_zero_approx():
+		return false
+	return _begin_detour_if_free(-forward * DOOR_RETREAT_M)
+
+
+func _begin_detour_if_free(offset: Vector3) -> bool:
+	if test_move(global_transform.translated(Vector3.UP * DETOUR_PROBE_LIFT_M), offset):
+		return false
+	_detour_point = global_position + offset
+	_detour_active = true
+	_detour_s = 0.0
+	return true
+
+
+## Movimento do desvio: até o ponto (ou DETOUR_TIMEOUT_S); no fim, pede caminho novo a partir de onde está.
+func _detour_motion(speed: float, delta: float) -> Vector3:
+	_detour_s += delta
+	if _flat_distance(global_position, _detour_point) <= DOOR_ARRIVE_M or _detour_s >= DETOUR_TIMEOUT_S:
+		_end_detour()
+		_has_nav_target = false
+		return Vector3.ZERO
+	return _toward(_detour_point, maxf(speed, RETREAT_SPEED_MS))
+
+
+func _end_detour() -> void:
+	_detour_active = false
+	_detour_s = 0.0
+
+
+## Suspende o link de porta habilitado mais próximo (até STUCK_LINK_RADIUS_M). only_jammed: só se a porta dele está
+## travada (painel parado no meio do arco). Devolve se suspendeu.
+func _suspend_nearest_door_link(only_jammed: bool) -> bool:
+	var nearest: NavigationLink3D = null
+	var best: float = STUCK_LINK_RADIUS_M
+	for link: NavigationLink3D in _scope_door_links():
+		if not link.enabled:
+			continue
+		if only_jammed and not _door_jammed(_door_for_link(link)):
+			continue
+		var start: Vector3 = link.global_transform * link.start_position
+		var end: Vector3 = link.global_transform * link.end_position
+		var distance: float = _flat_distance(global_position, (start + end) * 0.5)
+		if distance <= best:
+			best = distance
+			nearest = link
+	if nearest == null:
+		return false
+	_suspend_link(nearest)
+	return true
+
+
+## Links de porta (meta door_id) do nível do inimigo, lidos uma vez.
+func _scope_door_links() -> Array[NavigationLink3D]:
+	if _door_links_ready:
+		return _door_links
+	_door_links_ready = true
+	var scope: Node = _scope()
+	if scope == null:
+		return _door_links
+	for node: Node in scope.find_children("*", "NavigationLink3D", true, false):
+		var link: NavigationLink3D = node as NavigationLink3D
+		if link != null and link.has_meta(DOOR_LINK_META):
+			_door_links.append(link)
+	return _door_links
 
 
 func _toward(point: Vector3, speed: float) -> Vector3:
@@ -391,6 +636,83 @@ func _clear_passage() -> void:
 	_door_id = &""
 	_passage = DoorPassage.NONE
 	_has_retreat = false
+	_passage_s = 0.0
+	_door_link = null
+
+
+## BUG-017: a porta não abriu a tempo. Desliga o link dela por um tempo e pede um caminho novo.
+func _give_up_passage() -> void:
+	var link: NavigationLink3D = _door_link
+	_clear_passage()
+	_suspend_link(link)
+	_has_nav_target = false
+
+
+## Desliga o link e agenda o religamento: LINK_SUSPEND_S, dobrando a cada suspensão seguida do mesmo link (até
+## LINK_SUSPEND_MAX_S). Suspensão a mais de LINK_STRIKE_MEMORY_S do último religamento recomeça a contagem.
+func _suspend_link(link: NavigationLink3D) -> void:
+	if link == null or not is_instance_valid(link) or not link.enabled:
+		return
+	var now: float = _now_s()
+	var key: int = link.get_instance_id()
+	var strikes: int = 1
+	if _link_strikes.has(key):
+		var record: Array = _link_strikes[key] as Array
+		if now - float(record[1]) <= LINK_STRIKE_MEMORY_S:
+			strikes = int(record[0]) + 1
+	_link_strikes[key] = [strikes, now]
+	var seconds: float = minf(LINK_SUSPEND_S * pow(2.0, float(strikes - 1)), LINK_SUSPEND_MAX_S)
+	link.enabled = false
+	_suspended_links.append([link, now + seconds])
+	_has_nav_target = false
+
+
+## Religa os links suspensos cujo tempo passou e cuja porta não está travada (BUG-017 v2: com o objeto no arco, o link
+## fica desligado até a porta destravar). Porta trancada: o link fica com o EnemyDoorLinkGate e sai da lista.
+func _resume_suspended_links() -> void:
+	if _suspended_links.is_empty():
+		return
+	var now: float = _now_s()
+	var keep: Array = []
+	for entry: Array in _suspended_links:
+		var link: NavigationLink3D = entry[0] as NavigationLink3D
+		if link == null or not is_instance_valid(link):
+			continue
+		var door: Door = _door_for_link(link)
+		if now < float(entry[1]) or _door_jammed(door):
+			keep.append(entry)
+			continue
+		if door == null or door.get_state() != Door.State.LOCKED:
+			link.enabled = true
+			var key: int = link.get_instance_id()
+			if _link_strikes.has(key):
+				(_link_strikes[key] as Array)[1] = now
+	_suspended_links = keep
+
+
+## reset_to: religa os links que este inimigo desligou (menos os de porta trancada) e esquece as suspensões.
+func _restore_suspended_links() -> void:
+	for entry: Array in _suspended_links:
+		var link: NavigationLink3D = entry[0] as NavigationLink3D
+		if link == null or not is_instance_valid(link):
+			continue
+		var door: Door = _door_for_link(link)
+		if door == null or door.get_state() != Door.State.LOCKED:
+			link.enabled = true
+	_suspended_links.clear()
+	_link_strikes.clear()
+
+
+## Porta travada: o painel quer andar mas está parado por um corpo no arco (Door.is_moving e is_blocked) que não é este
+## inimigo. BUG-017 v3 (QA F4-011): confinado no quintal, o Observer parava no ponto 00, dentro do giro do painel;
+## retirado o objeto, o painel batia nele e a porta seguia "travada" por ele: o link nunca voltava. Travada por ele
+## mesmo, o link volta, ele anda, e o painel termina de abrir.
+func _door_jammed(door: Door) -> bool:
+	return door != null and door.is_moving() and door.is_blocked() and door.get_blocker() != self
+
+
+func _door_for_link(link: NavigationLink3D) -> Door:
+	return _door_for(StringName(str(link.get_meta(DOOR_LINK_META, ""))))
 
 
 ## NavigationAgent3D.link_reached: o agente chegou a um link. Só porta (metadado door_id) interessa; outros links são
@@ -409,6 +731,8 @@ func _on_link_reached(details: Dictionary) -> void:
 	_door_mid = (start + end) * 0.5
 	_has_retreat = false
 	_passage = DoorPassage.WAIT
+	_passage_s = 0.0
+	_door_link = link
 
 
 ## Link do details (chave "owner" do NavigationAgent3D). Sem o nó, null.

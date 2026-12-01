@@ -75,13 +75,18 @@ func test_captura_repetida_durante_o_fade_nao_reinicia_duas_vezes() -> void:
 	assert_true(player.is_input_locked(), "a entrada continua travada")
 
 
-func test_tela_funciona_em_pausa() -> void:
+## BUG-021 (QA F4-011; correção do Director): a pausa congela a captura. Antes a tela rodava em PROCESS_MODE_ALWAYS e o
+## reinício acontecia no meio da pausa. Agora é pausável: em pausa o fade não anda; despausado, anda.
+func test_tela_congela_em_pausa() -> void:
 	var parts: Dictionary = _setup()
 	var screen: CaptureScreen = parts["screen"] as CaptureScreen
 	await wait_physics_frames(SETTLE_FRAMES)
-	assert_eq(screen.process_mode, Node.PROCESS_MODE_ALWAYS, "a tela processa mesmo com a árvore em pausa")
-	get_tree().paused = true
+	assert_eq(screen.process_mode, Node.PROCESS_MODE_PAUSABLE, "a tela é pausável")
 	EventBus.player_captured.emit(&"observer_test")
+	get_tree().paused = true
 	await wait_process_frames(30)
+	var paused_alpha: float = screen.get_fade_alpha()
 	get_tree().paused = false
-	assert_true(screen.get_fade_alpha() > 0.0, "o fade avança com a árvore em pausa (%.3f)" % screen.get_fade_alpha())
+	assert_almost_eq(paused_alpha, 0.0, 0.0001, "em pausa o fade não avança (%.3f)" % paused_alpha)
+	await wait_process_frames(30)
+	assert_true(screen.get_fade_alpha() > 0.0, "despausado, o fade avança (%.3f)" % screen.get_fade_alpha())

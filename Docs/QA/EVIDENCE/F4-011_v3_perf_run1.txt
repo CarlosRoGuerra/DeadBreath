@@ -1,0 +1,68 @@
+﻿F4-007 medicao de desempenho - 2026-11-30 21:38:41
+Godot: D:/DevTools/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe
+PERF run=1 inimigos=1 bucket=total_fisica n=600 media_ms=0.2088 p95_ms=0.3450 max_ms=0.6690
+PERF run=1 inimigos=1 bucket=jogador n=600 media_ms=0.0959 p95_ms=0.1300 max_ms=0.1490
+PERF run=1 inimigos=1 bucket=acustica n=600 media_ms=0.0087 p95_ms=0.0030 max_ms=0.3230
+PERF run=1 inimigos=1 bucket=inimigos n=600 media_ms=0.0773 p95_ms=0.1140 max_ms=0.3840
+PERF run=1 inimigos=1 bucket=captura n=600 media_ms=0.0018 p95_ms=0.0030 max_ms=0.0050
+PERF run=1 inimigos=1 bucket=total_processo n=600 media_ms=0.0628 p95_ms=0.0840 max_ms=0.1070
+PERF run=1 inimigos=1 estados_observer={"0":601}
+PERF run=1 inimigos=1 micro=propagacao_por_evento n=5 media_ms=0.1384 p95_ms=0.1461 max_ms=0.1461
+PERF run=1 inimigos=1 micro=sonda_jogador n=300 media_ms=0.0159 p95_ms=0.0160 max_ms=0.0380
+PERF run=1 inimigos=1 micro=sonda_observer n=300 media_ms=0.0245 p95_ms=0.0250 max_ms=0.0340
+PERF run=1 inimigos=1 micro=fisiologia_tick n=1000 media_ms=0.0057 p95_ms=0.0060 max_ms=0.0350
+PERF run=2 inimigos=1 bucket=total_fisica n=600 media_ms=0.2086 p95_ms=0.3370 max_ms=0.6820
+PERF run=2 inimigos=1 bucket=jogador n=600 media_ms=0.0962 p95_ms=0.1280 max_ms=0.1440
+PERF run=2 inimigos=1 bucket=acustica n=600 media_ms=0.0090 p95_ms=0.0030 max_ms=0.3400
+PERF run=2 inimigos=1 bucket=inimigos n=600 media_ms=0.0779 p95_ms=0.1160 max_ms=0.3690
+PERF run=2 inimigos=1 bucket=captura n=600 media_ms=0.0018 p95_ms=0.0030 max_ms=0.0600
+PERF run=2 inimigos=1 bucket=total_processo n=600 media_ms=0.0645 p95_ms=0.0840 max_ms=0.1410
+PERF run=2 inimigos=1 estados_observer={"0":601}
+PERF run=2 inimigos=1 micro=propagacao_por_evento n=5 media_ms=0.1409 p95_ms=0.1489 max_ms=0.1489
+PERF run=2 inimigos=1 micro=sonda_jogador n=300 media_ms=0.0158 p95_ms=0.0160 max_ms=0.0410
+PERF run=2 inimigos=1 micro=sonda_observer n=300 media_ms=0.0247 p95_ms=0.0260 max_ms=0.0360
+PERF run=2 inimigos=1 micro=fisiologia_tick n=1000 media_ms=0.0058 p95_ms=0.0060 max_ms=0.0310
+PERF run=3 inimigos=1 bucket=total_fisica n=600 media_ms=0.2267 p95_ms=0.3680 max_ms=0.6810
+PERF run=3 inimigos=1 bucket=jogador n=600 media_ms=0.1042 p95_ms=0.1420 max_ms=0.2030
+PERF run=3 inimigos=1 bucket=acustica n=600 media_ms=0.0111 p95_ms=0.0040 max_ms=0.3650
+PERF run=3 inimigos=1 bucket=inimigos n=600 media_ms=0.0836 p95_ms=0.1270 max_ms=0.3900
+PERF run=3 inimigos=1 bucket=captura n=600 media_ms=0.0019 p95_ms=0.0030 max_ms=0.0340
+PERF run=3 inimigos=1 bucket=total_processo n=600 media_ms=0.0703 p95_ms=0.0920 max_ms=0.1480
+PERF run=3 inimigos=1 estados_observer={"0":601}
+PERF run=3 inimigos=1 micro=propagacao_por_evento n=5 media_ms=0.1432 p95_ms=0.1522 max_ms=0.1522
+PERF run=3 inimigos=1 micro=sonda_jogador n=300 media_ms=0.0161 p95_ms=0.0170 max_ms=0.0390
+PERF run=3 inimigos=1 micro=sonda_observer n=300 media_ms=0.0250 p95_ms=0.0260 max_ms=0.0350
+PERF run=3 inimigos=1 micro=fisiologia_tick n=1000 media_ms=0.0059 p95_ms=0.0070 max_ms=0.0360
+PERF run=1 inimigos=3 bucket=total_fisica n=600 media_ms=0.3307 p95_ms=0.6070 max_ms=1.4060
+PERF run=1 inimigos=3 bucket=jogador n=600 media_ms=0.1019 p95_ms=0.1430 max_ms=0.2170
+PERF run=1 inimigos=3 bucket=acustica n=600 media_ms=0.0284 p95_ms=0.2800 max_ms=1.1070
+PERF run=1 inimigos=3 bucket=inimigos n=600 media_ms=0.1628 p95_ms=0.2510 max_ms=0.4830
+PERF run=1 inimigos=3 bucket=captura n=600 media_ms=0.0025 p95_ms=0.0040 max_ms=0.0050
+PERF run=1 inimigos=3 bucket=total_processo n=600 media_ms=0.0638 p95_ms=0.0840 max_ms=0.1500
+PERF run=1 inimigos=3 estados_observer={"1":223,"2":376,"3":2}
+PERF run=1 inimigos=3 micro=propagacao_por_evento n=5 media_ms=0.3827 p95_ms=0.3979 max_ms=0.3979
+PERF run=1 inimigos=3 micro=sonda_jogador n=300 media_ms=0.0160 p95_ms=0.0160 max_ms=0.0400
+PERF run=1 inimigos=3 micro=sonda_observer n=300 media_ms=0.0188 p95_ms=0.0190 max_ms=0.0260
+PERF run=1 inimigos=3 micro=fisiologia_tick n=1000 media_ms=0.0058 p95_ms=0.0060 max_ms=0.0330
+PERF run=2 inimigos=3 bucket=total_fisica n=600 media_ms=0.3244 p95_ms=0.6120 max_ms=1.3710
+PERF run=2 inimigos=3 bucket=jogador n=600 media_ms=0.0993 p95_ms=0.1460 max_ms=0.1970
+PERF run=2 inimigos=3 bucket=acustica n=600 media_ms=0.0274 p95_ms=0.2630 max_ms=1.0920
+PERF run=2 inimigos=3 bucket=inimigos n=600 media_ms=0.1586 p95_ms=0.2420 max_ms=0.6000
+PERF run=2 inimigos=3 bucket=captura n=600 media_ms=0.0026 p95_ms=0.0040 max_ms=0.0120
+PERF run=2 inimigos=3 bucket=total_processo n=600 media_ms=0.0629 p95_ms=0.0850 max_ms=0.1930
+PERF run=2 inimigos=3 estados_observer={"1":223,"2":376,"3":2}
+PERF run=2 inimigos=3 micro=propagacao_por_evento n=5 media_ms=0.3818 p95_ms=0.4009 max_ms=0.4009
+PERF run=2 inimigos=3 micro=sonda_jogador n=300 media_ms=0.0159 p95_ms=0.0160 max_ms=0.0410
+PERF run=2 inimigos=3 micro=sonda_observer n=300 media_ms=0.0188 p95_ms=0.0190 max_ms=0.0240
+PERF run=2 inimigos=3 micro=fisiologia_tick n=1000 media_ms=0.0059 p95_ms=0.0060 max_ms=0.0330
+PERF run=3 inimigos=3 bucket=total_fisica n=600 media_ms=0.3218 p95_ms=0.6160 max_ms=1.4210
+PERF run=3 inimigos=3 bucket=jogador n=600 media_ms=0.0994 p95_ms=0.1460 max_ms=0.1740
+PERF run=3 inimigos=3 bucket=acustica n=600 media_ms=0.0272 p95_ms=0.3070 max_ms=1.1300
+PERF run=3 inimigos=3 bucket=inimigos n=600 media_ms=0.1576 p95_ms=0.2410 max_ms=0.4660
+PERF run=3 inimigos=3 bucket=captura n=600 media_ms=0.0025 p95_ms=0.0040 max_ms=0.0090
+PERF run=3 inimigos=3 bucket=total_processo n=600 media_ms=0.0634 p95_ms=0.0870 max_ms=0.1220
+PERF run=3 inimigos=3 estados_observer={"1":223,"2":376,"3":2}
+PERF run=3 inimigos=3 micro=propagacao_por_evento n=5 media_ms=0.3865 p95_ms=0.4043 max_ms=0.4043
+PERF run=3 inimigos=3 micro=sonda_jogador n=300 media_ms=0.0159 p95_ms=0.0170 max_ms=0.0400
+PERF run=3 inimigos=3 micro=sonda_observer n=300 media_ms=0.0193 p95_ms=0.0200 max_ms=0.0470
+PERF run=3 inimigos=3 micro=fisiologia_tick n=1000 media_ms=0.0058 p95_ms=0.0060 max_ms=0.0340

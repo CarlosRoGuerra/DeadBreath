@@ -451,12 +451,18 @@ confirm   += visibility · dt   se visibility ≥ min_visibility_for_confirm;  s
 | SUSPICIOUS | PATROL | `suspicion < 0.15` |
 | INVESTIGATE | SEARCH | chegou à pista e passou 3 s sem visibilidade |
 | CHASE | LOST_CONTACT | visibilidade 0 por 1,5 s contínuos |
-| LOST_CONTACT | SEARCH | chegou à última posição conhecida ou passaram `lost_contact_pursuit_s` |
+| LOST_CONTACT | SEARCH | chegou à última posição conhecida ou passaram `lost_contact_pursuit_s`; última posição inalcançável (D4-11) |
 | SEARCH | RETURN | `search_duration_s × search_duration_multiplier` sem nova pista |
 | RETURN | PATROL | chegou ao ponto de patrulha mais próximo |
 | PATROL, SUSPICIOUS, SEARCH, RETURN | INVESTIGATE | novo ruído leva `suspicion ≥ 0.5` |
 
 Transições em cascata no mesmo tick são permitidas (PATROL → SUSPICIOUS → INVESTIGATE).
+
+**Decisão D4-12 (F4, BUG-025 da validação F4-011 v3):** destino inalcançável de INVESTIGATE (pista de som estimada fora da área caminhável) ou de LOST_CONTACT é trocado pelo ponto alcançável mais perto dele, a até 2,5 m; o estado continua o mesmo. Só sem nenhum ponto vale a desistência (D4-08, D4-11).
+
+**Decisão D4-11 (F4, BUG-023 da validação F4-011 v2):** quando o controlador desiste de um destino (preso num obstáculo que a malha não conhece), o destino fica inalcançável por 20 s e o cérebro troca de destino pelas regras que já existem (PATROL pula o ponto, INVESTIGATE e RETURN desistem). Duas regras novas: LOST_CONTACT com a última posição inalcançável vai a SEARCH com âncora na posição atual (como a INVESTIGATE na D4-08), e SEARCH pula ponto que deixou de ser alcançável (sem nenhum, fica parado até o fim da busca). Detalhes do controlador: COMPONENT_CONTRACTS §8.2.
+
+**Decisão D4-10 (F4, BUG-018 da validação F4-011):** até 2,5 m do inimigo, a visibilidade mínima para confirmar cai para 0,2. Rastejando (postura 0,35), a visibilidade nunca chegava a 0,4, e o jogador colado e iluminado nunca era confirmado. Longe, rastejar continua só levantando suspeita.
 
 **Decisão D4-09 (F4, revisão F4-010):** a confirmação tem teto em `visual_confirm_time_s` e zera ao entrar em LOST_CONTACT; voltar a CHASE exige visão nova (antes, a confirmação sem teto devolvia o inimigo a CHASE logo depois de perder a visão, e a perseguição durava 4,5 s em vez de 1,5 s). RETURN e PATROL também não ficam presos: destino inalcançável ou 30 s sem chegar levam RETURN a PATROL e PATROL ao ponto seguinte; sem ponto alcançável, o inimigo fica parado.
 

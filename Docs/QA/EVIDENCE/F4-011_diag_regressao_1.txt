@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:14:41 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 52 arquivo(s) de teste em: res://tests/property
+2026-11-24 09:14:42 [WARN] [player] PlayerRoot sem AcousticWorld no nível; sem susto por som
+2026-11-24 09:14:42 [WARN] [acoustics] BreathEmitter sem AcousticWorld no grupo 'acoustic_world'; sons do corpo não são emitidos
+PASS  property/qa/test_f4011_regressao_audio.gd::test_g1_player_tscn_tem_monitor_sonda_e_alvo_ligados  75 ms  (asserts: 6)
+2026-11-24 09:14:43 [WARN] [audio] sem arquivo para impact_test (marcha )
+PASS  property/qa/test_f4011_regressao_audio.gd::test_g2_susto_de_outra_fonte_sobe_o_estresse_e_o_proprio_som_nao  502 ms  (asserts: 2)
+      nota: susto de outra fonte (75 dB a 2 m): estresse +16.67; som do próprio jogador (75 dB): +0.00
+PASS  property/qa/test_f4011_regressao_audio.gd::test_g3_porta_trancada_pelo_jogador_continua_trancada_e_a_porta_destrancada_abre  309 ms  (asserts: 5)
+PASS  property/qa/test_f4011_regressao_audio.gd::test_h1_falas_saem_uma_vez_por_transicao_com_55_ou_75_db_e_legenda  370 ms  (asserts: 13)
+      nota: transições: [[0, 1], [1, 2], [2, 4]]
+      nota: falas (sound_id, dB): [["voice_suspicious", 55.0], ["voice_investigate", 55.0], ["voice_chase_shout", 75.0]]
+      nota: legendas pedidas: ["subtitle.voice_suspicious", "subtitle.voice_investigate", "subtitle.voice_chase_shout"]
+
+RESUMO: total=4 passou=4 falhou=0 sem_assert=0 tempo_total_ms=2799
+RESULTADO: APROVADO (codigo de saida 0)

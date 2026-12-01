@@ -24,7 +24,8 @@ var _restart_count: int = 0
 
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
+	# BUG-021 (QA F4-011): pausável, para a contagem e o reinício pararem com o jogo pausado.
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	layer = LAYER_ORDER
 	_shade = ColorRect.new()
 	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)

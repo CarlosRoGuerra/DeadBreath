@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 21:22:38 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 56 arquivo(s) de teste em: res://tests/property
+PASS  property/enemy/test_enemy_travamento.gd::test_bug017_link_suspenso_por_obstaculo_no_vao_volta_com_tempo_dobrado  5046 ms  (asserts: 4)
+      nota: bloco no vão: períodos com o link desligado [12.0, 24.0, 48.0]; desligado no fim: true; passou ao hall: false
+2026-11-30 21:22:43 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/enemy/test_enemy_travamento.gd::test_bug023_parede_que_fecha_o_caminho_faz_desistir_do_destino  225 ms  (asserts: 2)
+      nota: parede que fecha o caminho do ponto 0: { "arrived": true, "time_s": 16.6, "max_y": -0.00906979292631, "worst_stall_s": 3.05 }; estado PATROL
+2026-11-30 21:22:44 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/enemy/test_enemy_travamento.gd::test_bug024_nao_sobe_degrau_mais_alto_que_0_3_m_e_contorna  124 ms  (asserts: 3)
+      nota: bloco estático de 0,4 m: { "arrived": true, "time_s": 8.58333333333333, "max_y": -0.00905711576343, "worst_stall_s": 2.38333333333333 }
+2026-11-30 21:22:44 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/enemy/test_enemy_travamento.gd::test_bug024_nao_sobe_objeto_dinamico_baixo_e_contorna  122 ms  (asserts: 3)
+      nota: objeto dinâmico de 0,18 m: { "arrived": true, "time_s": 8.55, "max_y": -0.00877878908068, "worst_stall_s": 2.38333333333333 }
+2026-11-30 21:22:44 [WARN] [acoustics] NoiseEmitter 'NoiseEmitter' sem AcousticWorld no nível; o som não é emitido
+PASS  property/enemy/test_enemy_travamento.gd::test_bug024_sobe_degrau_de_0_18_m_no_caminho  83 ms  (asserts: 3)
+      nota: degrau de 0,18 m: { "arrived": true, "time_s": 5.65, "max_y": 0.18075557053089, "worst_stall_s": 0.43333333333333 }
+
+RESUMO: total=5 passou=5 falhou=0 sem_assert=0 tempo_total_ms=7217
+RESULTADO: APROVADO (codigo de saida 0)

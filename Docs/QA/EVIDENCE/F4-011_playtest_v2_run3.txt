@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 20:42:36 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 55 arquivo(s) de teste em: res://tests/property
+FAIL  property/qa/test_f4011_playtest.gd::test_i1_roteiro_fugir_do_observer  1508 ms  (asserts: 5)
+      nota: [  0.00 s] EVENTO: INÍCIO: jogador na sala; Observer em (22.89267, 0.000833, -1.053666) (estado PATROL)
+      nota: [  0.50 s] obs=PATROL       d=19.36 obs_pos=(22.36,-1.32) jog=( 3.00,-1.00) postura=0 exp=0.76 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=0,cozinha_corredor=2]
+      nota: [  1.00 s] obs=PATROL       d=18.82 obs_pos=(21.81,-1.53) jog=( 3.00,-1.00) postura=0 exp=0.76 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=0,cozinha_corredor=2]
+      nota: [  1.50 s] obs=PATROL       d= 9.25 obs_pos=(21.24,-1.37) jog=(12.00,-0.90) postura=0 exp=0.05 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=0,cozinha_corredor=2]
+      nota: [  1.50 s] EVENTO: candidato a escuro (12.0, 0.0, -0.9): exposição 0.05
+      nota: [  2.00 s] obs=PATROL       d=13.81 obs_pos=(20.99,-1.30) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=1,cozinha_corredor=2]
+      nota: [  2.00 s] EVENTO: candidato a escuro (7.2, 0.0, -0.7): exposição 0.03
+      nota: [  2.50 s] obs=PATROL       d= 9.60 obs_pos=(21.05,-1.32) jog=(11.50,-0.40) postura=0 exp=0.06 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=1,cozinha_corredor=2]
+      nota: [  2.50 s] EVENTO: candidato a escuro (11.5, 0.0, -0.4): exposição 0.06
+      nota: [  3.00 s] obs=PATROL       d=18.93 obs_pos=(20.46,-1.28) jog=( 2.00,-5.50) postura=0 exp=1.00 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=1,cozinha_corredor=2]
+      nota: [  3.00 s] EVENTO: candidato a escuro (2.0, 0.0, -5.5): exposição 1.00
+      nota: [  3.50 s] obs=PATROL       d=12.67 obs_pos=(19.86,-1.23) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=1,cozinha_corredor=2]
+      nota: ponto escolhido para a fase (a): (7.2, 0.0, -0.7) (exposição 0.03)
+      nota: [  3.50 s] EVENTO: FASE a: agachar em (7.2, 0.0, -0.7) e esperar o Observer passar (25 s)
+      nota: [  4.02 s] obs=PATROL       d=12.05 obs_pos=(19.24,-1.15) jog=( 7.20,-0.70) postura=1 exp=0.03 estresse=  0.0 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=0,corredor_hall=0,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 10.85 s] EVENTO: ESTADO PATROL -> SUSPICIOUS
+      nota: [ 10.87 s] EVENTO: FALA do Observer voice_suspicious a 55 dB (percebida no jogador 40.1 dB)
+      nota: [ 10.87 s] EVENTO: LEGENDA subtitle.voice_suspicious
+      nota: [ 13.20 s] EVENTO: ESTADO SUSPICIOUS -> INVESTIGATE
+      nota: [ 13.22 s] EVENTO: FALA do Observer voice_investigate a 55 dB (percebida no jogador 40.1 dB)
+      nota: [ 13.22 s] EVENTO: LEGENDA subtitle.voice_investigate
+      nota: [ 18.78 s] EVENTO: ESTADO INVESTIGATE -> SEARCH
+      nota: [ 18.80 s] EVENTO: FALA do Observer voice_search a 55 dB (percebida no jogador 54.7 dB)
+      nota: [ 18.80 s] EVENTO: LEGENDA subtitle.voice_search
+      nota: [ 20.50 s] EVENTO: ESTADO SEARCH -> INVESTIGATE
+      nota: [ 20.52 s] EVENTO: FALA do Observer voice_investigate a 55 dB (percebida no jogador 54.0 dB)
+      nota: [ 20.52 s] EVENTO: LEGENDA subtitle.voice_investigate
+      nota: [ 23.60 s] EVENTO: ESTADO INVESTIGATE -> SEARCH
+      nota: [ 23.62 s] EVENTO: FALA do Observer voice_search a 55 dB (percebida no jogador 54.7 dB)
+      nota: [ 23.62 s] EVENTO: LEGENDA subtitle.voice_search
+      nota: [ 23.67 s] EVENTO: ESTADO SEARCH -> INVESTIGATE
+      nota: [ 23.68 s] EVENTO: FALA do Observer voice_investigate a 55 dB (percebida no jogador 54.4 dB)
+      nota: [ 23.68 s] EVENTO: LEGENDA subtitle.voice_investigate
+      nota: [ 26.70 s] EVENTO: ESTADO INVESTIGATE -> SEARCH
+      nota: [ 26.72 s] EVENTO: FALA do Observer voice_search a 55 dB (percebida no jogador 54.8 dB)
+      nota: [ 26.72 s] EVENTO: LEGENDA subtitle.voice_search
+      nota: fase (a): estados PATROL:404, SUSPICIOUS:141, INVESTIGATE:703, SEARCH:252; distância mínima 0.00 m; quadros em CHASE 0; exposição 0.03
+      nota: [ 29.12 s] EVENTO: ESTADO SEARCH -> PATROL
+      nota: [ 29.12 s] EVENTO: Observer reposicionado (checkpoint) em (12.5, 0.0, -0.7), yaw 1.57 rad
+      nota: [ 29.63 s] obs=PATROL       d= 5.92 obs_pos=(13.12,-0.70) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 92.8 ameaca=0.50 chase=false musica[c/t/ch]=0.71/0.71/0.00 colisao=Floor_corredor legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 29.73 s] EVENTO: FASE b: aguardar o Observer em patrulha a 3 a 6 m; correr 0,8 s para o lado livre que se afasta dele
+      nota: [ 30.23 s] obs=PATROL       d= 6.64 obs_pos=(13.84,-0.70) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 94.7 ameaca=0.28 chase=false musica[c/t/ch]=0.85/0.53/0.00 colisao=Floor_corredor legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 30.73 s] obs=PATROL       d= 7.24 obs_pos=(14.44,-0.71) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 96.0 ameaca=0.24 chase=false musica[c/t/ch]=0.87/0.49/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 31.23 s] obs=PATROL       d= 7.84 obs_pos=(15.04,-0.75) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 97.1 ameaca=0.19 chase=false musica[c/t/ch]=0.90/0.44/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 31.73 s] obs=PATROL       d= 8.44 obs_pos=(15.64,-0.79) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 97.9 ameaca=0.16 chase=false musica[c/t/ch]=0.92/0.39/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 32.23 s] obs=PATROL       d= 9.00 obs_pos=(16.20,-0.80) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 32.73 s] obs=PATROL       d= 9.48 obs_pos=(16.68,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 33.23 s] obs=PATROL       d=10.01 obs_pos=(17.21,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 33.73 s] obs=PATROL       d=10.50 obs_pos=(17.70,-0.74) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Degrau_01 legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 34.23 s] obs=PATROL       d=11.06 obs_pos=(18.26,-0.94) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 34.73 s] obs=PATROL       d=11.65 obs_pos=(18.85,-1.08) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 35.23 s] obs=PATROL       d=12.25 obs_pos=(19.44,-1.14) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 35.73 s] obs=PATROL       d=12.85 obs_pos=(20.04,-1.17) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 36.23 s] obs=PATROL       d=12.85 obs_pos=(20.04,-1.26) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 97.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_quintal legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 36.73 s] obs=PATROL       d=12.25 obs_pos=(19.44,-1.19) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 95.7 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 37.23 s] obs=PATROL       d=11.65 obs_pos=(18.85,-1.10) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 94.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 37.73 s] obs=PATROL       d=11.06 obs_pos=(18.25,-1.01) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 92.7 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 38.23 s] obs=PATROL       d=10.65 obs_pos=(17.85,-0.87) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 91.2 ameaca=0.00 chase=false musica[c/t/ch]=1.00/0.00/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 38.68 s] EVENTO: ESTADO PATROL -> SUSPICIOUS
+      nota: [ 38.70 s] EVENTO: FALA do Observer voice_suspicious a 55 dB (percebida no jogador 30.6 dB)
+      nota: [ 38.70 s] EVENTO: LEGENDA subtitle.voice_suspicious
+      nota: [ 38.73 s] obs=SUSPICIOUS   d=10.28 obs_pos=(17.48,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 89.8 ameaca=0.26 chase=false musica[c/t/ch]=1.00/0.09/0.00 colisao=Floor_hall legenda=[[Observador] Hm?] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 39.23 s] obs=SUSPICIOUS   d=10.28 obs_pos=(17.48,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 91.1 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[[Observador] Hm?] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 39.73 s] obs=SUSPICIOUS   d=10.28 obs_pos=(17.48,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 92.4 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[[Observador] Hm?] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 40.23 s] obs=SUSPICIOUS   d=10.28 obs_pos=(17.48,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 93.7 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 40.73 s] obs=SUSPICIOUS   d=10.28 obs_pos=(17.48,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 95.0 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 40.83 s] EVENTO: ESTADO SUSPICIOUS -> INVESTIGATE
+      nota: [ 40.85 s] EVENTO: FALA do Observer voice_investigate a 55 dB (percebida no jogador 30.6 dB)
+      nota: [ 40.85 s] EVENTO: LEGENDA subtitle.voice_investigate
+      nota: [ 41.23 s] obs=INVESTIGATE  d= 9.56 obs_pos=(16.76,-0.72) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 96.3 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[[Observador] Quem está aí?] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 41.73 s] obs=INVESTIGATE  d= 8.66 obs_pos=(15.86,-0.71) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 97.6 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[[Observador] Quem está aí?] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 42.23 s] obs=INVESTIGATE  d= 7.76 obs_pos=(14.96,-0.70) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse= 98.9 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[[Observador] Quem está aí?] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 42.73 s] obs=INVESTIGATE  d= 6.86 obs_pos=(14.06,-0.70) jog=( 7.20,-0.70) postura=0 exp=0.03 estresse=100.0 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_hall legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 43.72 s] obs=INVESTIGATE  d= 6.46 obs_pos=(12.29,-0.70) jog=( 5.83,-0.70) postura=0 exp=0.34 estresse=100.0 ameaca=0.26 chase=false musica[c/t/ch]=0.86/0.51/0.00 colisao=Floor_corredor legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 44.52 s] obs=INVESTIGATE  d= 7.24 obs_pos=(10.85,-0.70) jog=( 3.61,-0.70) postura=0 exp=0.66 estresse=100.0 ameaca=0.14 chase=false musica[c/t/ch]=0.93/0.38/0.00 colisao=Floor_corredor legenda=[] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 44.97 s] EVENTO: ESTADO INVESTIGATE -> CHASE
+      nota: [ 44.98 s] EVENTO: FALA do Observer voice_chase_shout a 75 dB (percebida no jogador 54.9 dB)
+      nota: [ 44.98 s] EVENTO: LEGENDA subtitle.voice_chase_shout
+      nota: [ 45.02 s] obs=CHASE        d= 6.22 obs_pos=( 9.83,-0.70) jog=( 3.61,-0.70) postura=0 exp=0.66 estresse=100.0 ameaca=1.00 chase=true musica[c/t/ch]=0.93/0.37/0.09 colisao=Floor_corredor legenda=[[Observador] Ali!] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 45.52 s] obs=CHASE        d= 4.12 obs_pos=( 7.73,-0.70) jog=( 3.61,-0.70) postura=0 exp=0.66 estresse=100.0 ameaca=1.00 chase=true musica[c/t/ch]=0.84/0.00/0.55 colisao=Floor_corredor legenda=[[Observador] Ali!,[passos próximos]] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 46.02 s] obs=CHASE        d= 2.02 obs_pos=( 5.63,-0.70) jog=( 3.61,-0.70) postura=0 exp=0.66 estresse=100.0 ameaca=1.00 chase=true musica[c/t/ch]=0.64/0.00/0.77 colisao=Floor_sala legenda=[[Observador] Ali!,[passos próximos]] portas[sala_corredor=1,corredor_hall=1,hall_quintal=1,cozinha_corredor=2]
+      nota: [ 46.35 s] EVENTO: CAPTURA por observer
+      nota: fase (b): alvo atingido: true; corrida de (7.2, 0.0, -0.7) a (3.611112, 0.000273, -0.7); mudanças de estado após o barulho: []
+      nota: [ 46.37 s] EVENTO: ENCERRAMENTO antecipado na fase b
+      nota: FIM: capturas 1; reinícios 1; entrada travada true; tela capturando true; mudanças de estado 11
+      - res://tests/property/qa/test_f4011_playtest.gd:309 -> assert_true: esperado verdadeiro | (b) o barulho faz o Observer desconfiar (SUSPICIOUS ou mais)
+
+RESUMO: total=1 passou=0 falhou=1 sem_assert=0 tempo_total_ms=5037
+  falhou: property/qa/test_f4011_playtest.gd::test_i1_roteiro_fugir_do_observer
+RESULTADO: REPROVADO (codigo de saida 1)

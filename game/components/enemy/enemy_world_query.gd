@@ -15,9 +15,12 @@ extends BrainWorldQuery
 ##   então a mesma semente dá a mesma sequência de pontos.
 ## - hideables_near: vazio na F4 (sem esconderijos até a F5). Quando a F5 chegar, consulta o grupo de esconderijos.
 ## - patrol_points: a rota do controlador, na ordem dos marcadores (metadado order).
+## - mark_blocked (BUG-023, QA F4-011 v2): o controlador marca o destino de que desistiu (preso num obstáculo que a
+##   malha não conhece). Por `seconds`, is_reachable devolve falso a até BLOCKED_RADIUS_M do ponto, antes do cache.
 ## Autor: AI Engineer (F4-004).
 
 const REACH_TOLERANCE_M: float = 0.5
+const BLOCKED_RADIUS_M: float = 1.0
 const CACHE_CELL_M: float = 0.1
 const CACHE_MAX_ENTRIES: int = 256
 const SAMPLE_TRIES: int = 16
@@ -31,6 +34,8 @@ var _map: RID = RID()
 var _sampling_rng: RandomNumberGenerator = null
 var _reach_cache: Dictionary = {}
 var _cache_iteration: int = -1
+## Destinos marcados como bloqueados: [ponto, quadro de física em que a marca expira].
+var _blocked: Array = []
 
 
 ## controller: o inimigo dono (posição e rota). navigation_map: o mapa do agente. sampling_rng: o RNG do inimigo.
@@ -52,6 +57,8 @@ func self_position() -> Vector3:
 
 ## Consulta barata (ver o cabeçalho): cache por ponto, zerado quando o mapa muda.
 func is_reachable(point: Vector3) -> bool:
+	if _is_blocked(point):
+		return false
 	var iteration: int = NavigationServer3D.map_get_iteration_id(_map)
 	if iteration != _cache_iteration or _reach_cache.size() > CACHE_MAX_ENTRIES:
 		_reach_cache.clear()
@@ -62,6 +69,12 @@ func is_reachable(point: Vector3) -> bool:
 	var reachable: bool = _compute_reachable(point)
 	_reach_cache[key] = reachable
 	return reachable
+
+
+## BUG-023: o destino `point` fica inalcançável por `seconds` (raio BLOCKED_RADIUS_M). Usado pelo EnemyController.
+func mark_blocked(point: Vector3, seconds: float) -> void:
+	var ticks: int = maxi(Engine.physics_ticks_per_second, 1)
+	_blocked.append([point, Engine.get_physics_frames() + int(ceilf(maxf(seconds, 0.0) * float(ticks)))])
 
 
 func search_points_near(center: Vector3, radius: float) -> PackedVector3Array:
@@ -105,6 +118,23 @@ func _compute_reachable(point: Vector3) -> bool:
 	if path.is_empty():
 		return false
 	return _flat_distance(path[path.size() - 1], point) <= REACH_TOLERANCE_M
+
+
+## Marcas vencidas saem da lista; o ponto está bloqueado se cai no raio de uma marca ativa.
+func _is_blocked(point: Vector3) -> bool:
+	if _blocked.is_empty():
+		return false
+	var frame: int = Engine.get_physics_frames()
+	var active: Array = []
+	var hit: bool = false
+	for entry: Array in _blocked:
+		if frame >= int(entry[1]):
+			continue
+		active.append(entry)
+		if _flat_distance(entry[0] as Vector3, point) <= BLOCKED_RADIUS_M:
+			hit = true
+	_blocked = active
+	return hit
 
 
 func _cache_key(point: Vector3) -> Vector2i:

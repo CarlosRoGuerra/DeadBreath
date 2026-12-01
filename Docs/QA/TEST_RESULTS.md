@@ -214,3 +214,94 @@ Validações independentes da fase:
 
 **3ª verificação do BUG-016 (commit `b40c218`, QA, 2026-11-21): FECHADO.** Pipeline 1× aprovado (código 0): padrão 469/469, propriedade 176/176, meta 26/26 (`EVIDENCE/F3-011_bug016_v3_pipeline.txt`). 16/16 testes de BUG-016 verdes, incluindo muro de 0,05 m e 0,10 m, batente estreito, diagonal, giro de 360° encostado (`test_f3011_bug016_b40.gd`, 5 testes novos) e o de virar encostado, que a 2ª rodada reprovava (distância 0,000 m). Sem testes que falham de propósito.
 
+## F4-011 — validação independente da Fase 4 (QA)
+
+| Campo | Valor |
+|---|---|
+| Relatório | `Docs/QA/F4-011_VALIDATION.md` |
+| Data e commit | 2026-11-24, base `839fb52`. Sem git: nada commitado |
+| Veredito | **APROVADO COM RESSALVAS** (nenhum CRÍTICO ou ALTO em aberto; 5 MÉDIO e 1 BAIXO novos). Ressalva principal: o playtest (d) e (e) não foi alcançado no roteiro |
+| Pipeline base (2×, sem os testes do QA) | 660/660 padrão (8143 e 8607 ms); propriedade 208/208 (156585 e 177130 ms); meta 26/26; estático 10/10. Código 0 nas duas (`EVIDENCE/F4-011_pipeline_run1.txt`, `_run2.txt`) |
+| Pipeline final (2×, com os testes do QA) | 665/665 padrão (9193 e 9099 ms); propriedade 238/238 e 239/239; meta 26/26; estático 10/10. Código 0 nas duas (`EVIDENCE/F4-011_pipeline_final_run1.txt`, `_run2.txt`) |
+| Comando | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tests.ps1` |
+| Filtro usado | `godot --headless --fixed-fps 60 --path game -s res://tests/run_all.gd -- --level=property --filter=f4011_` (lote final: 30 testes, 33,5 s; `EVIDENCE/F4-011_propriedades_final_1.txt`). Também `--filter=f4011_playtest` (`EVIDENCE/F4-011_playtest_log.txt`), `--filter=f4011_distracao` (`EVIDENCE/F4-011_distracao.txt`) e `--filter=f4011_contratos` sem `--level` (`EVIDENCE/F4-011_contratos_padrao.txt`, 5/5 em 0 ms cada) |
+| Desempenho | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/perf/run_perf.ps1` (uma execução, 3 repetições por configuração; `EVIDENCE/F4-011_perf_run1.txt`). O `F4-007_perf.txt` do Director foi preservado (backup e restauração, conferidos por `cmp`) |
+| Áudio | `python -I tools/audio/check_regen.py --set world` → PASS (`EVIDENCE/F4-011_regen_world.txt`); `--set music` → PASS, hashes iguais aos do F4-010 (`EVIDENCE/F4-011_regen_music.txt`) |
+| Testes que falham de propósito | **Nenhum.** Os que documentam defeitos (BUG-017, 018, 019, 020, 021 e 022) afirmam o comportamento observado e passam enquanto o defeito existir, na convenção do F3-011 |
+
+- **Matriz do gate F4:** AI-01 a AI-08, PHY-12 e ARC-01 verdes, todos reexecutados nas quatro execuções do pipeline. Em jogo, AI-06 (firewall: sala e cozinha, 600 quadros, decisões idênticas após aquecimento), AI-02 (queda de objeto de 75 dB leva a INVESTIGATE, destino a 0,32 m do impacto) e PHY-12 (monitor a 8 m iluminado, +8,71 de estresse em 1 s) foram confirmados no jogo.
+- **Cards F4-001 a F4-009:** 001 e 003 atendem com ressalva; 002, 006b, 008 e 009 atendem; 004, 005, 006a e 007 atendem com ressalvas (detalhes no relatório, seção 4).
+- **Bugs novos:** BUG-017 (objeto no arco trava a porta por 76,7 s; MÉDIO), BUG-018 (rastejar nunca confirma; MÉDIO, decisão de design), BUG-019 (inclinação do olho em patrulha; BAIXO), BUG-020 (o Observer se desconfia da própria porta; MÉDIO), BUG-021 (contagem da captura durante a pausa; MÉDIO), BUG-022 (comportamento não repetível entre a primeira carga e as seguintes da sandbox; MÉDIO).
+- **Playtest:** fase (a) cumprida (agachado no escuro, exposição 0,03, sem CHASE, Observer a 1,48 m no mínimo); fase (b) cumprida (INVESTIGATE após a corrida); fase (c) parcial (CHASE verificado, mas a captura veio no mesmo quadro, com o Observer a 0,40 m); fases (d) e (e) **não alcançadas** no roteiro.
+- **Desempenho (média de 3 execuções):** com 1 inimigo, dentro de ±10% da tabela do Director; com 3, a propagação de um evento é 0,311 ms (orçamento 0,2; PERF-001 confirmado).
+- **Suíte padrão:** subiu de 8,1–8,6 s para 9,1–9,2 s. Os 5 contratos do QA levam 0–1 ms; a causa do aumento não foi investigada.
+
+### F4-011 — verificação v2 (QA, 2026-11-30)
+
+| Campo | Valor |
+|---|---|
+| Relatório | `Docs/QA/F4-011_VALIDATION.md` (seção "Versão 2") |
+| Working tree | Correções do Director para BUG-017 a BUG-021, sem commit, sem alteração de código de produção pelo QA |
+| Pipeline final (1×, verde) | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tests.ps1`: importação 10/10; estático 10/10; padrão **670/670 em 7491 ms**; propriedade **248/248 em 173520 ms**; meta 26/26; código 0. Saída em `EVIDENCE/F4-011_pipeline_v2_final.txt` |
+| Playtest completo | `test_f4011_playtest.gd::test_i1_roteiro_fugir_do_observer`: 14 asserções, passa. Log completo em `EVIDENCE/F4-011_playtest_log.txt` (192 linhas). Montagem por checkpoints (`reset_to`) nas fases b, c e e, declarada no cabeçalho do teste |
+| Verificação das correções | `test_f4011_correcoes.gd` (9 testes), saída em `EVIDENCE/F4-011_v2_correcoes_3.txt`. Resultados abaixo |
+| Veredito | **REPROVADO** pelo critério (dois ALTO em aberto: BUG-023 e BUG-024). Se o Director reclassificar os dois como MÉDIO, o veredito vira APROVADO COM RESSALVAS |
+
+- **BUG-017 — REABERTO (parcial).** O caso original (objeto no arco de `door_corredor_hall`) fica com parada máxima de 6,7 s (era 59,8 s), e o Observer atravessa depois de retirado o objeto. O caso de outra porta (`door_hall_quintal`) oscila: 13 trocas do link em 120 s, parada máxima 17,8 s (`test_a_...`).
+- **BUG-018 — FECHADO.** Rastejando iluminado: a 2,4 m, CHASE em 1,73 s; a 2,7 m, só depois de o Observer chegar a 0,48 m; no escuro, a 2,0 m, só depois de chegar a 0,47 m. Consequência observada (decisão do Director): agachado no escuro, de frente, a 1,0 m, também confirma (CHASE em 1,67 s).
+- **BUG-019 — FECHADO.** `PITCH_MAX_DEG` = 10°: a 52° ao nível dos olhos, o alvo é visto (0,859).
+- **BUG-020 — FECHADO.** Porta aberta pelo Observer sai com a fonte `enemy_observer`; o sensor dele ouve 0 sons nos 6 quadros seguintes; o monitor do jogador recebe como som de inimigo; porta aberta pelo jogador mantém a fonte da porta.
+- **BUG-021 — FECHADO.** Com a tela pausável: fade 1,00 antes e durante 3 s de pausa, 0 reinícios na pausa; após despausar, reinício em 90 quadros, uma vez.
+- **BUG-022 — ACEITO** por decisão do Director: adiado para a F5, registrado em KNOWN_ISSUES como GAME-018, junto com o GAME-013.
+- **BUG-023 — ABERTO, ALTO (novo).** Obstáculo de ~0,5 m fora de porta prende o Observer: isolado, parada de 57,4 s; na sandbox real (bloco no caminho do surgimento), parada de 59,1 s e afastamento de 0,58 m (`test_b_...`, `test_g_...`).
+- **BUG-024 — ABERTO, ALTO (novo).** O Observer fica preso no degrau `Degrau_01` do hall ao investigar ou buscar: no playtest, de 37 s a 91 s e de 208 s a 267 s; de forma determinística, parada de 33,5 s em 40 s (`test_i_...`). A patrulha natural sem estímulo passa (`test_h_...`, parada máxima 1,3 s).
+- **Playtest, fases:** (a) agachado no escuro, exposição 0,03, sem CHASE em 25 s (mínimo 0,00 m; estados PATROL 404, SUSPICIOUS 141, INVESTIGATE 703, SEARCH 252 quadros); (b) queda de objeto a 3 m do jogador agachado: INVESTIGATE em 720 quadros, destino a 0,15 m da queda, sem captura; (c) jogador em pé no corredor iluminado, Observer posto no hall virado para o corredor: CHASE em 48,82 s, grito de 75 dB, música de perseguição 1,00, estresse 71,6 → 100, sem captura no mesmo quadro; (d) porta da sala fechada atrás do jogador: SEARCH alcançado, perda de contato de 1,52 s desde a última visão (cumpre D4-09); (e) segunda tentativa: captura em 60,03 s (2,4 s depois do checkpoint no corredor), 1 captura, 1 reinício, entrada travada.
+- **Testes que falham de propósito:** nenhum. Os defeitos (BUG-017 reaberto, BUG-023, BUG-024) são documentados por testes que afirmam o observado (`*_documenta` ou asserções "BUG-0NN reproduzido"), com o esperado escrito no `BUG_REPORTS.md`.
+- **Suíte padrão nesta execução:** 7491 ms (a execução anterior deu 9193 ms; a variação não foi investigada).
+
+### F4-011 — verificação v3 (QA, 2026-11-30)
+
+| Campo | Valor |
+|---|---|
+| Relatório | `Docs/QA/F4-011_VALIDATION.md` (seções 1 e 3 a 7) |
+| Working tree | Correções do Director de D4-11 (BUG-017 reaberto; BUG-023 e BUG-024), sem commit; sem alteração de código de produção pelo QA |
+| Pipeline (1×, verde) | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tests.ps1` (saída: `EVIDENCE/F4-011_v3_pipeline_run1.txt`): importação OK; estático 10/10; padrão **673/673 em 7589 ms**; propriedade **262/262 em 196645 ms**; meta 26/26; código 0; total 228,11 s |
+| Testes novos do QA | `game/tests/property/qa/test_f4011_v3_travamento.gd`, 9 testes, todos passam. Filtro: `--level=property --filter=f4011_v3_travamento`. Saídas `EVIDENCE/F4-011_v3_run1_travamento.txt` a `_run5_travamento.txt` (a `run5` é a final) |
+| Playtest de cinco fases | `test_f4011_playtest.gd` (13 asserções), duas execuções idênticas: `EVIDENCE/F4-011_v3_playtest_run1.txt` e `_run2.txt` |
+| Desempenho | `tools/perf/run_perf.ps1`; cópia em `EVIDENCE/F4-011_v3_perf_run1.txt`. `F4-007_perf.txt` restaurado do backup e conferido por `cmp` |
+| Testes que falham de propósito | **Nenhum.** Os que documentam defeito (BUG-017 e BUG-025) afirmam o observado e passam. Os de correção (BUG-023 e BUG-024) afirmam o esperado e passam |
+| Veredito | **REPROVADO** (ALTO: BUG-017 reaberto e elevado a ALTO). Se o Director reclassificar BUG-017 como MÉDIO, o veredito vira APROVADO COM RESSALVAS |
+
+- **BUG-017 — REABERTO, ALTO.** Objeto de 0,2 m no arco de `door_hall_quintal` por 120 s: parada máxima **117,65 s**; o link foi suspenso uma vez e não religou. Retirado o objeto com o Observer no arco, ele trava o próprio painel (bloqueador `Observer`, ângulo 72,9°): porta em movimento e bloqueada, link desligado, sem passagem em 150 s, e a interação do jogador é ignorada (`test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao_documenta_parada`). Varredura de 10 s no arco, em três ciclos a partir do quintal: não reproduz; passa 2,5 s depois da remoção (`test_v3_varredura_arco_tres_vezes_arremessar_e_remover`, caracterização; paradas de 8,52 s, 9,17 s e 9,17 s).
+- **BUG-023 — FECHADO.** Bloco de 0,5 m no caminho do quintal: parada máxima 2,83 s; no corredor: 1,2 s. Os dois passam depois da remoção (`test_v3_varredura_bloco_no_quintal_*` e `_no_corredor_*`).
+- **BUG-024 — FECHADO.** Quina do `Degrau_01` cruzada nos dois sentidos, em patrulha: leste→oeste em 5,6 s; oeste→leste em 1,75 s; sobe 0,16 m (o topo real é 0,18 m) e volta ao piso; parada máxima 1,2 s. Impacto no canto antes de o Observer sair: parada 2,73 s (`test_v3_bug024_*`). Os dois playtests idênticos não param no degrau.
+- **BUG-025 — ABERTO, MÉDIO (candidato novo).** Amostragem de 24 impactos (`test_v3_bug025_...`): 5 foram direto a SEARCH, sem INVESTIGATE; destino de INVESTIGATE até 4,98 m do impacto. Diagnóstico de 16 tentativas (`EVIDENCE/F4-011_v3_diag2_run1.txt`): o SEARCH direto ocorreu só quando a estimativa do cérebro não era alcançável (4 de 4), e a INVESTIGATE, quando era (12 de 12).
+- **Custo por quadro (`test_v3_custo_*`).** Patrulha livre de 40 s: contato de parede em 25 de 2400 quadros (única situação em que a subida é tentada); 0 quadros de desvio; 0 desvios iniciados.
+- **Desempenho (média de 3 execuções).** Física com 1 inimigo: 0,215 ms (Director: 0,184). Com 3 inimigos: 0,326 ms (0,314). Propagação por evento com 3 inimigos: **0,382 ms** (Director: 0,291; orçamento 0,2; PERF-001 agravado). Não atribuído a D4-11, sem A/B com o código base.
+- **Lacuna no teste do Director.** `game/tests/property/qa/test_f4011_correcoes.gd::test_a_...` passa com o caso de BUG-017 (1 troca do link, 0 passagens), porque aceita `link.enabled == false`.
+- **Diagnósticos temporários (só leitura)** ficaram fora de `game/tests`; logs em `EVIDENCE/F4-011_v3_diag_run2.txt`, `F4-011_v3_diag_run3.txt` e `F4-011_v3_diag2_run1.txt`.
+- **Suíte padrão nesta execução:** 7589 ms.
+
+### F4-011 — verificação v4 (QA, 2026-11-30)
+
+| Campo | Valor |
+|---|---|
+| Relatório | `Docs/QA/F4-011_VALIDATION.md` (v4; seções 1 e 3 a 7) |
+| Working tree | Correções do Director de D4-11 e D4-12 (BUG-017 via `door.gd` `get_blocker()` e `enemy_controller.gd` `_door_jammed`; BUG-025 via `enemy_brain.gd` `_snap_target`), sem commit; sem alteração de código de produção pelo QA |
+| Pipeline (1×, verde) | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tests.ps1` (saída: `EVIDENCE/F4-011_v4_pipeline_run1.txt`): importação OK; estático 10/10; padrão **678/678 em 9915 ms**; propriedade **268/268 em 271025 ms**; meta 26/26; código 0; total 306,05 s |
+| Tempo da suíte padrão (medido a pedido do Director) | Pelo PowerShell, mesmo comando do pipeline: 10,1 s de parede, 9870 ms em testes (`EVIDENCE/F4-011_v4_padrao_isolado_ps_run1.txt`). Pelo Bash, duas rodadas: 48,7 s e 43,7 s (`EVIDENCE/F4-011_v4_padrao_isolado_run1.txt`, `_run2.txt`). Diferença de quatro vezes não investigada |
+| Testes novos do QA | `game/tests/property/qa/test_f4011_v4_verificacao.gd`, 6 testes (todos passam; `EVIDENCE/F4-011_v4_final_verificacao.txt`). `test_f4011_v3_travamento.gd`, 9 testes com expectativas da v4 (todos passam; `EVIDENCE/F4-011_v4_final_v3_travamento.txt`) |
+| Playtest de cinco fases | `test_f4011_playtest.gd` (13 asserções), duas execuções idênticas às da v3: `EVIDENCE/F4-011_v4_playtest_run1.txt` e `_run2.txt` |
+| Desempenho | `tools/perf/run_perf.ps1`; cópia em `EVIDENCE/F4-011_v4_perf_run1.txt`. `F4-007_perf.txt` restaurado do backup e conferido por hash |
+| Testes que falham de propósito | **Nenhum.** Os de correção (BUG-017, BUG-023, BUG-024, BUG-025) afirmam o esperado e passam; a caracterização da perseguição com porta aberta afirma a captura observada |
+| Veredito | **APROVADO COM RESSALVAS.** Nenhum ALTO aberto. Ressalvas: PERF-001 (propagação com 3 inimigos, 0,385 ms, orçamento 0,2), observações O1, O4, O5 e O6 |
+
+- **BUG-017 — FECHADO.** Com o Observer confinado no quintal (ponto 00, a 1,30 m da dobradiça) e o objeto no arco, retirado aos 30, 60 ou 120 s: passa ao hall em 8,4 s, parada máxima 3,13 s, porta livre no fim (`test_v4_bug017_confinado_retirado_aos_{30,60,120}_s_passa_ao_hall`). Jogador abre a porta com o Observer no giro: bloqueador = Observer, link ligado, passa em 14,0 s, parada máxima 8,07 s (`test_v4_bug017_jogador_abre_a_porta_com_o_observer_no_giro`). Perseguição com o jogador visível: captura em 14 s (`test_v4_perseguicao_com_porta_aberta_sobre_o_observer_termina_em_captura`).
+- **BUG-025 — FECHADO.** Amostragem original: 0 de 24 foram direto a SEARCH (v3: 5 de 24); 24 de 24 com INVESTIGATE (`test_v3_bug025_impactos_atras_de_passagem_levam_a_investigacao`). Outras passagens (sala-cozinha e sala-corredor): 0 de 36 direto a SEARCH; 36 de 36 com INVESTIGATE; 0 trocas de destino por tentativa (`test_v4_bug025_outras_passagens_investigam_o_ponto_alcancavel`). Residual de estimativa (até 4,7 m do impacto, D-07) registrado como O4.
+- **BUG-023 e BUG-024 — continuam FECHADOS** após D4-12. Obstáculo no caminho: parada máxima 2,83 s (quintal) e 1,2 s (corredor). Quina do `Degrau_01` nos dois sentidos: cruza em 5,6 s e 1,75 s, sobe 0,16 m, volta ao piso, parada máxima 1,2 s. Impacto no canto (com INVESTIGATE agora): parada 3,05 s.
+- **Playtest:** fases (a) a (e) cumpridas; (c) CHASE em 48,45 s; (d) perda de contato 1,52 s; (e) captura com 1 reinício; 13 asserções, duas execuções idênticas.
+- **Desempenho (média de 3 execuções).** Física com 1 inimigo: 0,203 ms (Director: 0,184). Com 3 inimigos: 0,320 ms (0,314). Propagação por evento com 3 inimigos: **0,385 ms** (Director: 0,291; orçamento 0,2; PERF-001 agravado). Não atribuído a D4-11/D4-12, sem A/B com o código base.
+- **Nota de método:** parada medida depois de `player_captured` é estado de captura (a fase não reinicia no teste), não travamento. Foi o caso do candidato de perseguição (parada de 76 s, com captura em 14 s).
+- **Execuções com falha de montagem do próprio teste, mantidas como histórico:** `EVIDENCE/F4-011_v4_run1_verificacao.txt` (o jogador ficava a 1,1 m do ponto de origem da cozinha; o Observer o via e entrava em CHASE; corrigido na run2 com o jogador no quintal) e `_run3_verificacao.txt` (o jogador ficava visível pela porta aberta; a captura foi confundida com travamento; corrigido na run4 afastando o jogador sem linha de visão). `_run6_candidato.txt` é uma rodada com filtro errado (0 testes).
+- **Suíte padrão nesta execução:** 9915 ms no pipeline; 10,1 s isolada pelo PowerShell.
+

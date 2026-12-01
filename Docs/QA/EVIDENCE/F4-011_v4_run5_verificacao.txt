@@ -1,0 +1,102 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 22:07:22 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 58 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug017_confinado_retirado_aos_120_s_passa_ao_hall  3834 ms  (asserts: 3)
+      nota: BUG-017 retirada aos 120 s: Observer em (21.30474, 0.000833, -1.635276) (estado PATROL), a 1.30 m da dobradiça (corpo 0.95 m; giro 0.90 m); bloqueador com o objeto: @StaticBody3D@110; bloqueador logo após a retirada: -. Depois: { "arrived": true, "passed": true, "pass_s": 8.4, "worst_stall_s": 3.13333333333333, "max_y": 0.16271057724953, "final_state": "PATROL" }; porta bloqueada no fim: false
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug017_confinado_retirado_aos_30_s_passa_ao_hall  1512 ms  (asserts: 3)
+      nota: BUG-017 retirada aos 30 s: Observer em (21.30474, 0.000833, -1.635276) (estado PATROL), a 1.30 m da dobradiça (corpo 0.95 m; giro 0.90 m); bloqueador com o objeto: @StaticBody3D@278; bloqueador logo após a retirada: -. Depois: { "arrived": true, "passed": true, "pass_s": 8.4, "worst_stall_s": 3.13333333333333, "max_y": 0.16271057724953, "final_state": "PATROL" }; porta bloqueada no fim: false
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug017_confinado_retirado_aos_60_s_passa_ao_hall  2319 ms  (asserts: 3)
+      nota: BUG-017 retirada aos 60 s: Observer em (21.30474, 0.000833, -1.635276) (estado PATROL), a 1.30 m da dobradiça (corpo 0.95 m; giro 0.90 m); bloqueador com o objeto: @StaticBody3D@402; bloqueador logo após a retirada: -. Depois: { "arrived": true, "passed": true, "pass_s": 8.4, "worst_stall_s": 3.13333333333333, "max_y": 0.16271057724953, "final_state": "PATROL" }; porta bloqueada no fim: false
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug017_jogador_abre_a_porta_com_o_observer_no_giro  873 ms  (asserts: 3)
+      nota: BUG-017 antes de abrir: Observer em (21.11598, 0.0, -1.518967), a 1.12 m da dobradiça (corpo 0.77 m; giro 0.90 m)
+      nota: BUG-017 jogador abre a porta com o Observer no giro: bloqueador meio segundo depois: Observer; link ligado: true; Observer em (21.11598, 0.0, -1.518967), a 1.12 m da dobradiça
+      nota: BUG-017 autotravamento, depois de 60 s: { "arrived": true, "passed": true, "pass_s": 14.0333333333333, "worst_stall_s": 8.06666666666667, "max_y": 0.16322165727615, "final_state": "PATROL" }; porta bloqueada no fim: false; link ligado no fim: true
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug025_outras_passagens_investigam_o_ponto_alcancavel  2616 ms  (asserts: 3)
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.74 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.54 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.93 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.59 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.28 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.94 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.54 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.58 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.82 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.09 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.38 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.67 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.40 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.77 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.80 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.82 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.95 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.86 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.80 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.59 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.67 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.03 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.46 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.73 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.42 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.48 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.51 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.68 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.11 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.95 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.63 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.51 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.33 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.65 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.69 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.59 m
+      nota: BUG-025 v4 resumo: 0 de 36 impactos foram direto a SEARCH; 36 tiveram INVESTIGATE; trocas de destino por tentativa até 0; destino até 4.68 m do impacto
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_candidato_perseguicao_com_porta_aberta_sobre_o_observer  2598 ms  (asserts: 1)
+      nota: CANDIDATO perseguição com porta aberta: t=2 s obs=(21.12,-1.52) st=SUSPICIOUS bloqueador=Observer jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=4 s obs=(21.12,-1.52) st=SUSPICIOUS bloqueador=Observer jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=6 s obs=(21.12,-1.52) st=SUSPICIOUS bloqueador=Observer jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=8 s obs=(21.06,-1.49) st=PATROL bloqueador=Observer jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=10 s obs=(20.77,-1.99) st=PATROL bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=12 s obs=(21.54,-1.98) st=PATROL bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=14 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=16 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=18 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=20 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=22 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=24 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=26 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=28 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=30 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=32 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=34 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=36 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=38 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=40 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=42 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=44 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=46 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=48 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=50 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=52 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=54 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=56 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=58 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=60 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=62 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=64 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=66 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=68 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=70 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=72 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=74 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=76 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=78 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=80 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=82 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=84 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=86 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=88 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição com porta aberta: t=90 s obs=(19.29,-1.21) st=CHASE bloqueador=- jogador=(18.80,-1.20)
+      nota: CANDIDATO perseguição: parada máxima 76.67 s; quadros em CHASE 4615 de 5400; passou ao hall em -1.0 s (-1 = não)
+
+RESUMO: total=6 passou=6 falhou=0 sem_assert=0 tempo_total_ms=16905
+RESULTADO: APROVADO (codigo de saida 0)

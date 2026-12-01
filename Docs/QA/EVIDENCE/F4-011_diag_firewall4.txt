@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:10:07 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 49 arquivo(s) de teste em: res://tests/property
+FAIL  property/qa/test_f4011_firewall.gd::test_controle_mesma_posicao_duas_vezes_da_o_mesmo_resultado  941 ms  (asserts: 1)
+      nota: controle: sala e sala de novo: decisões idênticas = false
+      - res://tests/property/qa/test_f4011_firewall.gd:94 -> assert_true: esperado verdadeiro | controle de determinismo: a mesma posição do jogador dá as mesmas decisões do Observer
+PASS  property/qa/test_f4011_firewall.gd::test_jogador_fora_de_visao_e_silencioso_dah_a_mesma_decisao_em_dois_lugares  859 ms  (asserts: 7)
+      nota: sala (1.5, 0.0, -1.0): quadros com o jogador visível 0; eventos de ruído do jogador 2
+      nota: cozinha (9.0, 0.0, -4.5): quadros com o jogador visível 0; eventos de ruído do jogador 2
+      nota: eventos do jogador na sala: ["cat=2 20.0dB→20.0dB t=4.30", "cat=2 20.0dB→20.0dB t=8.58"]
+      nota: eventos do jogador na cozinha: ["cat=2 20.0dB→20.0dB t=4.30", "cat=2 20.0dB→20.0dB t=8.58"]
+      nota: quadros com percepts ouvidos: sala 1; cozinha 1
+      nota: todos os eventos resolvidos na sala: ["enemy_observer cat=0 32.0dB→-50.1dB t=1.55", "door_hall_quintal cat=5 50.0dB→-16.8dB t=1.92", "enemy_observer cat=10 55.0dB→-12.0dB t=1.93", "door_hall_quintal cat=5 40.0dB→-26.8dB t=2.10", "door_hall_quintal cat=5 40.0dB→-26.8dB t=2.27", "enemy_observer cat=0 32.0dB→-35.0dB t=2.28", "player cat=2 20.0dB→20.0dB t=4.30", "player cat=2 20.0dB→20.0dB t=8.58", "enemy_observer cat=0 32.0dB→-34.9dB t=8.65", "enemy_observer cat=0 32.0dB→-34.8dB t=9.15", "enemy_observer cat=0 24.0dB→-39.1dB t=9.65", "enemy_observer cat=0 24.0dB→-38.7dB t=10.15", "enemy_observer cat=0 24.0dB→-38.4dB t=10.65", "enemy_observer cat=0 24.0dB→-38.0dB t=11.15"]
+      nota: todos os eventos resolvidos na cozinha: ["enemy_observer cat=0 32.0dB→-47.9dB t=1.55", "door_hall_quintal cat=5 50.0dB→-14.6dB t=1.92", "enemy_observer cat=10 55.0dB→-9.7dB t=1.93", "door_hall_quintal cat=5 40.0dB→-24.6dB t=2.10", "door_hall_quintal cat=5 40.0dB→-24.6dB t=2.27", "enemy_observer cat=0 32.0dB→-32.8dB t=2.28", "player cat=2 20.0dB→20.0dB t=4.30", "player cat=2 20.0dB→20.0dB t=8.58", "enemy_observer cat=0 32.0dB→-32.7dB t=8.65", "enemy_observer cat=0 32.0dB→-32.5dB t=9.15", "enemy_observer cat=0 24.0dB→-36.6dB t=9.65", "enemy_observer cat=0 24.0dB→-36.2dB t=10.15", "enemy_observer cat=0 24.0dB→-22.2dB t=10.65", "enemy_observer cat=0 24.0dB→-21.7dB t=11.15"]
+      nota: estados do Observer na janela (sala): 2 tipos; primeiros 3 quadros: [[0, (16.0, 0.0, -0.5), 1.2, (16.0, 0.0, -0.5), &"", &""], [0, (16.0, 0.0, -0.5), 1.2, (16.0, 0.0, -0.5), &"", &""], [0, (16.0, 0.0, -0.5), 1.2, (16.0, 0.0, -0.5), &"", &""]]
+
+RESUMO: total=2 passou=1 falhou=1 sem_assert=0 tempo_total_ms=3550
+  falhou: property/qa/test_f4011_firewall.gd::test_controle_mesma_posicao_duas_vezes_da_o_mesmo_resultado
+RESULTADO: REPROVADO (codigo de saida 1)

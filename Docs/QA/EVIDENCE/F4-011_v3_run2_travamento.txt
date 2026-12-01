@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 21:28:15 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 57 arquivo(s) de teste em: res://tests/property
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao  7586 ms  (asserts: 4)
+      nota: BUG-017 arco de door_hall_quintal, 120 s: trocas do link 1; entradas no arco (2,5 m) 1; períodos desligado [] s; maior parada 117.65 s; passou ao hall enquanto bloqueado: false; estado PATROL
+      nota: BUG-017 depois de removido o objeto: { "arrived": false, "passed": false, "pass_s": -0.01666666666667, "worst_stall_s": 150.0, "max_y": 0.00083282531705, "final_y": 0.00083282531705, "x_end": 21.1516056060791, "states": { 0: 9000 }, "final_state": "PATROL" }
+      - res://tests/property/qa/test_f4011_v3_travamento.gd:263 -> assert_true: esperado verdadeiro | maior parada abaixo de 9 s (117.65 s)
+      - res://tests/property/qa/test_f4011_v3_travamento.gd:271 -> assert_true: esperado verdadeiro | depois de removido o objeto, o Observer passa ao hall em até 150 s
+2026-11-30 21:28:24 [WARN] [audio] sem arquivo para impact_test (marcha )
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau  1369 ms  (asserts: 4)
+      nota: BUG-024 quina de leste para oeste (canto -> corredor): { "arrived": false, "passed": true, "pass_s": 10.1166666666667, "worst_stall_s": 2.73333333333333, "max_y": 1.08084964752197, "final_y": 0.00083938415628, "x_end": 15.2763214111328, "states": { 3: 2400 }, "final_state": "SEARCH" }
+      nota:   estados: SEARCH:2400
+      - res://tests/property/qa/test_f4011_v3_travamento.gd:151 -> assert_true: esperado verdadeiro | desce ao piso do corredor (chegou false; y final 0.001 m)
+2026-11-30 21:28:25 [WARN] [audio] sem arquivo para impact_test (marcha )
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau  574 ms  (asserts: 4)
+      nota: BUG-024 quina de oeste para leste (hall -> canto): { "arrived": true, "passed": true, "pass_s": 5.86666666666667, "worst_stall_s": 3.11666666666667, "max_y": 1.08073806762695, "final_y": 0.32459011673927, "x_end": 17.5685119628906, "states": { 2: 224, 3: 359 }, "final_state": "SEARCH" }
+      nota:   estados: INVESTIGATE:224, SEARCH:359
+      - res://tests/property/qa/test_f4011_v3_travamento.gd:174 -> assert_true: esperado verdadeiro | desce ao piso do lado leste (chegou true; y final 0.325 m)
+2026-11-30 21:28:26 [WARN] [audio] sem arquivo para impact_test (marcha )
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel  794 ms  (asserts: 3)
+      nota: BUG-025 impacto em (12; -0,6), perto da parede do corredor: { "reacted": true, "min_dist": 4.23582553863525, "walked": 9.25439553521574, "investigate_s": 0.0, "search_s": 0.0, "target_gap_m": 0.0 }
+      nota: BUG-025 controle, impacto em (10; -0,7), andável: { "reacted": true, "min_dist": 0.00620481045917, "walked": 13.122101387009, "investigate_s": 8.0, "search_s": -1.0, "target_gap_m": 4.13400459289551 }
+      - res://tests/property/qa/test_f4011_v3_travamento.gd:356 -> assert_true: esperado verdadeiro | observado (candidato BUG-025): não anda até a pista (andou 9.25 m; SEARCH em 0.00 s; INVESTIGATE por 0.00 s)
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede  1318 ms  (asserts: 2)
+      nota: custo, patrulha livre de 40 s: quadros com contato de parede (única situação em que a subida é tentada) 25 de 2400; quadros em desvio 0; quadros com contagem de travamento > 0 1004 (maior 0.28 s, limite 2,0 s); maior nº de desvios 0
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_arco_tres_vezes_arremessar_e_remover  2174 ms  (asserts: 6)
+      nota: varredura do arco, ciclo 1: com o objeto (parada 8.52 s, estado PATROL); depois de removido (passou true em 10.93 s, estado PATROL)
+      nota: varredura do arco, ciclo 2: com o objeto (parada 9.17 s, estado PATROL); depois de removido (passou true em 12.57 s, estado PATROL)
+      nota: varredura do arco, ciclo 3: com o objeto (parada 9.17 s, estado PATROL); depois de removido (passou true em 12.57 s, estado PATROL)
+      - res://tests/property/qa/test_f4011_v3_travamento.gd:297 -> assert_true: esperado verdadeiro | ciclo 2: com o objeto no arco, maior parada abaixo de 9 s (9.17 s)
+      - res://tests/property/qa/test_f4011_v3_travamento.gd:297 -> assert_true: esperado verdadeiro | ciclo 3: com o objeto no arco, maior parada abaixo de 9 s (9.17 s)
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido  606 ms  (asserts: 2)
+      nota: BUG-023 bloco no corredor, com o bloco por 10 s: { "arrived": false, "passed": false, "pass_s": -0.01666666666667, "worst_stall_s": 1.2, "max_y": 0.1645563095808, "final_y": 0.00082883058349, "x_end": 13.9265689849854, "states": { 0: 600 }, "final_state": "PATROL" }
+      nota: BUG-023 mesmo ciclo, depois de removido: { "arrived": true, "passed": true, "pass_s": 1.56666666666667, "worst_stall_s": 0.4, "max_y": 0.00082883058349, "final_y": 0.00082883058349, "x_end": 11.4865198135376, "states": { 0: 120 }, "final_state": "PATROL" }
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido  541 ms  (asserts: 2)
+      nota: BUG-023 bloco no caminho do quintal, com o bloco por 10 s: { "arrived": true, "passed": true, "pass_s": 8.15, "worst_stall_s": 2.83333333333333, "max_y": 0.1627089381218, "final_y": 0.15196676552296, "x_end": 17.4362049102783, "states": { 0: 564 }, "final_state": "PATROL" }
+      nota: BUG-023 mesmo ciclo, depois de removido: { "arrived": true, "passed": true, "pass_s": 0.0, "worst_stall_s": 0.0, "max_y": 0.14898824691772, "final_y": 0.14742574095726, "x_end": 17.3767776489258, "states": { 0: 1 }, "final_state": "PATROL" }
+
+RESUMO: total=8 passou=3 falhou=5 sem_assert=0 tempo_total_ms=17309
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_arco_tres_vezes_arremessar_e_remover
+RESULTADO: REPROVADO (codigo de saida 1)

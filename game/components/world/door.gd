@@ -54,6 +54,14 @@ var _closing: bool = false
 var _duration: float = 0.0
 var _angle_deg: float = 0.0
 var _blocked: bool = false
+## Corpo que trava o painel agora (null se livre). BUG-017 v3 (QA F4-011): o inimigo distingue a porta travada por um
+## objeto da porta travada por ele mesmo.
+var _blocker: Node = null
+## BUG-020 (QA F4-011): fonte própria (door_id) e fonte de quem causou a interação (ex.: "enemy_observer"). O ruído da
+## porta que um inimigo abriu sai com a fonte dele: o próprio sensor não o ouve (o AcousticWorld pula a própria fonte),
+## e o jogador ouve um som de inimigo. Ator sem noise_source_id() (o jogador): a fonte é a da porta, como na F3.
+var _own_source: StringName = &""
+var _cause_source: StringName = &""
 
 
 func _ready() -> void:
@@ -61,7 +69,8 @@ func _ready() -> void:
 	# Porta que começa aberta já nasce com o painel no ângulo de abertura (achado da integração F1-009).
 	_angle_deg = open_angle_deg if _state == State.OPEN else 0.0
 	_panel.rotation.y = deg_to_rad(_angle_deg)
-	_noise.source_id = door_id if door_id != &"" else StringName(name)
+	_own_source = door_id if door_id != &"" else StringName(name)
+	_noise.source_id = _own_source
 
 
 func get_state() -> State:
@@ -78,6 +87,13 @@ func is_closing() -> bool:
 
 func is_blocked() -> bool:
 	return _blocked
+
+
+## Corpo que trava o painel (o último achado no tick); null com o painel livre.
+func get_blocker() -> Node:
+	if not _blocked or not is_instance_valid(_blocker):
+		return null
+	return _blocker
 
 
 func get_panel_angle_deg() -> float:
@@ -99,6 +115,7 @@ func can_interact(_context: InteractionContext) -> bool:
 
 
 func interact(context: InteractionContext) -> void:
+	_cause_source = _source_of(context.actor)
 	if _state == State.LOCKED:
 		locked_feedback.emit(context.actor)
 		_emit_sound(LOCKED_DB, SOUND_LOCKED)
@@ -131,6 +148,7 @@ func _start_movement(closing: bool, slow: bool) -> void:
 	_moving = true
 	_closing = closing
 	_blocked = false
+	_blocker = null
 	_duration = open_time_slow_s if slow else open_time_fast_s
 
 
@@ -149,7 +167,15 @@ func _emit_movement_sound(slow: bool) -> void:
 
 
 func _emit_sound(level_db: float, sound_id: StringName) -> void:
+	_noise.source_id = _cause_source if _cause_source != &"" else _own_source
 	_noise.emit_noise(Enums.NoiseCategory.DOOR, level_db, 0.0, sound_id)
+
+
+## Fonte de ruído de quem interage: o ator que expõe noise_source_id() (inimigos). Os outros: vazio (fonte da porta).
+func _source_of(actor: Node) -> StringName:
+	if actor != null and actor.has_method(&"noise_source_id"):
+		return StringName(str(actor.call(&"noise_source_id")))
+	return &""
 
 
 func _set_state(new_state: State) -> void:
@@ -174,13 +200,16 @@ func _physics_process(delta: float) -> void:
 	if blocker == null:
 		_angle_deg = candidate
 		_blocked = false
+		_blocker = null
 		_panel.rotation.y = deg_to_rad(_angle_deg)
 		if _reached_end():
 			_finish_movement()
-	elif not _blocked:
-		_blocked = true
-		blocked.emit(blocker)
-		_emit_sound(BLOCKED_DB, SOUND_NORMAL)
+	else:
+		_blocker = blocker
+		if not _blocked:
+			_blocked = true
+			blocked.emit(blocker)
+			_emit_sound(BLOCKED_DB, SOUND_NORMAL)
 
 
 func _clamp_angle(angle_deg: float) -> float:

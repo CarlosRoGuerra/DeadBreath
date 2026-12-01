@@ -168,6 +168,7 @@ signal blocked(body: Node)               ## F1-011: o painel parou antes de enco
 func get_state() -> State
 func is_moving() -> bool
 func is_blocked() -> bool                ## true enquanto o painel está parado por um corpo
+func get_blocker() -> Node               ## o corpo que trava o painel agora; null se livre (BUG-017 v3: o inimigo ignora a porta travada por ele mesmo)
 func get_panel_angle_deg() -> float
 func lock() -> void
 func unlock() -> void
@@ -648,6 +649,10 @@ func messages_for(enemy_id: StringName, now: float) -> Array[SquadMessage]
 
 Transições e limiares numéricos: DATA_STRUCTURES §3.
 
+**Decisão D4-11 (Director, validação F4-011 v2: BUG-017, BUG-023 e BUG-024):** o inimigo não fica preso. (1) O corpo sobe degrau de até 0,3 m em geometria estática, o mesmo que a malha considera caminhável (`agent_max_climb`); a cápsula de raio 0,3 m tratava a quina de um degrau de 0,18 m como parede. (2) Tentando andar sem sair do lugar por 2 s: porta travada perto → suspende o link dela; senão, até dois desvios laterais escolhidos por `test_move`; depois, desiste: suspende o link de porta próximo ou marca o destino como bloqueado por 20 s (`EnemyWorldQuery.mark_blocked`), e recua. (3) Link suspenso só volta com a porta destravada; sem porta travada, cada suspensão seguida do mesmo link dura o dobro (de 12 s até 120 s). (4) O cérebro troca de destino pelas regras de inalcançável: LOST_CONTACT com destino inalcançável vai a SEARCH a partir da posição atual, e SEARCH pula ponto inalcançável (DATA_STRUCTURES §3.3). (5) Correção v3: porta travada pelo próprio inimigo (`Door.get_blocker()`) não conta como travada; confinado ao lado de uma porta, ele parava dentro do giro do painel e segurava o link para sempre. Limitação de greybox: a subida do degrau leva o corpo 0,12 m à frente num tick.
+
+**Decisão D4-12 (Director, validação F4-011 v3: BUG-025):** a estimativa de um som pode cair fora da área caminhável (o disco de erro de D-07 atravessa a parede). Antes de desistir de um destino inalcançável, INVESTIGATE e LOST_CONTACT vão ao ponto alcançável mais perto dele, a até 2,5 m (amostras de `search_points_near`, escolhidas uma vez por pista). Sem nenhum, vale a D4-08/D4-11 (SEARCH a partir da posição atual).
+
 **Decisão D4-08 (Director, onda A da F4):** `HeardNoise.effective_threshold_db` (o limiar do ouvinte entra no som entregue; a suspeita por audição de DATA §3.3 usa esse campo) e timeout de INVESTIGATE (pista inalcançável ou 15 s sem chegar → SEARCH).
 
 **Decisões de abertura da F4 (Director):** D4-07, `BrainWorldQuery.self_position()` (o cérebro precisa saber quando chegou a um destino; é a posição do próprio inimigo, não do jogador); `VisualPercept` criado pelo Director em `sim/ai/visual_percept.gd` para os dois agentes da onda A; D4-02, um inimigo na F4 e o `SquadCoordinator` na F6 (`PerceptBatch.squad` vazio); D4-03, o inimigo abre a porta fechada e destrancada na rota (`Door.interact` com o inimigo como ator) e porta trancada nunca é rota; D4-04, captura provisória (tela e reinício da sandbox) até a F5.
@@ -665,6 +670,11 @@ func tick(delta: float) -> void                       ## o _physics_process cham
 func get_state() -> Enums.EnemyState
 func patrol_route() -> PackedVector3Array
 func reset_to(initial: EnemyInitialState) -> void      ## cérebro novo, RNG na semente, sons pendentes descartados (R4-07)
+func noise_source_id() -> StringName                  ## BUG-020: a Door usa a fonte do ator que a move (o próprio sensor não ouve a porta que o inimigo abriu)
+const PASSAGE_TIMEOUT_S, LINK_SUSPEND_S, STUCK_TIMEOUT_S  ## BUG-017: passagem de porta com tempo limite e detecção de travamento
+const LINK_SUSPEND_MAX_S, LINK_STRIKE_MEMORY_S         ## D4-11: o link volta só com a porta destravada; suspensões seguidas dobram (12, 24, 48 s… até 120)
+const MAX_DETOURS, DETOUR_SIDE_M, BLOCKED_TARGET_S     ## D4-11 (BUG-023): preso 2 s → desvio (até 2) → desiste do destino e recua
+const STEP_HEIGHT_M                                    ## D4-11 (BUG-024): sobe degrau de até 0,3 m (o agent_max_climb da malha), só em geometria estática
 func inspect_hideable(persist_id: StringName) -> void  ## F5: usa grupo "hideable", meta persist_id e inspect(by_enemy_id)
 static func percepts_from_inspection(found: bool, hideable_position: Vector3, time_s: float) -> Array[VisualPercept]  ## AI-08
 func last_batch() -> PerceptBatch; func last_intent() -> EnemyIntent   ## teste
@@ -672,6 +682,7 @@ func last_batch() -> PerceptBatch; func last_intent() -> EnemyIntent   ## teste
 ## EnemyWorldQuery extends BrainWorldQuery (sem dado do jogador)
 ## _init(controller, navigation_map, sampling_rng): o terceiro parâmetro é o RNG de amostragem dos pontos de busca.
 ## is_reachable com cache por célula de 0,1 m, zerado quando o mapa muda.
+func mark_blocked(point: Vector3, seconds: float) -> void  ## D4-11: só o controlador chama; is_reachable falso a até 1 m do ponto por `seconds`
 
 ## EnemyDoorLinkGate: @export var scope_path; func is_link_enabled(door_id: StringName) -> bool  ## D4-03
 ## EnemyCaptureArea (−30): signal player_caught(); @export var controller; func rearm(); func is_latched(); func evaluate()

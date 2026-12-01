@@ -1,0 +1,17 @@
+pasta commitada: D:\Dev\DeadBreath\game\content\audio\music
+arquivos commitados: 4 (WAV + manifest.json)
+manifest.json: sha256 de todos os WAV conferem com os arquivos commitados
+execucao 1: 4 arquivos gerados em 1.1 s (pasta temporaria apagada ao fim)
+  identicos ao commitado (bytes): 4/4
+execucao 2: 4 arquivos gerados em 1.1 s (pasta temporaria apagada ao fim)
+  identicos ao commitado (bytes): 4/4
+execucao 1 e execucao 2: identicas (4 arquivos)
+
+SHA-256 (arquivos commitados):
+  c13ebf8340d8438380abe936b3c241561ec115ef8968abfb86e79c918f2e89b2  manifest.json
+  03f80a80dd619a24d92767651432c31a48a724867c5c7e26f6d40cd030ef00bd  music_calm.wav
+  8c770ed315ca700e279a62a2c08b0fcc76d6ae95fe5a2018b8e39f62f49c62b1  music_chase.wav
+  090c97417a2005d6bd3cf76e79c7c58ae6ccb0391bc73fab1e15e8da200c5211  music_tension.wav
+
+RESULTADO: PASS - geracao deterministica, bit a bit
+EXIT=0

@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 22:04:45 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 58 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug017_confinado_retirado_aos_30_s_passa_ao_hall  1392 ms  (asserts: 3)
+      nota: BUG-017 retirada aos 30 s: Observer em (21.30474, 0.000833, -1.635276) (estado PATROL), a 1.30 m da dobradiça (corpo 0.95 m; giro 0.90 m); bloqueador com o objeto: @StaticBody3D@110; bloqueador logo após a retirada: -. Depois: { "arrived": true, "passed": true, "pass_s": 8.4, "worst_stall_s": 3.13333333333333, "max_y": 0.16271057724953, "final_state": "PATROL" }; porta bloqueada no fim: false
+PASS  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug017_confinado_retirado_aos_60_s_passa_ao_hall  2346 ms  (asserts: 3)
+      nota: BUG-017 retirada aos 60 s: Observer em (21.30474, 0.000833, -1.635276) (estado PATROL), a 1.30 m da dobradiça (corpo 0.95 m; giro 0.90 m); bloqueador com o objeto: @StaticBody3D@235; bloqueador logo após a retirada: -. Depois: { "arrived": true, "passed": true, "pass_s": 8.4, "worst_stall_s": 3.13333333333333, "max_y": 0.16271057724953, "final_state": "PATROL" }; porta bloqueada no fim: false
+2026-11-30 22:04:51 [WARN] [audio] sem arquivo para impact_test (marcha )
+FAIL  property/qa/test_f4011_v4_verificacao.gd::test_v4_bug025_outras_passagens_investigam_o_ponto_alcancavel  3146 ms  (asserts: 3)
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.74 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.54 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 88; trocas de destino 0; destino mais longe do impacto 2.93 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.59 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 88; trocas de destino 0; destino mais longe do impacto 3.28 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 88; trocas de destino 0; destino mais longe do impacto 2.94 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.54 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.58 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.82 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.09 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.38 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (9.5, 0.0, -3.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.67 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.40 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.82 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.86 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.59 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.03 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 2.73 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.39 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 1.58 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado CHASE; quadros em INVESTIGATE 0; trocas de destino 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado CHASE; quadros em INVESTIGATE 0; trocas de destino 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado CHASE; quadros em INVESTIGATE 0; trocas de destino 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 v4 origem (9.5, 0.0, -3.5), impacto (4.5, 0.0, -4.5): primeiro estado CHASE; quadros em INVESTIGATE 0; trocas de destino 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.30 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.42 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.35 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.73 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.58 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.70 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.15 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.52 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.32 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.87 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 3.45 m
+      nota: BUG-025 v4 origem (4.5, 0.0, -1.5), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; trocas de destino 0; destino mais longe do impacto 4.21 m
+      nota: BUG-025 v4 resumo: 0 de 36 impactos foram direto a SEARCH; 32 tiveram INVESTIGATE; trocas de destino por tentativa até 0; destino até 4.73 m do impacto
+      - res://tests/property/qa/test_f4011_v4_verificacao.gd:214 -> assert_eq: esperado 36, obtido 32 | BUG-025 corrigido em outras passagens: todos levam a INVESTIGATE (32 de 36)
+
+RESUMO: total=3 passou=2 falhou=1 sem_assert=0 tempo_total_ms=9309
+  falhou: property/qa/test_f4011_v4_verificacao.gd::test_v4_bug025_outras_passagens_investigam_o_ponto_alcancavel
+RESULTADO: REPROVADO (codigo de saida 1)

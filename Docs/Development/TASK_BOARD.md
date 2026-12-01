@@ -283,6 +283,11 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §5 (com a decisão D4-01)
 - **D4-06:** falas (VOICE) do Observer com voz procedural provisória e legenda; a escuta do usuário decide se troca por gravação ou CC0.
 - **Pendências da F3 tratadas aqui:** NOI-01 com alvo real (HearingSensor), D-07 em uso (`HeardNoise.from_propagation`), custo do LightExposureProbe (GAME-010), falas e legendas de fala (R3-11).
 
+**Decisões durante a fase (Director)**
+- **D4-07:** `BrainWorldQuery.self_position()` (COMPONENT_CONTRACTS §8.2). **D4-08:** `HeardNoise.effective_threshold_db` e desistência da INVESTIGATE (DATA §3.3). **D4-09:** teto da confirmação e desistência de RETURN e PATROL (revisão F4-010). **D4-10:** confirmação de perto (BUG-018, validação F4-011).
+- **D4-11 (validação F4-011 v2: BUG-017, BUG-023, BUG-024):** o inimigo não fica preso: sobe degrau de até 0,3 m; preso por 2 s, desvia (até 2 vezes) e depois desiste do destino (`EnemyWorldQuery.mark_blocked`); link suspenso só volta com a porta destravada, com suspensões seguidas dobrando; LOST_CONTACT e SEARCH trocam de destino inalcançável (COMPONENT_CONTRACTS §8.2, DATA §3.3). Correção v3: porta travada pelo próprio inimigo não segura o link (`Door.get_blocker()`).
+- **D4-12 (validação F4-011 v3: BUG-025):** destino inalcançável de INVESTIGATE ou LOST_CONTACT vai ao ponto alcançável mais perto, a até 2,5 m; só sem nenhum vale a desistência.
+
 **Ondas e escritores**
 - **Onda A (paralela):** F4-001/002 (AI Engineer "percepção") ∥ F4-003 (AI Engineer "cérebro") ∥ F4-008 (Level Designer) ∥ F4-006a (Audio Engineer). Só o Level Designer altera `sandbox.tscn`/`tools/level/`; só o AI Engineer "percepção" altera `acoustic_world.gd`.
 - **Onda B:** F4-004 (AI Engineer) ∥ F4-009 integração do jogador + F4-006b monitor (Gameplay e Physiological Eng.; só o Gameplay altera `player_root.gd`/`player.tscn`).
@@ -335,7 +340,7 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §5 (com a decisão D4-01)
 - **Descrição:** `LightExposureProbe` e `PerceivableTarget` no `player.tscn` (fator de postura pelo motor), `PlayerThreatMonitor` no lugar do `StubThreatSource` (D4-01) e da ponte de susto.
 
 ### F4-010 · Revisão técnica — Technical Reviewer · HIGH · DONE (revisão REPROVADO; correções e nova verificação APROVADO COM RESSALVAS; o MÉDIO novo, N1, corrigido na estrutura; rastreio em `Docs/QA/REVIEWS/F4-010_RESOLUTION.md`)
-### F4-011 · Validação de QA (com playtest curto) — QA Engineer · EXTRA HIGH · BACKLOG
+### F4-011 · Validação de QA (com playtest curto) — QA Engineer · EXTRA HIGH · IN PROGRESS (v1, v2 e v3 REPROVADO; correções do Director pela D4-10, D4-11 e D4-12; verificação v4 do QA pendente)
 ### F4-012 · Documentação — Director · LOW · BACKLOG
 ENEMY_AI.md.
 

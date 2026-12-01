@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 21:36:15 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 58 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao_documenta_parada  7607 ms  (asserts: 5)
+      nota: BUG-017 arco de door_hall_quintal, 120 s: trocas do link 1; entradas no arco (2,5 m) 1; períodos desligado [] s; link desligado no fim true; maior parada 117.65 s; passou ao hall enquanto bloqueado: false; estado PATROL
+      nota: BUG-017 depois de removido o objeto: { "arrived": false, "passed": false, "pass_s": -0.01666666666667, "floor_after_pass": false, "worst_stall_s": 150.0, "max_y": 0.00083282531705, "final_y": 0.00083282531705, "x_end": 21.1516056060791, "states": { 0: 9000 }, "final_state": "PATROL" }
+2026-11-30 21:36:24 [WARN] [audio] sem arquivo para impact_test (marcha )
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_impacto_antes_de_sair_do_canto_nao_prende_o_observer  1338 ms  (asserts: 1)
+      nota: BUG-024 impacto no corredor, Observer no canto: { "arrived": false, "passed": true, "pass_s": 10.1166666666667, "floor_after_pass": true, "worst_stall_s": 2.73333333333333, "max_y": 1.08084964752197, "final_y": 0.00083938415628, "x_end": 15.2763214111328, "states": { 3: 2400 }, "final_state": "SEARCH" }
+      nota:   estados: SEARCH:2400
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_patrulha_de_leste_cruza_a_quina_do_degrau_e_desce  538 ms  (asserts: 4)
+      nota: BUG-024 patrulha a partir do canto (leste): { "arrived": true, "passed": true, "pass_s": 5.6, "floor_after_pass": true, "worst_stall_s": 1.2, "max_y": 0.16303099691868, "final_y": 0.00083718332462, "x_end": 11.4821786880493, "states": { 0: 630 }, "final_state": "PATROL" }
+      nota:   estados: PATROL:630
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_patrulha_de_oeste_cruza_a_quina_do_degrau_e_desce  341 ms  (asserts: 4)
+      nota: BUG-024 patrulha a partir do hall (oeste): { "arrived": true, "passed": true, "pass_s": 1.75, "floor_after_pass": true, "worst_stall_s": 0.46666666666667, "max_y": 0.1582386046648, "final_y": 0.00083406805061, "x_end": 18.4388618469238, "states": { 0: 148 }, "final_state": "PATROL" }
+      nota:   estados: PATROL:148
+2026-11-30 21:36:27 [WARN] [audio] sem arquivo para impact_test (marcha )
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_bug025_estimativa_fora_da_area_andavel_vai_direto_a_search  1866 ms  (asserts: 2)
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (10.0, 0.0, -0.7): primeiro estado SEARCH; quadros em INVESTIGATE 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 4.13 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 4.71 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 4.01 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 4.26 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 4.65 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 2.00 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (12.0, 0.0, -0.6): primeiro estado SEARCH; quadros em INVESTIGATE 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 1.92 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 1.51 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 1.23 m
+      nota: BUG-025 origem (15.5, 0.0, -0.7), impacto (12.0, 0.0, -0.6): primeiro estado SEARCH; quadros em INVESTIGATE 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 3.18 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 3.83 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (10.0, 0.0, -0.7): primeiro estado SEARCH; quadros em INVESTIGATE 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 4.67 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 4.98 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (10.0, 0.0, -0.7): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 3.11 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 1.64 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 2.84 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (12.0, 0.0, -0.6): primeiro estado SEARCH; quadros em INVESTIGATE 0; destino mais longe do impacto 0.00 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 1.45 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 1.85 m
+      nota: BUG-025 origem (17.9, 0.0, -0.95), impacto (12.0, 0.0, -0.6): primeiro estado INVESTIGATE; quadros em INVESTIGATE 90; destino mais longe do impacto 2.42 m
+      nota: BUG-025 resumo: 5 de 24 impactos foram direto a SEARCH; 19 tiveram INVESTIGATE; destino de INVESTIGATE até 4.98 m do impacto
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede  1282 ms  (asserts: 2)
+      nota: custo, patrulha livre de 40 s: quadros com contato de parede (única situação em que a subida é tentada) 25 de 2400; quadros em desvio 0; quadros com contagem de travamento > 0 1004 (maior 0.28 s, limite 2,0 s); maior nº de desvios 0
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_arco_tres_vezes_arremessar_e_remover  1406 ms  (asserts: 6)
+      nota: varredura do arco, ciclo 1: com o objeto (parada 8.52 s, estado PATROL); depois de removido (passou true em 2.50 s, estado PATROL)
+      nota: varredura do arco, ciclo 2: com o objeto (parada 9.17 s, estado PATROL); depois de removido (passou true em 2.50 s, estado PATROL)
+      nota: varredura do arco, ciclo 3: com o objeto (parada 9.17 s, estado PATROL); depois de removido (passou true em 2.50 s, estado PATROL)
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido  830 ms  (asserts: 2)
+      nota: BUG-023 bloco no corredor, por 10 s: { "arrived": false, "passed": false, "pass_s": -0.01666666666667, "floor_after_pass": false, "worst_stall_s": 1.2, "max_y": 0.1645563095808, "final_y": 0.00082883058349, "x_end": 13.9265689849854, "states": { 0: 600 }, "final_state": "PATROL" }
+      nota: BUG-023 mesmo ciclo, depois de removido: { "arrived": true, "passed": true, "pass_s": 10.4833333333333, "floor_after_pass": true, "worst_stall_s": 0.76666666666667, "max_y": 0.16456326842308, "final_y": 0.00084793305723, "x_end": 11.4931726455688, "states": { 0: 655 }, "final_state": "PATROL" }
+PASS  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido  641 ms  (asserts: 2)
+      nota: BUG-023 bloco no caminho do quintal, por 10 s: { "arrived": true, "passed": true, "pass_s": 8.15, "floor_after_pass": true, "worst_stall_s": 2.83333333333333, "max_y": 0.1627089381218, "final_y": 0.15196676552296, "x_end": 17.4362049102783, "states": { 0: 564 }, "final_state": "PATROL" }
+      nota: BUG-023 mesmo ciclo, depois de removido: { "arrived": true, "passed": true, "pass_s": 2.96666666666667, "floor_after_pass": true, "worst_stall_s": 0.43333333333333, "max_y": 0.1630901992321, "final_y": 0.15264098346233, "x_end": 17.4491539001465, "states": { 0: 253 }, "final_state": "PATROL" }
+
+RESUMO: total=9 passou=9 falhou=0 sem_assert=0 tempo_total_ms=19014
+RESULTADO: APROVADO (codigo de saida 0)

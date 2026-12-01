@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 21:44:10 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 58 arquivo(s) de teste em: res://tests/property
+2026-11-30 21:44:12 [WARN] [audio] sem arquivo para impact_test (marcha )
+PASS  property/qa/test_f4011_v3_diagnostico2.gd::test_diag2_estimativa_por_tentativa  1491 ms  (asserts: 1)
+      nota: origem (15.5, 0.0, -0.7) impacto (10.0, 0.0, -0.7) tentativa 1: estimativa (13.83103, 1.0, 0.301739) (3.96 m do impacto); alcançável false; primeiro estado SEARCH
+      nota: origem (15.5, 0.0, -0.7) impacto (10.0, 0.0, -0.7) tentativa 2: estimativa (13.93669, 1.0, -1.961936) (4.13 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (15.5, 0.0, -0.7) impacto (10.0, 0.0, -0.7) tentativa 3: estimativa (14.70543, 1.0, -0.483207) (4.71 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (15.5, 0.0, -0.7) impacto (10.0, 0.0, -0.7) tentativa 4: estimativa (13.91959, 1.0, -1.532647) (4.01 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (15.5, 0.0, -0.7) impacto (12.0, 0.0, -0.6) tentativa 1: estimativa (14.22415, 1.0, -0.77861) (2.23 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (15.5, 0.0, -0.7) impacto (12.0, 0.0, -0.6) tentativa 2: estimativa (14.51188, 1.0, -1.26142) (2.60 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (15.5, 0.0, -0.7) impacto (12.0, 0.0, -0.6) tentativa 3: estimativa (13.96676, 1.0, -0.935283) (2.00 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (15.5, 0.0, -0.7) impacto (12.0, 0.0, -0.6) tentativa 4: estimativa (13.94198, 1.0, -1.452438) (2.12 m do impacto); alcançável false; primeiro estado SEARCH
+      nota: origem (17.9, 0.0, -0.95) impacto (10.0, 0.0, -0.7) tentativa 1: estimativa (13.62342, 1.0, -1.697279) (3.76 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (17.9, 0.0, -0.95) impacto (10.0, 0.0, -0.7) tentativa 2: estimativa (13.29227, 1.0, -1.006962) (3.31 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (17.9, 0.0, -0.95) impacto (10.0, 0.0, -0.7) tentativa 3: estimativa (12.94722, 1.0, -0.818087) (2.95 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (17.9, 0.0, -0.95) impacto (10.0, 0.0, -0.7) tentativa 4: estimativa (13.98565, 1.0, 0.007687) (4.05 m do impacto); alcançável false; primeiro estado SEARCH
+      nota: origem (17.9, 0.0, -0.95) impacto (12.0, 0.0, -0.6) tentativa 1: estimativa (13.21373, 1.0, -1.191969) (1.35 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (17.9, 0.0, -0.95) impacto (12.0, 0.0, -0.6) tentativa 2: estimativa (13.81695, 1.0, -1.154118) (1.90 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: origem (17.9, 0.0, -0.95) impacto (12.0, 0.0, -0.6) tentativa 3: estimativa (14.35973, 1.0, 0.114337) (2.47 m do impacto); alcançável false; primeiro estado SEARCH
+      nota: origem (17.9, 0.0, -0.95) impacto (12.0, 0.0, -0.6) tentativa 4: estimativa (14.55166, 1.0, -0.024551) (2.62 m do impacto); alcançável true; primeiro estado INVESTIGATE
+      nota: resumo: estimativa alcançável em 12 de 16
+
+RESUMO: total=1 passou=1 falhou=0 sem_assert=0 tempo_total_ms=3471
+RESULTADO: APROVADO (codigo de saida 0)

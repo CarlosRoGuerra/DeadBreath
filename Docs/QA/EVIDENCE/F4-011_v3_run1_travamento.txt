@@ -1,0 +1,333 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-30 21:27:49 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 57 arquivo(s) de teste em: res://tests/property
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao (res://tests/property/qa/test_f4011_v3_travamento.gd:209)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] _execute (res://tests/run_all.gd:140)
+       [4] _process (res://tests/run_all.gd:97)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao (res://tests/property/qa/test_f4011_v3_travamento.gd:209)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] _execute (res://tests/run_all.gd:140)
+       [4] _process (res://tests/run_all.gd:97)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao (res://tests/property/qa/test_f4011_v3_travamento.gd:210)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao (res://tests/property/qa/test_f4011_v3_travamento.gd:210)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] _execute (res://tests/run_all.gd:140)
+       [3] _process (res://tests/run_all.gd:97)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao  434 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:210, funcao test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao)
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:128)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:128)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:129)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:129)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau  159 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:129, funcao test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau)
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:150)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:150)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:151)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau (res://tests/property/qa/test_f4011_v3_travamento.gd:151)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau  158 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:151, funcao test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau)
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel (res://tests/property/qa/test_f4011_v3_travamento.gd:333)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel (res://tests/property/qa/test_f4011_v3_travamento.gd:333)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel (res://tests/property/qa/test_f4011_v3_travamento.gd:334)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel (res://tests/property/qa/test_f4011_v3_travamento.gd:334)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel  159 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:334, funcao test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel)
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede (res://tests/property/qa/test_f4011_v3_travamento.gd:300)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede (res://tests/property/qa/test_f4011_v3_travamento.gd:300)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede (res://tests/property/qa/test_f4011_v3_travamento.gd:301)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede (res://tests/property/qa/test_f4011_v3_travamento.gd:301)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede  249 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:301, funcao test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede)
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_varredura_arco_tres_vezes_arremessar_e_remover (res://tests/property/qa/test_f4011_v3_travamento.gd:271)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_varredura_arco_tres_vezes_arremessar_e_remover (res://tests/property/qa/test_f4011_v3_travamento.gd:271)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_varredura_arco_tres_vezes_arremessar_e_remover (res://tests/property/qa/test_f4011_v3_travamento.gd:272)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_varredura_arco_tres_vezes_arremessar_e_remover (res://tests/property/qa/test_f4011_v3_travamento.gd:272)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_arco_tres_vezes_arremessar_e_remover  250 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:272, funcao test_v3_varredura_arco_tres_vezes_arremessar_e_remover)
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:190)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:190)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:191)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:191)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido  233 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:191, funcao test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido)
+ERROR: Required object "rp_child" is null.
+   at: add_child (scene/main/node.cpp:1715)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:48)
+       [1] test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:173)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+   GDScript backtrace (most recent call first):
+       [0] _load_level (res://tests/property/qa/test_f4011_v3_travamento.gd:49)
+       [1] test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:173)
+       [2] _run_file (res://tests/run_all.gd:246)
+       [3] wait_physics_frames (res://tests/framework/test_case.gd:177)
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:174)
+   GDScript backtrace (most recent call first):
+       [0] test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido (res://tests/property/qa/test_f4011_v3_travamento.gd:174)
+       [1] _run_file (res://tests/run_all.gd:246)
+       [2] wait_physics_frames (res://tests/framework/test_case.gd:177)
+FAIL  property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido  226 ms  (asserts: 0)
+      nota: erro do engine nao declarado (nao reprova): Required object "rp_child" is null. (scene/main/node.cpp:1715)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:49, funcao _load_level)
+      - erro de script em tempo de execucao: Cannot call method 'get_node' on a null value. (res://tests/property/qa/test_f4011_v3_travamento.gd:174, funcao test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido)
+
+RESUMO: total=8 passou=0 falhou=8 sem_assert=8 tempo_total_ms=3906
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_bug017_arco_de_hall_quintal_120_s_e_remocao
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_leste_para_oeste_sobe_e_desce_o_degrau
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_bug024_quina_de_oeste_para_leste_sobe_e_desce_o_degrau
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_candidato_bug025_estimativa_de_audicao_fora_da_area_andavel
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_custo_por_quadro_patrulha_livre_sem_desvio_e_subida_so_com_parede
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_arco_tres_vezes_arremessar_e_remover
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_corredor_arremessado_mantido_e_removido
+  falhou: property/qa/test_f4011_v3_travamento.gd::test_v3_varredura_bloco_no_quintal_arremessado_mantido_e_removido
+RESULTADO: REPROVADO (codigo de saida 1)
+WARNING: 40 RIDs of type "Canvas" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 248ERROR: 8 RID allocations of type '10NavAgent3D' were leaked at exit.
+ERROR: 8 RID allocations of type '11NavRegion3D' were leaked at exit.
+ERROR: 40 RID allocations of type '9NavLink3D' were leaked at exit.
+ERROR: 392 RID allocations of type 'P11GodotBody3D' were leaked at exit.
+ERROR: 56 RID allocations of type 'P11GodotArea3D' were leaked at exit.
+ERROR: 56 RID allocations of type 'P12GodotShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 14 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 3 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 50 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 18 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 496 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+ERROR: 8 RID allocations of type 'N17RendererSceneCull6CameraE' were leaked at exit.
+7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 201 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)

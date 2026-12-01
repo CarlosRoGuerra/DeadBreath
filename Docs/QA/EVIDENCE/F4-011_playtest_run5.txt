@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:22:03 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 53 arquivo(s) de teste em: res://tests/property
+SCRIPT ERROR: Parse Error: Function "_move_west_to()" not found in base self.
+   at: GDScript::reload (res://tests/property/qa/test_f4011_playtest.gd:278)
+   GDScript backtrace (most recent call first):
+       [0] _run_file (res://tests/run_all.gd:206)
+       [1] _execute (res://tests/run_all.gd:140)
+       [2] _process (res://tests/run_all.gd:97)
+ERROR: Failed to load script "res://tests/property/qa/test_f4011_playtest.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _run_file (res://tests/run_all.gd:206)
+       [1] _execute (res://tests/run_all.gd:140)
+       [2] _process (res://tests/run_all.gd:97)
+FAIL  property/qa/test_f4011_playtest.gd::(carga)  0 ms  (asserts: 0)
+      - script nao carrega: erro de parse ou aviso tratado como erro (veja SCRIPT ERROR acima)
+
+RESUMO: total=1 passou=0 falhou=1 sem_assert=1 tempo_total_ms=1618
+  falhou: property/qa/test_f4011_playtest.gd::(carga)
+RESULTADO: REPROVADO (codigo de saida 1)

@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:14:08 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 51 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f4011_monitor.gd::test_m1_observer_iluminado_a_8_m_sobe_o_estresse_e_a_ameaca  16 ms  (asserts: 3)
+      nota: iluminado (exposição 1,0) a 8 m, em frente: proximidade 0.580, ameaça 0.580, estresse +8.71 em 1 s
+PASS  property/qa/test_f4011_monitor.gd::test_m2_limiar_de_exposicao_sobre_o_inimigo_fica_em_0_15  4 ms  (asserts: 3)
+      nota: exposição sobre o inimigo a 8 m: 0,14 → 0.000; 0,15 → 0.580; 0,16 → 0.580
+PASS  property/qa/test_f4011_monitor.gd::test_m3_fora_do_campo_de_visao_nao_sobe_o_estresse  26 ms  (asserts: 2)
+      nota: Observer iluminado a 8 m, fora do campo (jogador virado 90°): proximidade 0.000, estresse +0.00 em 2 s
+PASS  property/qa/test_f4011_monitor.gd::test_m4_corrida_ouvida_sobe_a_ameaca_sem_ver  15 ms  (asserts: 4)
+      nota: corrida do inimigo a 8 m, sem ver (jogador de costas): proximidade 0.000, fator de audição 0.531, em perseguição true, ameaça 1.000
+PASS  property/qa/test_f4011_monitor.gd::test_m5_balanco_do_painel_troca_a_fonte_e_devolve_o_monitor  14 ms  (asserts: 5)
+      nota: painel: depuração ligada true; ameaça aplicada true; fonte durante o balanço é o monitor? false; visto 0.80; depois de fechar, é o monitor? true
+
+RESUMO: total=5 passou=5 falhou=0 sem_assert=0 tempo_total_ms=1603
+RESULTADO: APROVADO (codigo de saida 0)

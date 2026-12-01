@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+2026-11-24 09:11:22 [INFO] [settings] sem arquivo de opções válido em user://settings.cfg; usando padrões
+Descoberta: 49 arquivo(s) de teste em: res://tests/property
+PASS  property/qa/test_f4011_portas.gd::test_d1_porta_trancada_no_caminho_nao_e_atravessada_e_nao_prende_o_observer  1520 ms  (asserts: 6)
+      nota: porta trancada: Observer em x < 5.3: false; pontos da rota alcançáveis visitados: 4; maior parada 7.1 s; capturas 0; estado final SEARCH
+PASS  property/qa/test_f4011_portas.gd::test_d2_porta_fechada_no_caminho_e_aberta_pelo_observer  960 ms  (asserts: 4)
+      nota: porta fechada na rota: chegou ao corredor: true em 21.4 s; porta quintal-hall aberta pelo Observer: true; porta hall-corredor: true
+PASS  property/qa/test_f4011_portas.gd::test_d3_trancar_a_porta_enquanto_o_observer_se_aproxima_nao_o_deixa_passar  2047 ms  (asserts: 3)
+      nota: porta trancada ao se aproximar (t=13.15 s): Observer passou para o corredor: false; maior parada 7.1 s; estado final PATROL
+PASS  property/qa/test_f4011_portas.gd::test_d4_objeto_no_arco_do_painel_trava_a_porta_e_o_observer_fica_preso_documenta_bug  3040 ms  (asserts: 4)
+      nota: objeto no arco (camada 2): porta bloqueada em 4560 quadros; Observer passou: false; maior parada 76.7 s; ângulo do painel 64.3°; estado PATROL
+      nota: objeto retirado: porta angulo 90.0°, Observer atravessa em até 20 s: true
+PASS  property/qa/test_f4011_portas.gd::test_d5_jogador_no_arco_da_porta_nao_e_penetrado_nem_empurrado  955 ms  (asserts: 2)
+      nota: jogador no arco (45°): penetração em 0 quadros; deslocamento 0.000 m; porta bloqueada pelo jogador: false; porta aberta pelo Observer: false; ângulo 0.0°; capturas 0; estado do Observer CHASE
+PASS  property/qa/test_f4011_portas.gd::test_d6_o_observer_se_desconfia_da_propria_porta_documenta_bug  414 ms  (asserts: 3)
+      nota: porta própria: aberta no quadro 101; primeira mudança de estado SUSPICIOUS em +0.03 s; fala voice_suspicious
+
+RESUMO: total=6 passou=6 falhou=0 sem_assert=0 tempo_total_ms=10849
+RESULTADO: APROVADO (codigo de saida 0)
