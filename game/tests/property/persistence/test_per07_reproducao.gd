@@ -2,8 +2,8 @@ extends TestCase
 ## F5-005b, PER-07 (TEST_PLAN §2.6; DATA_STRUCTURES §6.1): a fisiologia salva no meio de uma sequência reproduz a execução
 ## contínua. Uma execução contínua é gravada quadro a quadro, com a bombinha usada no início. Dois pontos:
 ##   (a) tosse agendada (aviso em curso), com a bombinha em recarga;
-##   (b) cooldown de tosse ativo: NÃO alcançado por esta sequência (a tosse e a exaustão não coincidem; achado de
-##       F5-005b). O ponto (b) é coberto por tests/property/physiology/test_per07_longo.gd (F2, mesmo critério).
+##   (b) cooldown de tosse ativo com stamina esgotada: NÃO alcançado por esta sequência (a tosse e a exaustão não coincidem).
+##       Coberto por tests/property/persistence/test_per07_completo.gd (estado preparado por from_dict, F5-005c).
 ## Em cada ponto: o estado restaurado é conferido campo a campo com DATA §6.1 e depois a continuação, com as mesmas entradas,
 ## é comparada quadro a quadro com a execução contínua (exata, inclusive o RNG). A respiração (BreathEmitter) e o monitor de
 ## ameaça não são componentes deste teste (o nível cobre o ida e volta deles, PER-01). Autor: Software Architect (F5-005b).

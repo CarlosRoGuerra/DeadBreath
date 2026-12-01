@@ -1,6 +1,6 @@
 extends TestCase
 ## F5-003 (UI mínima, L3): InventoryPanel lista os itens com unidades e cargas, seleciona, usa pelo caminho do jogador e
-## mostra o motivo de recusa. Abre e fecha por código (a tecla ainda não existe: ver relatório). Autor: Gameplay Engineer.
+## mostra o motivo de recusa. Abre e fecha por código e pela ação "inventory" (Tab; Director, F5-007). Autor: Gameplay Engineer.
 
 const WorldScript := preload("res://tests/integration/player/fixtures/player_world.gd")
 const SETTLE_FRAMES: int = 6
@@ -114,3 +114,23 @@ func test_fechar_esconde_e_para_de_ouvir() -> void:
 	var player: PlayerRoot = world["player"]
 	player.get_inventory().add_units(&"house_key", 1)
 	assert_false(panel.get_item_texts().has("Chave de casa x1"), "fechado não atualiza a lista")
+
+
+func test_acao_inventory_tab_e_remapeavel_e_alterna_o_painel() -> void:
+	# Director (D5-07, F5-007): ação "inventory" com Tab por padrão, no remapeamento, e o painel alterna com ela.
+	var world: Dictionary = _world()
+	await wait_physics_frames(SETTLE_FRAMES)
+	var panel: InventoryPanel = world["panel"]
+	assert_true(InputMap.has_action(&"inventory"), "a ação existe")
+	assert_true(InputBindings.rebindable_actions().has("inventory"), "a ação é remapeável")
+	var entries: Array = InputBindings.action_entries(&"inventory")
+	assert_eq(entries.size(), 1, "uma ligação padrão")
+	if entries.size() == 1:
+		assert_eq(int((entries[0] as Dictionary)["physical_keycode"]), KEY_TAB, "Tab por padrão")
+	var press: InputEventAction = InputEventAction.new()
+	press.action = &"inventory"
+	press.pressed = true
+	panel._unhandled_input(press)
+	assert_true(panel.is_open(), "a ação abre o painel")
+	panel._unhandled_input(press)
+	assert_false(panel.is_open(), "e fecha de novo")

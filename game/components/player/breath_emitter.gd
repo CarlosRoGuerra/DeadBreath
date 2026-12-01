@@ -98,12 +98,16 @@ func cycles_emitted() -> int:
 	return _cycles_emitted
 
 
+## Papel de estado (DATA §6.1; F5-005c): fase, período, ciclo iniciado, contagem e abafamento (o nível dos sons do corpo
+## depende dele, então um checkpoint no meio de um esconderijo precisa dele).
 func to_dict() -> Dictionary:
 	return {
 		"cycle_phase_s": _cycle_phase_s,
 		"next_event_in_s": next_event_in_s(),
 		"period_s": _period_s,
 		"has_cycle": _has_cycle,
+		"cycles_emitted": _cycles_emitted,
+		"muffle_db": _muffle_db,
 	}
 
 
@@ -112,6 +116,8 @@ func from_dict(data: Dictionary) -> void:
 	_cycle_phase_s = float(data.get("cycle_phase_s", 0.0))
 	_period_s = float(data.get("period_s", 0.0))
 	_has_cycle = bool(data.get("has_cycle", false))
+	_cycles_emitted = int(data.get("cycles_emitted", 0))
+	_muffle_db = maxf(float(data.get("muffle_db", 0.0)), 0.0)
 
 
 func _emit_cycle(params: BreathParams) -> void:

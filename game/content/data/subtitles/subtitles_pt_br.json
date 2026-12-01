@@ -11,5 +11,8 @@
 	"subtitle.voice_suspicious": "[Observador] Hm?",
 	"subtitle.voice_investigate": "[Observador] Quem está aí?",
 	"subtitle.voice_chase_shout": "[Observador] Ali!",
-	"subtitle.voice_search": "[Observador] Cadê você?"
+	"subtitle.voice_search": "[Observador] Cadê você?",
+	"clue.c1_01": "[Vitor] Não é isso aqui, a coisa tá no painel.\n[Nando] Lembra da planta?",
+	"clue.c1_03": "[Bianca] Pai, o senhor não atende mais, me liga.",
+	"clue.c1_04": "[Rocha] Essa casa tem rota de fuga, não fica parado na porta."
 }

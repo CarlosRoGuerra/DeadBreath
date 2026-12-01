@@ -1,0 +1,124 @@
+{
+  "bit_depth": 16,
+  "channels": 1,
+  "emission": {
+    "category": "VOICE",
+    "proposal_db": {
+      "c1_01": 55.0,
+      "c1_03": 45.0,
+      "c1_04": 60.0
+    },
+    "reference": "content/data/acoustics/noise_levels.tres (voice_talk_db = 55, voice_shout_db = 75)",
+    "status": "proposta, ainda n\u00e3o ligada ao jogo"
+  },
+  "files": [
+    {
+      "band_hi_hz": 4392.8,
+      "band_hp_hz": 110.0,
+      "band_lo_hz": 43.1,
+      "band_lp_hz": 4200.0,
+      "band_p05_hz": 215.3,
+      "band_p95_hz": 2411.7,
+      "band_width_hz": 4349.7,
+      "clue_id": "CLUE-C1-01",
+      "duration_s": 5.334966,
+      "emission_proposal_db": 55.0,
+      "file": "voice_clue_c1_01_intruders_v1.wav",
+      "peak_dbfs": -7.31,
+      "playback": "world_3d",
+      "provisional": true,
+      "rms_dbfs": -24.0,
+      "role": "voice",
+      "samples": 235272,
+      "setting": "conversation",
+      "sha256": "13bd6a38abd8527d19c3cb9dff873f232809602392c141224b237201af7d7477",
+      "sound_id": "voice_clue_c1_01_intruders",
+      "speakers": [
+        "Vitor",
+        "Nando"
+      ],
+      "subtitle_key": "clue.c1_01",
+      "target_rms_dbfs": -24.0,
+      "variation": 1
+    },
+    {
+      "band_hi_hz": 3617.6,
+      "band_hp_hz": 330.0,
+      "band_lo_hz": 172.3,
+      "band_lp_hz": 2900.0,
+      "band_p05_hz": 387.6,
+      "band_p95_hz": 2325.6,
+      "band_width_hz": 3445.3,
+      "clue_id": "CLUE-C1-03",
+      "duration_s": 3.719955,
+      "emission_proposal_db": 45.0,
+      "file": "voice_clue_c1_03_bianca_v1.wav",
+      "peak_dbfs": -17.55,
+      "playback": "device_3d",
+      "provisional": true,
+      "rms_dbfs": -32.0,
+      "role": "voice",
+      "samples": 164050,
+      "setting": "device",
+      "sha256": "25b933dceea6203b587a404fd119096e5b4dddec607ba27d49a9ceef71c6de3e",
+      "sound_id": "voice_clue_c1_03_bianca",
+      "speakers": [
+        "Bianca"
+      ],
+      "subtitle_key": "clue.c1_03",
+      "target_rms_dbfs": -32.0,
+      "variation": 1
+    },
+    {
+      "band_hi_hz": 4177.4,
+      "band_hp_hz": 110.0,
+      "band_lo_hz": 43.1,
+      "band_lp_hz": 3800.0,
+      "band_p05_hz": 215.3,
+      "band_p95_hz": 1938.0,
+      "band_width_hz": 4134.3,
+      "clue_id": "CLUE-C1-04",
+      "duration_s": 4.81,
+      "emission_proposal_db": 60.0,
+      "file": "voice_clue_c1_04_rocha_v1.wav",
+      "peak_dbfs": -7.73,
+      "playback": "world_3d",
+      "provisional": true,
+      "rms_dbfs": -24.0,
+      "role": "voice",
+      "samples": 212121,
+      "setting": "conversation",
+      "sha256": "a0dc3ca609d68aed1c0a3eed4adac383f0ead6e7cc07420f70193c135ff987f2",
+      "sound_id": "voice_clue_c1_04_rocha",
+      "speakers": [
+        "Rocha"
+      ],
+      "subtitle_key": "clue.c1_04",
+      "target_rms_dbfs": -24.0,
+      "variation": 1
+    }
+  ],
+  "generator": "tools/audio/clue_voices_synth.py",
+  "generator_version": "f5-007b.1",
+  "normalization": {
+    "device_offset_db": -8.0,
+    "measure": "RMS da clip inteira; pico sobre as amostras int16 (divisor 32768); registro = faixa com pot\u00eancia m\u00e9dia (Welch, Hann, 1024, 50 %) a at\u00e9 30 dB do pico; p05/p95 informativos",
+    "one_shot_rms_dbfs": -24.0,
+    "peak_ceiling_dbfs": -3.0,
+    "room_tone_rel_db": -40.0,
+    "tape_hiss_rel_db": -30.0
+  },
+  "provisional": {
+    "note": "F5-007b (D5-10): vozes das pistas do cap\u00edtulo 1, sintetizadas, PROVIS\u00d3RIAS. Murm\u00fario inintelig\u00edvel no registro de cada falante; a fala completa est\u00e1 na legenda (clue.c1_0x em subtitles_pt_br.json). Troca por grava\u00e7\u00e3o com o mesmo nome e o mesmo manifesto.",
+    "roles": [
+      "voice"
+    ],
+    "sound_ids": [
+      "voice_clue_c1_01_intruders",
+      "voice_clue_c1_03_bianca",
+      "voice_clue_c1_04_rocha"
+    ]
+  },
+  "sample_rate": 44100,
+  "seed_base": "DEADBREATH|F5-007b|v1"
+}

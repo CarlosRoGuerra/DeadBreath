@@ -1,0 +1,164 @@
+﻿[gd_scene load_steps=27 format=3]
+
+[ext_resource type="PackedScene" path="res://content/levels/ch1_terreo.tscn" id="1_level"]
+[ext_resource type="Script" path="res://components/world/level_slots.gd" id="2_slots"]
+[ext_resource type="Script" path="res://components/objectives/level_objective_wiring.gd" id="3_wiring"]
+[ext_resource type="Script" path="res://components/objectives/objective_manager.gd" id="4_objmgr"]
+[ext_resource type="Script" path="res://components/persistence/checkpoint_manager.gd" id="5_cpmgr"]
+[ext_resource type="Script" path="res://components/persistence/checkpoint_trigger.gd" id="6_cptrig"]
+[ext_resource type="Resource" path="res://content/data/objectives/ch1/ch1_listen_message.tres" id="7_def_listen"]
+[ext_resource type="Resource" path="res://content/data/objectives/ch1/ch1_find_key.tres" id="8_def_find"]
+[ext_resource type="Resource" path="res://content/data/objectives/ch1/ch1_exit_house.tres" id="9_def_exit"]
+[ext_resource type="Script" path="res://presentation/ui/pause_menu.gd" id="10_pause"]
+[ext_resource type="Script" path="res://components/acoustics/acoustic_world.gd" id="11_acoustic"]
+[ext_resource type="Script" path="res://presentation/audio/breathing_audio.gd" id="12_breath"]
+[ext_resource type="Script" path="res://presentation/audio/noise_audio_router.gd" id="13_router"]
+[ext_resource type="Script" path="res://presentation/audio/rain_ambience.gd" id="14_rain"]
+[ext_resource type="Script" path="res://presentation/camera/camera_effects.gd" id="15_camera"]
+[ext_resource type="Script" path="res://presentation/ui/subtitles.gd" id="16_subs"]
+[ext_resource type="Script" path="res://presentation/ui/capture_screen.gd" id="17_capture"]
+[ext_resource type="Script" path="res://presentation/audio/adaptive_music.gd" id="18_music"]
+[ext_resource type="Script" path="res://presentation/ui/objective_hint.gd" id="19_hint"]
+[ext_resource type="Script" path="res://presentation/ui/inventory_panel.gd" id="20_inventory"]
+[ext_resource type="Script" path="res://components/objectives/slice_end_screen.gd" id="21_end"]
+[ext_resource type="Script" path="res://components/world/clue_spot.gd" id="22_clue"]
+[ext_resource type="Script" path="res://presentation/audio/clue_voice_player.gd" id="23_voice"]
+
+[sub_resource type="BoxShape3D" id="Box_cp_inicio"]
+size = Vector3(1.6, 2.0, 1.6)
+
+[sub_resource type="BoxShape3D" id="Box_cp_corredor"]
+size = Vector3(1.8, 2.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="Box_cp_hall"]
+size = Vector3(2.2, 2.0, 1.6)
+
+[node name="Ch1Slice" type="Node"]
+
+[node name="Level" parent="." instance=ExtResource("1_level")]
+
+[node name="LevelSlots" type="Node" parent="."]
+script = ExtResource("2_slots")
+level_path = NodePath("../Level")
+spawn_enemies = true
+
+[node name="ObjectiveManager" type="Node" parent="."]
+script = ExtResource("4_objmgr")
+persist_id = &"objectives_ch1"
+definitions = Array[ExtResource("7_def_listen")]([ExtResource("7_def_listen"), ExtResource("8_def_find"), ExtResource("9_def_exit")])
+
+[node name="LevelObjectiveWiring" type="Node" parent="."]
+script = ExtResource("3_wiring")
+level_path = NodePath("../Level")
+slots_path = NodePath("../LevelSlots")
+manager_path = NodePath("../ObjectiveManager")
+end_screen_path = NodePath("../SliceEnd")
+
+[node name="CheckpointManager" type="Node" parent="."]
+script = ExtResource("5_cpmgr")
+
+[node name="CheckpointInicio" type="Area3D" parent="."]
+position = Vector3(4.6, 1.0, -8.2)
+script = ExtResource("6_cptrig")
+checkpoint_id = &"ch1_inicio"
+
+[node name="Shape" type="CollisionShape3D" parent="CheckpointInicio"]
+shape = SubResource("Box_cp_inicio")
+
+[node name="CheckpointCorredor" type="Area3D" parent="."]
+position = Vector3(7.0, 1.0, -7.5)
+script = ExtResource("6_cptrig")
+checkpoint_id = &"ch1_corredor"
+
+[node name="Shape" type="CollisionShape3D" parent="CheckpointCorredor"]
+shape = SubResource("Box_cp_corredor")
+
+[node name="CheckpointHall" type="Area3D" parent="."]
+position = Vector3(8.0, 1.0, -1.8)
+script = ExtResource("6_cptrig")
+checkpoint_id = &"ch1_hall"
+
+[node name="Shape" type="CollisionShape3D" parent="CheckpointHall"]
+shape = SubResource("Box_cp_hall")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("10_pause")
+
+[node name="AcousticWorld" type="Node" parent="."]
+script = ExtResource("11_acoustic")
+thunder_enabled = true
+
+[node name="BreathingAudio" type="Node" parent="."]
+script = ExtResource("12_breath")
+
+[node name="NoiseAudioRouter" type="Node" parent="."]
+script = ExtResource("13_router")
+
+[node name="RainAmbience" type="Node" parent="."]
+script = ExtResource("14_rain")
+
+[node name="CameraEffects" type="Node" parent="."]
+script = ExtResource("15_camera")
+
+[node name="Subtitles" type="CanvasLayer" parent="."]
+script = ExtResource("16_subs")
+
+[node name="CaptureScreen" type="CanvasLayer" parent="."]
+script = ExtResource("17_capture")
+
+[node name="AdaptiveMusic" type="Node" parent="."]
+script = ExtResource("18_music")
+bind_player_monitor = true
+
+[node name="ObjectiveHint" type="CanvasLayer" parent="."]
+script = ExtResource("19_hint")
+manager_path = NodePath("../ObjectiveManager")
+
+[node name="InventoryPanel" type="CanvasLayer" parent="."]
+script = ExtResource("20_inventory")
+
+[node name="SliceEnd" type="CanvasLayer" parent="."]
+script = ExtResource("21_end")
+
+[node name="Clue_CLUE_C1_01" type="Node3D" parent="."]
+position = Vector3(3.6, 0.0, -4.4)
+script = ExtResource("22_clue")
+clue_id = &"CLUE-C1-01"
+kind = &"overheard"
+
+[node name="ClueVoicePlayer" type="Node3D" parent="Clue_CLUE_C1_01"]
+script = ExtResource("23_voice")
+clue_sound_id = &"voice_clue_c1_01_intruders"
+subtitle_key = &"clue.c1_01"
+
+[node name="Clue_CLUE_C1_02" type="Node3D" parent="."]
+position = Vector3(12.4, 1.2, -11.4)
+script = ExtResource("22_clue")
+clue_id = &"CLUE-C1-02"
+kind = &"photo"
+
+[node name="Clue_CLUE_C1_03" type="Node3D" parent="."]
+position = Vector3(5.25, 0.85, -3.65)
+script = ExtResource("22_clue")
+clue_id = &"CLUE-C1-03"
+kind = &"recording"
+
+[node name="ClueVoicePlayer" type="Node3D" parent="Clue_CLUE_C1_03"]
+script = ExtResource("23_voice")
+clue_sound_id = &"voice_clue_c1_03_bianca"
+subtitle_key = &"clue.c1_03"
+
+[node name="Clue_CLUE_C1_04" type="Node3D" parent="."]
+position = Vector3(7.0, 0.0, -8.5)
+script = ExtResource("22_clue")
+clue_id = &"CLUE-C1-04"
+kind = &"overheard"
+
+[node name="ClueVoicePlayer" type="Node3D" parent="Clue_CLUE_C1_04"]
+script = ExtResource("23_voice")
+clue_sound_id = &"voice_clue_c1_04_rocha"
+subtitle_key = &"clue.c1_04"
+
+[connection signal="clue_triggered" from="Clue_CLUE_C1_01" to="Clue_CLUE_C1_01/ClueVoicePlayer" method="play"]
+[connection signal="clue_triggered" from="Clue_CLUE_C1_03" to="Clue_CLUE_C1_03/ClueVoicePlayer" method="play"]
+[connection signal="clue_triggered" from="Clue_CLUE_C1_04" to="Clue_CLUE_C1_04/ClueVoicePlayer" method="play"]

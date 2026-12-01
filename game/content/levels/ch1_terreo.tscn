@@ -1,4 +1,4 @@
-[gd_scene load_steps=187 format=3]
+[gd_scene load_steps=173 format=3]
 
 [ext_resource type="Material" path="res://content/materials/mat_floor_carpet.tres" id="ext_4"]
 [ext_resource type="Material" path="res://content/materials/mat_floor_wood.tres" id="ext_7"]
@@ -6,22 +6,22 @@
 [ext_resource type="Material" path="res://content/materials/mat_floor_tile.tres" id="ext_15"]
 [ext_resource type="Material" path="res://content/materials/mat_wall_plaster.tres" id="ext_26"]
 [ext_resource type="Material" path="res://content/materials/mat_furniture_wood.tres" id="ext_121"]
-[ext_resource type="Material" path="res://content/materials/mat_counter_stone.tres" id="ext_148"]
-[ext_resource type="Material" path="res://content/materials/mat_appliance_enamel.tres" id="ext_151"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_geladeira.tscn" id="ext_156"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_secretaria.tscn" id="ext_157"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_estante.tscn" id="ext_158"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_cama_roupa.tscn" id="ext_159"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_guarda_roupa.tscn" id="ext_160"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_pia.tscn" id="ext_161"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_bancada.tscn" id="ext_162"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_luminaria_teto_040.tscn" id="ext_163"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_luminaria_teto_050.tscn" id="ext_164"]
-[ext_resource type="PackedScene" path="res://content/props/ch1/prop_luminaria_teto_060.tscn" id="ext_165"]
-[ext_resource type="Script" path="res://components/acoustics/room_volume.gd" id="ext_174"]
-[ext_resource type="Script" path="res://components/acoustics/portal.gd" id="ext_184"]
-[ext_resource type="NavigationMesh" path="res://content/levels/ch1_terreo_navmesh.tres" id="ext_185"]
-[ext_resource type="PackedScene" path="res://components/player/player.tscn" id="ext_186"]
+[ext_resource type="Material" path="res://content/materials/mat_counter_stone.tres" id="ext_134"]
+[ext_resource type="Material" path="res://content/materials/mat_appliance_enamel.tres" id="ext_137"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_geladeira.tscn" id="ext_142"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_secretaria.tscn" id="ext_143"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_estante.tscn" id="ext_144"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_cama_roupa.tscn" id="ext_145"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_guarda_roupa.tscn" id="ext_146"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_pia.tscn" id="ext_147"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_bancada.tscn" id="ext_148"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_luminaria_teto_040.tscn" id="ext_149"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_luminaria_teto_050.tscn" id="ext_150"]
+[ext_resource type="PackedScene" path="res://content/props/ch1/prop_luminaria_teto_060.tscn" id="ext_151"]
+[ext_resource type="Script" path="res://components/acoustics/room_volume.gd" id="ext_160"]
+[ext_resource type="Script" path="res://components/acoustics/portal.gd" id="ext_170"]
+[ext_resource type="NavigationMesh" path="res://content/levels/ch1_terreo_navmesh.tres" id="ext_171"]
+[ext_resource type="PackedScene" path="res://components/player/player.tscn" id="ext_172"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
@@ -372,164 +372,122 @@ size = Vector3(8, 0.1, 3)
 size = Vector3(8, 0.1, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_119"]
-size = Vector3(2.2, 0.25, 2.8)
+size = Vector3(0.6, 0.6, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_120"]
-size = Vector3(2.2, 0.25, 2.8)
+size = Vector3(0.6, 0.6, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_122"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(1.5, 0.54, 2.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_123"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(1.5, 0.54, 2.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_124"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(0.4, 0.18, 2.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_125"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(0.4, 0.18, 2.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_126"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(0.4, 0.36, 2.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_127"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(0.4, 0.36, 2.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_128"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(0.4, 0.54, 2.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_129"]
-size = Vector3(0.1, 0.6, 0.1)
+size = Vector3(0.4, 0.54, 2.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_130"]
-size = Vector3(2.2, 2, 0.9)
+size = Vector3(1.3, 0.8, 0.7)
 
 [sub_resource type="BoxMesh" id="BoxMesh_131"]
-size = Vector3(2.2, 2, 0.9)
+size = Vector3(1.3, 0.8, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_132"]
-size = Vector3(0.6, 0.6, 0.6)
+size = Vector3(1.6, 0.9, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_133"]
-size = Vector3(0.6, 0.6, 0.6)
+size = Vector3(1.6, 0.9, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_134"]
-size = Vector3(1.5, 0.54, 2.8)
+[sub_resource type="BoxShape3D" id="BoxShape3D_135"]
+size = Vector3(1, 1.8, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_135"]
-size = Vector3(1.5, 0.54, 2.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_136"]
-size = Vector3(0.4, 0.18, 2.8)
-
-[sub_resource type="BoxMesh" id="BoxMesh_137"]
-size = Vector3(0.4, 0.18, 2.8)
+[sub_resource type="BoxMesh" id="BoxMesh_136"]
+size = Vector3(1, 1.8, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_138"]
-size = Vector3(0.4, 0.36, 2.8)
+size = Vector3(1.1, 0.9, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_139"]
-size = Vector3(0.4, 0.36, 2.8)
+size = Vector3(1.1, 0.9, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_140"]
-size = Vector3(0.4, 0.54, 2.8)
+size = Vector3(0.8, 0.9, 0.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_141"]
-size = Vector3(0.4, 0.54, 2.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_142"]
-size = Vector3(1.6, 1.8, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_143"]
-size = Vector3(1.6, 1.8, 0.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_144"]
-size = Vector3(1.3, 0.8, 0.7)
-
-[sub_resource type="BoxMesh" id="BoxMesh_145"]
-size = Vector3(1.3, 0.8, 0.7)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_146"]
-size = Vector3(1.6, 0.9, 0.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_147"]
-size = Vector3(1.6, 0.9, 0.6)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_149"]
-size = Vector3(1, 1.8, 0.8)
-
-[sub_resource type="BoxMesh" id="BoxMesh_150"]
-size = Vector3(1, 1.8, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_152"]
-size = Vector3(1.1, 0.9, 0.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_153"]
-size = Vector3(1.1, 0.9, 0.6)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_154"]
 size = Vector3(0.8, 0.9, 0.8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_155"]
-size = Vector3(0.8, 0.9, 0.8)
-
-[sub_resource type="FogMaterial" id="FogMaterial_166"]
+[sub_resource type="FogMaterial" id="FogMaterial_152"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="FogMaterial" id="FogMaterial_167"]
+[sub_resource type="FogMaterial" id="FogMaterial_153"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="FogMaterial" id="FogMaterial_168"]
+[sub_resource type="FogMaterial" id="FogMaterial_154"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="FogMaterial" id="FogMaterial_169"]
+[sub_resource type="FogMaterial" id="FogMaterial_155"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="FogMaterial" id="FogMaterial_170"]
+[sub_resource type="FogMaterial" id="FogMaterial_156"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="FogMaterial" id="FogMaterial_171"]
+[sub_resource type="FogMaterial" id="FogMaterial_157"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="FogMaterial" id="FogMaterial_172"]
+[sub_resource type="FogMaterial" id="FogMaterial_158"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="FogMaterial" id="FogMaterial_173"]
+[sub_resource type="FogMaterial" id="FogMaterial_159"]
 density = 0.03
 albedo = Color(0.55, 0.57, 0.62, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_175"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_161"]
 size = Vector3(6, 3, 5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_176"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_162"]
 size = Vector3(6, 3, 4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_177"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_163"]
 size = Vector3(6, 3, 3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_178"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_164"]
 size = Vector3(2, 3, 9)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_179"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_165"]
 size = Vector3(6, 3, 5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_180"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_166"]
 size = Vector3(3, 3, 4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_181"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_167"]
 size = Vector3(3, 3, 4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_182"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_168"]
 size = Vector3(8, 3, 3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_183"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_169"]
 size = Vector3(8, 3, 3)
 
 [node name="Ch1Terreo" type="Node3D"]
@@ -1118,74 +1076,14 @@ material_override = ExtResource("ext_26")
 
 [node name="Furniture" type="Node3D" parent="Geometry"]
 
-[node name="Cama_estrado" type="StaticBody3D" parent="Geometry/Furniture"]
-position = Vector3(1.4, 0.725, -10)
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Cama_estrado"]
-shape = SubResource("BoxShape3D_119")
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Cama_estrado"]
-mesh = SubResource("BoxMesh_120")
-material_override = ExtResource("ext_121")
-
-[node name="Cama_perna_1" type="StaticBody3D" parent="Geometry/Furniture"]
-position = Vector3(0.38, 0.3, -11.32)
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Cama_perna_1"]
-shape = SubResource("BoxShape3D_122")
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Cama_perna_1"]
-mesh = SubResource("BoxMesh_123")
-material_override = ExtResource("ext_121")
-
-[node name="Cama_perna_2" type="StaticBody3D" parent="Geometry/Furniture"]
-position = Vector3(2.42, 0.3, -11.32)
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Cama_perna_2"]
-shape = SubResource("BoxShape3D_124")
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Cama_perna_2"]
-mesh = SubResource("BoxMesh_125")
-material_override = ExtResource("ext_121")
-
-[node name="Cama_perna_3" type="StaticBody3D" parent="Geometry/Furniture"]
-position = Vector3(0.38, 0.3, -8.68)
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Cama_perna_3"]
-shape = SubResource("BoxShape3D_126")
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Cama_perna_3"]
-mesh = SubResource("BoxMesh_127")
-material_override = ExtResource("ext_121")
-
-[node name="Cama_perna_4" type="StaticBody3D" parent="Geometry/Furniture"]
-position = Vector3(2.42, 0.3, -8.68)
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Cama_perna_4"]
-shape = SubResource("BoxShape3D_128")
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Cama_perna_4"]
-mesh = SubResource("BoxMesh_129")
-material_override = ExtResource("ext_121")
-
-[node name="Guarda_roupa" type="StaticBody3D" parent="Geometry/Furniture"]
-position = Vector3(4.5, 1, -11.45)
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Guarda_roupa"]
-shape = SubResource("BoxShape3D_130")
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Guarda_roupa"]
-mesh = SubResource("BoxMesh_131")
-material_override = ExtResource("ext_121")
-
 [node name="Criado_mudo" type="StaticBody3D" parent="Geometry/Furniture"]
 position = Vector3(3, 0.3, -11.1)
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Criado_mudo"]
-shape = SubResource("BoxShape3D_132")
+shape = SubResource("BoxShape3D_119")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Criado_mudo"]
-mesh = SubResource("BoxMesh_133")
+mesh = SubResource("BoxMesh_120")
 material_override = ExtResource("ext_121")
 
 [node name="Plataforma_sala" type="StaticBody3D" parent="Geometry/Furniture"]
@@ -1193,10 +1091,10 @@ position = Vector3(0.75, 0.27, -5.4)
 metadata/surface = &"wood"
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Plataforma_sala"]
-shape = SubResource("BoxShape3D_134")
+shape = SubResource("BoxShape3D_122")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Plataforma_sala"]
-mesh = SubResource("BoxMesh_135")
+mesh = SubResource("BoxMesh_123")
 material_override = ExtResource("ext_7")
 
 [node name="Degrau_sala_1" type="StaticBody3D" parent="Geometry/Furniture"]
@@ -1204,10 +1102,10 @@ position = Vector3(2.5, 0.09, -5.4)
 metadata/surface = &"wood"
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Degrau_sala_1"]
-shape = SubResource("BoxShape3D_136")
+shape = SubResource("BoxShape3D_124")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Degrau_sala_1"]
-mesh = SubResource("BoxMesh_137")
+mesh = SubResource("BoxMesh_125")
 material_override = ExtResource("ext_7")
 
 [node name="Degrau_sala_2" type="StaticBody3D" parent="Geometry/Furniture"]
@@ -1215,10 +1113,10 @@ position = Vector3(2.1, 0.18, -5.4)
 metadata/surface = &"wood"
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Degrau_sala_2"]
-shape = SubResource("BoxShape3D_138")
+shape = SubResource("BoxShape3D_126")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Degrau_sala_2"]
-mesh = SubResource("BoxMesh_139")
+mesh = SubResource("BoxMesh_127")
 material_override = ExtResource("ext_7")
 
 [node name="Degrau_sala_3" type="StaticBody3D" parent="Geometry/Furniture"]
@@ -1226,71 +1124,61 @@ position = Vector3(1.7, 0.27, -5.4)
 metadata/surface = &"wood"
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Degrau_sala_3"]
-shape = SubResource("BoxShape3D_140")
+shape = SubResource("BoxShape3D_128")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Degrau_sala_3"]
-mesh = SubResource("BoxMesh_141")
+mesh = SubResource("BoxMesh_129")
 material_override = ExtResource("ext_7")
-
-[node name="Estante_sala" type="StaticBody3D" parent="Geometry/Furniture"]
-position = Vector3(4.4, 0.9, -6)
-
-[node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Estante_sala"]
-shape = SubResource("BoxShape3D_142")
-
-[node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Estante_sala"]
-mesh = SubResource("BoxMesh_143")
-material_override = ExtResource("ext_121")
 
 [node name="Aparador_sala" type="StaticBody3D" parent="Geometry/Furniture"]
 position = Vector3(5.25, 0.4, -3.65)
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Aparador_sala"]
-shape = SubResource("BoxShape3D_144")
+shape = SubResource("BoxShape3D_130")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Aparador_sala"]
-mesh = SubResource("BoxMesh_145")
+mesh = SubResource("BoxMesh_131")
 material_override = ExtResource("ext_121")
 
 [node name="Bancada_cozinha" type="StaticBody3D" parent="Geometry/Furniture"]
 position = Vector3(10, 0.45, -11.5)
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Bancada_cozinha"]
-shape = SubResource("BoxShape3D_146")
+shape = SubResource("BoxShape3D_132")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Bancada_cozinha"]
-mesh = SubResource("BoxMesh_147")
-material_override = ExtResource("ext_148")
+mesh = SubResource("BoxMesh_133")
+material_override = ExtResource("ext_134")
 
 [node name="Geladeira" type="StaticBody3D" parent="Geometry/Furniture"]
 position = Vector3(13.3, 0.9, -11.4)
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Geladeira"]
-shape = SubResource("BoxShape3D_149")
+shape = SubResource("BoxShape3D_135")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Geladeira"]
-mesh = SubResource("BoxMesh_150")
-material_override = ExtResource("ext_151")
+mesh = SubResource("BoxMesh_136")
+material_override = ExtResource("ext_137")
 
 [node name="Pia_banheiro" type="StaticBody3D" parent="Geometry/Furniture"]
 position = Vector3(10.35, 0.45, -6.3)
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Pia_banheiro"]
-shape = SubResource("BoxShape3D_152")
+shape = SubResource("BoxShape3D_138")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Pia_banheiro"]
-mesh = SubResource("BoxMesh_153")
-material_override = ExtResource("ext_151")
+mesh = SubResource("BoxMesh_139")
+material_override = ExtResource("ext_137")
 
 [node name="Maquina_lavar" type="StaticBody3D" parent="Geometry/Furniture"]
 position = Vector3(0.7, 0.45, -1.2)
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/Furniture/Maquina_lavar"]
-shape = SubResource("BoxShape3D_154")
+shape = SubResource("BoxShape3D_140")
 
 [node name="Mesh" type="MeshInstance3D" parent="Geometry/Furniture/Maquina_lavar"]
-mesh = SubResource("BoxMesh_155")
-material_override = ExtResource("ext_151")
+mesh = SubResource("BoxMesh_141")
+material_override = ExtResource("ext_137")
 
 [node name="Lights" type="Node3D" parent="."]
 
@@ -1367,49 +1255,49 @@ shadow_enabled = false
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="Geladeira_detalhes" parent="Props" instance=ExtResource("ext_156")]
+[node name="Geladeira_detalhes" parent="Props" instance=ExtResource("ext_142")]
 position = Vector3(13.3, 0.9, -11.4)
 
-[node name="Secretaria_eletronica" parent="Props" instance=ExtResource("ext_157")]
+[node name="Secretaria_eletronica" parent="Props" instance=ExtResource("ext_143")]
 position = Vector3(5.25, 0.8, -3.65)
 
-[node name="Estante_detalhes" parent="Props" instance=ExtResource("ext_158")]
-position = Vector3(4.4, 0.9, -6)
+[node name="Estante_detalhes" parent="Props" instance=ExtResource("ext_144")]
+position = Vector3(4.4, 0.9, -5.98)
 
-[node name="Cama_roupa" parent="Props" instance=ExtResource("ext_159")]
-position = Vector3(1.4, 0.85, -10)
+[node name="Cama_roupa" parent="Props" instance=ExtResource("ext_145")]
+position = Vector3(1.4, 0.6, -9.6)
 
-[node name="Guarda_roupa_detalhes" parent="Props" instance=ExtResource("ext_160")]
-position = Vector3(4.5, 1, -11.45)
+[node name="Guarda_roupa_detalhes" parent="Props" instance=ExtResource("ext_146")]
+position = Vector3(4.5, 1, -10.86)
 
-[node name="Pia_detalhes" parent="Props" instance=ExtResource("ext_161")]
+[node name="Pia_detalhes" parent="Props" instance=ExtResource("ext_147")]
 position = Vector3(10.35, 0.45, -6.3)
 
-[node name="Bancada_detalhes" parent="Props" instance=ExtResource("ext_162")]
+[node name="Bancada_detalhes" parent="Props" instance=ExtResource("ext_148")]
 position = Vector3(10, 0.45, -11.5)
 
-[node name="Luminaria_Lamp_quarto" parent="Props" instance=ExtResource("ext_163")]
+[node name="Luminaria_Lamp_quarto" parent="Props" instance=ExtResource("ext_149")]
 position = Vector3(3, 2.6, -9.5)
 
-[node name="Luminaria_Lamp_sala" parent="Props" instance=ExtResource("ext_163")]
+[node name="Luminaria_Lamp_sala" parent="Props" instance=ExtResource("ext_149")]
 position = Vector3(3, 2.6, -5)
 
-[node name="Luminaria_Lamp_corredor" parent="Props" instance=ExtResource("ext_164")]
+[node name="Luminaria_Lamp_corredor" parent="Props" instance=ExtResource("ext_150")]
 position = Vector3(7, 2.5, -7.5)
 
-[node name="Luminaria_Lamp_cozinha" parent="Props" instance=ExtResource("ext_163")]
+[node name="Luminaria_Lamp_cozinha" parent="Props" instance=ExtResource("ext_149")]
 position = Vector3(11, 2.6, -9.5)
 
-[node name="Luminaria_Lamp_hall" parent="Props" instance=ExtResource("ext_163")]
+[node name="Luminaria_Lamp_hall" parent="Props" instance=ExtResource("ext_149")]
 position = Vector3(9.5, 2.6, -1.5)
 
-[node name="Luminaria_Lamp_lavanderia" parent="Props" instance=ExtResource("ext_165")]
+[node name="Luminaria_Lamp_lavanderia" parent="Props" instance=ExtResource("ext_151")]
 position = Vector3(3, 2.4, -1.5)
 
-[node name="Luminaria_Accent_banheiro" parent="Props" instance=ExtResource("ext_165")]
+[node name="Luminaria_Accent_banheiro" parent="Props" instance=ExtResource("ext_151")]
 position = Vector3(9.5, 2.4, -5)
 
-[node name="Luminaria_Accent_despensa" parent="Props" instance=ExtResource("ext_165")]
+[node name="Luminaria_Accent_despensa" parent="Props" instance=ExtResource("ext_151")]
 position = Vector3(12.5, 2.4, -5)
 
 [node name="Fog" type="Node3D" parent="."]
@@ -1418,49 +1306,49 @@ position = Vector3(12.5, 2.4, -5)
 position = Vector3(3, 1.5, -9.5)
 shape = 3
 size = Vector3(6, 3, 5)
-material = SubResource("FogMaterial_166")
+material = SubResource("FogMaterial_152")
 
 [node name="Fog_sala" type="FogVolume" parent="Fog"]
 position = Vector3(3, 1.5, -5)
 shape = 3
 size = Vector3(6, 3, 4)
-material = SubResource("FogMaterial_167")
+material = SubResource("FogMaterial_153")
 
 [node name="Fog_lavanderia" type="FogVolume" parent="Fog"]
 position = Vector3(3, 1.5, -1.5)
 shape = 3
 size = Vector3(6, 3, 3)
-material = SubResource("FogMaterial_168")
+material = SubResource("FogMaterial_154")
 
 [node name="Fog_corredor" type="FogVolume" parent="Fog"]
 position = Vector3(7, 1.5, -7.5)
 shape = 3
 size = Vector3(2, 3, 9)
-material = SubResource("FogMaterial_169")
+material = SubResource("FogMaterial_155")
 
 [node name="Fog_cozinha" type="FogVolume" parent="Fog"]
 position = Vector3(11, 1.5, -9.5)
 shape = 3
 size = Vector3(6, 3, 5)
-material = SubResource("FogMaterial_170")
+material = SubResource("FogMaterial_156")
 
 [node name="Fog_banheiro" type="FogVolume" parent="Fog"]
 position = Vector3(9.5, 1.5, -5)
 shape = 3
 size = Vector3(3, 3, 4)
-material = SubResource("FogMaterial_171")
+material = SubResource("FogMaterial_157")
 
 [node name="Fog_despensa" type="FogVolume" parent="Fog"]
 position = Vector3(12.5, 1.5, -5)
 shape = 3
 size = Vector3(3, 3, 4)
-material = SubResource("FogMaterial_172")
+material = SubResource("FogMaterial_158")
 
 [node name="Fog_hall" type="FogVolume" parent="Fog"]
 position = Vector3(10, 1.5, -1.5)
 shape = 3
 size = Vector3(8, 3, 3)
-material = SubResource("FogMaterial_173")
+material = SubResource("FogMaterial_159")
 
 [node name="RoomVolumes" type="Node3D" parent="."]
 
@@ -1468,109 +1356,109 @@ material = SubResource("FogMaterial_173")
 position = Vector3(3, 1.5, -9.5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"quarto"
 ambient_floor_db = 22
 reverb_bus = &"reverb_small"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_quarto"]
-shape = SubResource("BoxShape3D_175")
+shape = SubResource("BoxShape3D_161")
 
 [node name="RoomVolume_sala" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(3, 1.5, -5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"sala"
 ambient_floor_db = 28
 reverb_bus = &"reverb_small"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_sala"]
-shape = SubResource("BoxShape3D_176")
+shape = SubResource("BoxShape3D_162")
 
 [node name="RoomVolume_lavanderia" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(3, 1.5, -1.5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"lavanderia"
 ambient_floor_db = 24
 reverb_bus = &"reverb_small"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_lavanderia"]
-shape = SubResource("BoxShape3D_177")
+shape = SubResource("BoxShape3D_163")
 
 [node name="RoomVolume_corredor" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(7, 1.5, -7.5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"corredor"
 ambient_floor_db = 22
 reverb_bus = &"reverb_large"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_corredor"]
-shape = SubResource("BoxShape3D_178")
+shape = SubResource("BoxShape3D_164")
 
 [node name="RoomVolume_cozinha" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(11, 1.5, -9.5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"cozinha"
 ambient_floor_db = 22
 reverb_bus = &"reverb_small"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_cozinha"]
-shape = SubResource("BoxShape3D_179")
+shape = SubResource("BoxShape3D_165")
 
 [node name="RoomVolume_banheiro" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(9.5, 1.5, -5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"banheiro"
 ambient_floor_db = 22
 reverb_bus = &"reverb_small"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_banheiro"]
-shape = SubResource("BoxShape3D_180")
+shape = SubResource("BoxShape3D_166")
 
 [node name="RoomVolume_despensa" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(12.5, 1.5, -5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"despensa"
 ambient_floor_db = 22
 reverb_bus = &"reverb_small"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_despensa"]
-shape = SubResource("BoxShape3D_181")
+shape = SubResource("BoxShape3D_167")
 
 [node name="RoomVolume_hall" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(10, 1.5, -1.5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"hall"
 ambient_floor_db = 22
 reverb_bus = &"reverb_large"
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_hall"]
-shape = SubResource("BoxShape3D_182")
+shape = SubResource("BoxShape3D_168")
 
 [node name="RoomVolume_quintal" type="Area3D" parent="RoomVolumes" groups=["room_volume"]]
 position = Vector3(10, 1.5, 1.5)
 collision_layer = 128
 collision_mask = 4
-script = ExtResource("ext_174")
+script = ExtResource("ext_160")
 room_id = &"quintal"
 ambient_floor_db = 38
 reverb_bus = &""
 
 [node name="Shape" type="CollisionShape3D" parent="RoomVolumes/RoomVolume_quintal"]
-shape = SubResource("BoxShape3D_183")
+shape = SubResource("BoxShape3D_169")
 
 [node name="Openings" type="Node3D" parent="."]
 
@@ -1585,7 +1473,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_qh_corredor" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(6, 1, -9.5)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_qh_corredor"
 room_a = &"quarto"
 room_b = &"corredor"
@@ -1600,7 +1488,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_corr_cozinha" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(8, 1, -9.5)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_corr_cozinha"
 room_a = &"corredor"
 room_b = &"cozinha"
@@ -1615,7 +1503,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_corr_sala" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(6, 1, -5)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_corr_sala"
 room_a = &"corredor"
 room_b = &"sala"
@@ -1630,7 +1518,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_lav_hall" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(6, 1, -1.5)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_lav_hall"
 room_a = &"lavanderia"
 room_b = &"hall"
@@ -1645,7 +1533,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_sala_lav" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(0.8, 1, -3)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_sala_lav"
 room_a = &"sala"
 room_b = &"lavanderia"
@@ -1660,7 +1548,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_corr_hall" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(7, 1, -3)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_corr_hall"
 room_a = &"corredor"
 room_b = &"hall"
@@ -1675,7 +1563,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_hall_banheiro" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(9.5, 1, -3)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_hall_banheiro"
 room_a = &"hall"
 room_b = &"banheiro"
@@ -1690,7 +1578,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_coz_despensa" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(12.5, 1, -7)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_coz_despensa"
 room_a = &"cozinha"
 room_b = &"despensa"
@@ -1705,7 +1593,7 @@ metadata/opening_width_m = 0.9
 
 [node name="Portal_portal_entrada" type="Node3D" parent="Portals" groups=["portal"]]
 position = Vector3(8.5, 1, 0)
-script = ExtResource("ext_184")
+script = ExtResource("ext_170")
 portal_id = &"portal_entrada"
 room_a = &"hall"
 room_b = &"quintal"
@@ -1761,25 +1649,26 @@ metadata/room = &"hall"
 [node name="Hideables" type="Node3D" parent="."]
 
 [node name="HideSlot_hide_guarda_roupa_quarto" type="Marker3D" parent="Hideables" groups=["hideable_slot"]]
-position = Vector3(4.5, 1, -11.45)
+position = Vector3(4.5, 0, -10.4)
 metadata/persist_id = &"hide_guarda_roupa_quarto"
 metadata/hide_type = &"wardrobe"
 metadata/room = &"quarto"
 metadata/approach = Vector3(4.5, 0, -10.4)
 
 [node name="HideSlot_hide_debaixo_cama_quarto" type="Marker3D" parent="Hideables" groups=["hideable_slot"]]
-position = Vector3(1.4, 0.3, -9.8)
+position = Vector3(1.4, 0, -8.6)
 metadata/persist_id = &"hide_debaixo_cama_quarto"
 metadata/hide_type = &"under_bed"
 metadata/room = &"quarto"
-metadata/approach = Vector3(1.4, 0, -8)
+metadata/approach = Vector3(1.4, 0, -8.6)
 
 [node name="HideSlot_hide_atras_estante_sala" type="Marker3D" parent="Hideables" groups=["hideable_slot"]]
-position = Vector3(4.4, 0.9, -6.6)
+position = Vector3(4.4, 0, -5.38)
+rotation_degrees = Vector3(0, 90, 0)
 metadata/persist_id = &"hide_atras_estante_sala"
 metadata/hide_type = &"behind_furniture"
 metadata/room = &"sala"
-metadata/approach = Vector3(3.2, 0, -6.6)
+metadata/approach = Vector3(4.4, 0, -5.38)
 
 [node name="Clues" type="Node3D" parent="."]
 
@@ -1788,12 +1677,16 @@ position = Vector3(3.6, 0, -4.4)
 metadata/clue_id = &"CLUE-C1-01"
 metadata/kind = &"overheard"
 metadata/room = &"sala"
+metadata/subtitle_key = &"clue.c1_01"
+metadata/voice_id = &"voice_clue_c1_01_intruders"
 
 [node name="Clue_CLUE_C1_02" type="Marker3D" parent="Clues" groups=["clue_point"]]
 position = Vector3(12.4, 1.2, -11.4)
 metadata/clue_id = &"CLUE-C1-02"
 metadata/kind = &"photo"
 metadata/room = &"cozinha"
+metadata/subtitle_key = &"clue.c1_02"
+metadata/voice_id = &""
 metadata/approach = Vector3(12.4, 0, -11.4)
 
 [node name="Clue_CLUE_C1_03" type="Marker3D" parent="Clues" groups=["clue_point"]]
@@ -1801,6 +1694,8 @@ position = Vector3(5.25, 0.85, -3.65)
 metadata/clue_id = &"CLUE-C1-03"
 metadata/kind = &"recording"
 metadata/room = &"sala"
+metadata/subtitle_key = &"clue.c1_03"
+metadata/voice_id = &"voice_clue_c1_03_bianca"
 metadata/approach = Vector3(5.25, 0, -4.4)
 
 [node name="Clue_CLUE_C1_04" type="Marker3D" parent="Clues" groups=["clue_point"]]
@@ -1808,6 +1703,8 @@ position = Vector3(7, 0, -8.5)
 metadata/clue_id = &"CLUE-C1-04"
 metadata/kind = &"overheard"
 metadata/room = &"corredor"
+metadata/subtitle_key = &"clue.c1_04"
+metadata/voice_id = &"voice_clue_c1_04_rocha"
 
 [node name="Objectives" type="Node3D" parent="."]
 
@@ -1879,7 +1776,7 @@ metadata/height_m = 0.54
 metadata/room = &"sala"
 
 [node name="NavigationRegion" type="NavigationRegion3D" parent="."]
-navigation_mesh = ExtResource("ext_185")
+navigation_mesh = ExtResource("ext_171")
 
 [node name="NavLinks" type="Node3D" parent="."]
 
@@ -1994,5 +1891,5 @@ metadata/route_id = &"observer"
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 position = Vector3(4.2, 0, -8.6)
 
-[node name="Player" parent="." instance=ExtResource("ext_186")]
+[node name="Player" parent="." instance=ExtResource("ext_172")]
 position = Vector3(4.2, 0, -8.6)

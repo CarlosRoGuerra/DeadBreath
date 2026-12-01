@@ -7,6 +7,11 @@ extends TestCase
 const TABLE_PATH: String = "res://content/data/subtitles/subtitles_pt_br.json"
 const VOICE_PREFIX: String = "subtitle.voice_"
 const VOICE_MAX_CHARS: int = 40
+## Pistas narrativas (D5-10, Director na F5-007b): falas com falante, até CLUE_MAX_LINES linhas de até CLUE_MAX_CHARS
+## caracteres cada, no formato "[Falante] texto" por linha.
+const CLUE_PREFIX: String = "clue."
+const CLUE_MAX_LINES: int = 2
+const CLUE_MAX_CHARS: int = 72
 
 
 func _table() -> Dictionary:
@@ -40,6 +45,16 @@ func test_textos_curtos_entre_colchetes() -> void:
 	var table: Dictionary = _table()
 	for key: Variant in table.keys():
 		var text: String = str(table[key])
+		if String(key).begins_with(CLUE_PREFIX):
+			var lines: PackedStringArray = text.split("
+")
+			assert_true(lines.size() <= CLUE_MAX_LINES, "%s com até %d linhas (%d)" % [key, CLUE_MAX_LINES, lines.size()])
+			for line: String in lines:
+				var bracket: int = line.find("] ")
+				assert_true(line.begins_with("[") and bracket > 1 and line.length() > bracket + 2,
+					"%s: cada linha é fala com falante (%s)" % [key, line])
+				assert_true(line.length() <= CLUE_MAX_CHARS, "%s: linha curta (%d caracteres)" % [key, line.length()])
+			continue
 		if String(key).begins_with(VOICE_PREFIX):
 			var close: int = text.find("] ")
 			assert_true(text.begins_with("[") and close > 1 and text.length() > close + 2,

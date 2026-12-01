@@ -218,3 +218,17 @@ Total: 10,86 MB de WAV (PCM 16 bits, mono, 44,1 kHz). Com o `body/` (5,04 MB), a
 - A chuva exterior é quase branca (planura perto de 0 dB, inclinação perto de 0 dB/oitava). É plausível para chuva, mas pode soar como chiado no playtest.
 - Loops: o `AudioStreamWAV` do `rain_*` repete sem parar quando o `loop_mode` está em repetição direta (`edit/loop_mode=2` no `.wav.import`, aplicado por `--patch-imports`). Na audição, o SoundPlayer toca uma vez.
 - O gerador usa a mesma biblioteca matemática da F2 (ver "Como verificar o determinismo"): a identidade bit a bit vale para a mesma versão do Python e a mesma plataforma.
+
+---
+
+# Vozes das pistas do capítulo 1 (F5-007b, D5-10)
+
+Três vozes provisórias (CLUE-C1-01 conversa na sala, CLUE-C1-03 secretária eletrônica, CLUE-C1-04 Rocha no corredor), em `game/content/audio/voice_clues/`. Gerador: `clue_voices_synth.py`, que reaproveita as primitivas de `world_synth.py` e `body_synth.py`. Ininteligível no registro de cada falante; a fala completa está nas legendas `clue.c1_01`, `clue.c1_03` e `clue.c1_04`. Detalhes, níveis e caminho para gravação real: `Docs/Design/AUDIO_DESIGN.md` §10.
+
+```
+python tools/audio/clue_voices_synth.py                      # gera game/content/audio/voice_clues/ (~8 s)
+python tools/audio/check_regen.py --set clues                # verifica determinismo bit a bit (PASS esperado)
+python tools/audio/clue_voices_synth.py --patch-imports      # depois do --import do Godot (PCM)
+```
+
+Depois de gerar, rode o `--import` do Godot, depois `--patch-imports` e um segundo `--import`, como nos outros conjuntos.

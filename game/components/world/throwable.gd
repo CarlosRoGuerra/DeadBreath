@@ -28,6 +28,10 @@ const PLAYER_CAUSED_MAX_S: float = 3.0
 
 @export var throwable_id: StringName = &""
 @export_enum("light", "medium", "heavy") var size: String = "light"
+## Papel Saveable (F5-005c, COMPONENT_CONTRACTS §12): vazio → throwable_id (ou o nome do nó) na _ready.
+@export var persist_id: StringName = &""
+
+const SAVEABLE_GROUP: StringName = &"saveable"
 
 @onready var _grip: Interactable = $Grip
 @onready var _noise: NoiseEmitter = $NoiseEmitter
@@ -37,9 +41,15 @@ var _base_source: StringName = &""
 var _player_caused_left_s: float = 0.0
 var _speed_before_step: float = 0.0
 var _cooldown_s: float = 0.0
+## Última posição livre (fora da mão). Enquanto o jogador segura o objeto, a transform é a da mão; o checkpoint grava esta.
+var _free_transform: Transform3D = Transform3D.IDENTITY
 
 
 func _ready() -> void:
+	if persist_id.is_empty():
+		persist_id = throwable_id if throwable_id != &"" else StringName(name)
+	add_to_group(SAVEABLE_GROUP)
+	_free_transform = global_transform
 	contact_monitor = true
 	max_contacts_reported = 4
 	body_entered.connect(_on_body_entered)
@@ -68,6 +78,37 @@ func get_held_by() -> Node:
 
 func get_size() -> StringName:
 	return StringName(size)
+
+
+## Papel Saveable (F5-005c). Guarda a posição livre (fora da mão), velocidades, repouso, fonte do som e se o jogador está
+## com o objeto na mão. A restauração não duplica: o objeto volta a um só lugar (livre, ou na mão pelo PlayerHold).
+func save_state() -> Dictionary:
+	return {
+		"transform": _free_transform if is_held() else global_transform,
+		"held": is_held(),
+		"linear_velocity": linear_velocity,
+		"angular_velocity": angular_velocity,
+		"sleeping": sleeping,
+		"source_id": String(get_noise_source()),
+		"player_caused_left_s": _player_caused_left_s,
+	}
+
+
+## Restaura o estado livre. Com o objeto na mão, não mexe nele (avisa): o CheckpointManager solta a mão antes e, se o
+## estado gravado é "na mão", pede a mão de volta depois. Sem isso, a mão presa deixaria o objeto em dois lugares.
+func load_state(data: Dictionary) -> void:
+	if is_held():
+		Log.warn(&"interaction", "'%s' está na mão; a restauração não o move" % persist_id)
+		return
+	var free: Transform3D = data.get("transform", _free_transform)
+	freeze = false
+	global_transform = free
+	_free_transform = free
+	linear_velocity = data.get("linear_velocity", Vector3.ZERO)
+	angular_velocity = data.get("angular_velocity", Vector3.ZERO)
+	sleeping = bool(data.get("sleeping", false))
+	_noise.source_id = StringName(str(data.get("source_id", String(_base_source))))
+	_player_caused_left_s = float(data.get("player_caused_left_s", 0.0))
 
 
 ## Pega ou soltar, pelo jogador (ator). Quem decide é o PlayerHold do ator.
@@ -201,6 +242,8 @@ func can_place_at(target: Transform3D, player: CollisionObject3D) -> bool:
 func _physics_process(delta: float) -> void:
 	_speed_before_step = linear_velocity.length()
 	_cooldown_s = maxf(_cooldown_s - delta, 0.0)
+	if not is_held():
+		_free_transform = global_transform
 	if _player_caused_left_s > 0.0:
 		_player_caused_left_s -= delta
 		if _player_caused_left_s <= 0.0 and not is_held():

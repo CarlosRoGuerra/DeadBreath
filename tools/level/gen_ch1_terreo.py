@@ -133,13 +133,8 @@ WALLS: list[tuple[str, float, float, float, str | None]] = [
 
 # Mobília e volumes sólidos (greybox): (nome, centro, tamanho, material, surface ou None). Entram na malha.
 FURNITURE: list[tuple[str, tuple[float, float, float], tuple[float, float, float], str, str | None]] = [
-	# Quarto de hóspedes: cama com vão livre de 0,6 m embaixo (rastejar), guarda-roupa na parede norte, criado-mudo.
-	("Cama_estrado", (1.4, 0.725, -10.0), (2.2, 0.25, 2.8), "furniture", None),
-	("Cama_perna_1", (0.38, 0.3, -11.32), (0.1, 0.6, 0.1), "furniture", None),
-	("Cama_perna_2", (2.42, 0.3, -11.32), (0.1, 0.6, 0.1), "furniture", None),
-	("Cama_perna_3", (0.38, 0.3, -8.68), (0.1, 0.6, 0.1), "furniture", None),
-	("Cama_perna_4", (2.42, 0.3, -8.68), (0.1, 0.6, 0.1), "furniture", None),
-	("Guarda_roupa", (4.5, 1.0, -11.45), (2.2, 2.0, 0.9), "furniture", None),
+	# Quarto de hóspedes: criado-mudo. A cama, o guarda-roupa e a estante são os esconderijos (HIDEABLES): a cena do
+	# esconderijo traz o próprio volume de colisão (F5-006/F5-007a: o greybox sólido deles saiu; a malha é reassada).
 	("Criado_mudo", (3.0, 0.3, -11.1), (0.6, 0.6, 0.6), "furniture", None),
 	# Sala: plataforma de 0,54 m (queda) com três degraus de 0,18 m no lado leste; estante a 0,8 m da parede norte;
 	# aparador com a secretária eletrônica (CLUE-C1-03).
@@ -147,7 +142,6 @@ FURNITURE: list[tuple[str, tuple[float, float, float], tuple[float, float, float
 	("Degrau_sala_1", (2.5, 0.09, -5.4), (0.4, 0.18, 2.8), "wood", "wood"),
 	("Degrau_sala_2", (2.1, 0.18, -5.4), (0.4, 0.36, 2.8), "wood", "wood"),
 	("Degrau_sala_3", (1.7, 0.27, -5.4), (0.4, 0.54, 2.8), "wood", "wood"),
-	("Estante_sala", (4.4, 0.9, -6.0), (1.6, 1.8, 0.4), "furniture", None),
 	("Aparador_sala", (5.25, 0.4, -3.65), (1.3, 0.8, 0.7), "furniture", None),
 	# Cozinha: bancada e geladeira (CLUE-C1-02 na porta da geladeira).
 	("Bancada_cozinha", (10.0, 0.45, -11.5), (1.6, 0.9, 0.6), "counter", None),
@@ -158,13 +152,17 @@ FURNITURE: list[tuple[str, tuple[float, float, float], tuple[float, float, float
 ]
 
 # Esconderijos (3 do slice). position = centro do volume de ocultação; approach = ponto caminhável de onde se entra.
+# position = origem do nó do esconderijo (a frente, onde o jogador entra; é também o ponto de inspeção da IA).
+# rot_y = rotação em graus. Volumes: guarda-roupa, de z -11,32 a -10,4 (fundo na parede norte, a 0,6 m dela);
+# debaixo da cama, de z -8,6 a -10,6 (o vão sob o estrado); atrás da estante, girada 90°: o vão de 0,8 m entre a
+# estante (z -5,78 a -6,18) e a parede norte da sala (z -7,0). Ver LEVEL_DESIGN §6.
 HIDEABLES: list[dict[str, object]] = [
 	{"persist_id": "hide_guarda_roupa_quarto", "hide_type": "wardrobe", "room": "quarto",
-	 "position": (4.5, 1.0, -11.45), "approach": (4.5, 0.0, -10.4)},
+	 "position": (4.5, 0.0, -10.4), "rot_y": 0.0, "approach": (4.5, 0.0, -10.4)},
 	{"persist_id": "hide_debaixo_cama_quarto", "hide_type": "under_bed", "room": "quarto",
-	 "position": (1.4, 0.3, -9.8), "approach": (1.4, 0.0, -8.0)},
+	 "position": (1.4, 0.0, -8.6), "rot_y": 0.0, "approach": (1.4, 0.0, -8.6)},
 	{"persist_id": "hide_atras_estante_sala", "hide_type": "behind_furniture", "room": "sala",
-	 "position": (4.4, 0.9, -6.6), "approach": (3.2, 0.0, -6.6)},
+	 "position": (4.4, 0.0, -5.38), "rot_y": 90.0, "approach": (4.4, 0.0, -5.38)},
 ]
 
 # Recursos (Pickup, persist_id único). approach: ponto caminhável para o teste de alcance, quando o item está sobre móvel.
@@ -188,10 +186,16 @@ PICKUPS: list[dict[str, object]] = [
 
 # Pistas (clue_point). position: onde a pista está (ou de onde se ouve). approach: ponto caminhável para o teste.
 CLUES: list[dict[str, object]] = [
-	{"clue_id": "CLUE-C1-01", "kind": "overheard", "room": "sala", "position": (3.6, 0.0, -4.4), "approach": None},
-	{"clue_id": "CLUE-C1-02", "kind": "photo", "room": "cozinha", "position": (12.4, 1.2, -11.4), "approach": (12.4, 0.0, -11.4)},
-	{"clue_id": "CLUE-C1-03", "kind": "recording", "room": "sala", "position": (5.25, 0.85, -3.65), "approach": (5.25, 0.0, -4.4)},
-	{"clue_id": "CLUE-C1-04", "kind": "overheard", "room": "corredor", "position": (7.0, 0.0, -8.5), "approach": None},
+	# subtitle_key: chave da tabela de legendas (subtitles_pt_br.json, F5-007b). voice_id: som da voz provisória (F5-007b);
+	# vazio = só legenda. overheard: área (o jogador ouve ao entrar); photo e recording: interativos (E).
+	{"clue_id": "CLUE-C1-01", "kind": "overheard", "room": "sala", "position": (3.6, 0.0, -4.4), "approach": None,
+	 "subtitle_key": "clue.c1_01", "voice_id": "voice_clue_c1_01_intruders"},
+	{"clue_id": "CLUE-C1-02", "kind": "photo", "room": "cozinha", "position": (12.4, 1.2, -11.4), "approach": (12.4, 0.0, -11.4),
+	 "subtitle_key": "clue.c1_02", "voice_id": ""},
+	{"clue_id": "CLUE-C1-03", "kind": "recording", "room": "sala", "position": (5.25, 0.85, -3.65), "approach": (5.25, 0.0, -4.4),
+	 "subtitle_key": "clue.c1_03", "voice_id": "voice_clue_c1_03_bianca"},
+	{"clue_id": "CLUE-C1-04", "kind": "overheard", "room": "corredor", "position": (7.0, 0.0, -8.5), "approach": None,
+	 "subtitle_key": "clue.c1_04", "voice_id": "voice_clue_c1_04_rocha"},
 ]
 
 # Gatilhos de objetivo (objective_trigger), com os IDs e eventos de content/data/objectives/ch1/ (F5-004).
@@ -566,8 +570,10 @@ def build_openings(scene: Scene) -> None:
 
 
 def marker(scene: Scene, name: str, parent: str, pos: tuple[float, float, float], groups: list[str],
-		meta: list[tuple[str, object]]) -> None:
+		meta: list[tuple[str, object]], rot_y: float = 0.0) -> None:
 	props: list[str] = ["position = %s" % vec(*pos)]
+	if rot_y != 0.0:
+		props.append("rotation_degrees = %s" % vec(0.0, rot_y, 0.0))
 	for key, value in meta:
 		props.append("metadata/%s = %s" % (key, meta_value(value)))
 	scene.node(name, "Marker3D", parent, props, groups)
@@ -585,11 +591,13 @@ def build_markers(scene: Scene) -> None:
 	for item in HIDEABLES:
 		pid: str = str(item["persist_id"])
 		meta = [("persist_id", pid), ("hide_type", item["hide_type"]), ("room", item["room"]), ("approach", item["approach"])]
-		marker(scene, "HideSlot_" + pid, "Hideables", item["position"], ["hideable_slot"], meta)  # type: ignore[arg-type]
+		marker(scene, "HideSlot_" + pid, "Hideables", item["position"], ["hideable_slot"], meta,  # type: ignore[arg-type]
+			float(item["rot_y"]))  # type: ignore[arg-type]
 
 	scene.node("Clues", "Node3D", "")
 	for item in CLUES:
-		meta = [("clue_id", item["clue_id"]), ("kind", item["kind"]), ("room", item["room"])]
+		meta = [("clue_id", item["clue_id"]), ("kind", item["kind"]), ("room", item["room"]),
+			("subtitle_key", item["subtitle_key"]), ("voice_id", item["voice_id"])]
 		if item["approach"] is not None:
 			meta.append(("approach", item["approach"]))
 		marker(scene, "Clue_" + str(item["clue_id"]).replace("-", "_"), "Clues", item["position"],  # type: ignore[arg-type]
@@ -754,9 +762,9 @@ PROP_DEFS: dict[str, list[PropPart]] = {
 PROP_PLACEMENTS: list[tuple[str, str, tuple[float, float, float]]] = [
 	("Geladeira_detalhes", "prop_geladeira", (13.3, 0.9, -11.4)),
 	("Secretaria_eletronica", "prop_secretaria", (5.25, 0.8, -3.65)),
-	("Estante_detalhes", "prop_estante", (4.4, 0.9, -6.0)),
-	("Cama_roupa", "prop_cama_roupa", (1.4, 0.85, -10.0)),
-	("Guarda_roupa_detalhes", "prop_guarda_roupa", (4.5, 1.0, -11.45)),
+	("Estante_detalhes", "prop_estante", (4.4, 0.9, -5.98)),
+	("Cama_roupa", "prop_cama_roupa", (1.4, 0.6, -9.6)),
+	("Guarda_roupa_detalhes", "prop_guarda_roupa", (4.5, 1.0, -10.86)),
 	("Pia_detalhes", "prop_pia", (10.35, 0.45, -6.3)),
 	("Bancada_detalhes", "prop_bancada", (10.0, 0.45, -11.5)),
 ]

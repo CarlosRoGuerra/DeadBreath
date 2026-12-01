@@ -370,6 +370,10 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
 - **D5-07 (inventário, Software Architect, na entrega da F5-003):** API real registrada em COMPONENT_CONTRACTS §10 (`InventoryComponent`, `use_item`, capacidade em slots, cooldown na fisiologia). Ids do catálogo: `inhaler`, `water`, `distraction_can`, `house_key`. A água foi ligada pelo Director (`PhysiologyComponent.apply_consumable`, GAME-005). Ação `inventory` (Tab) aprovada, entra com o painel na cena (F5-007).
 - **D5-08 (esconderijos, Director, na entrega da F5-002):** achado no esconderijo, o jogador sai à força e é confirmado pela visão à queima-roupa (cerca de 1 s de janela); o cérebro não muda (ENM-INV-2). Valores provisórios de proteção, abafamento e ruído em COMPONENT_CONTRACTS §9, a ratificar no playtest. A colocação no nível do capítulo 1 (LevelSlots nos `hideable_slot`) e a malha em volta dos móveis vão para a F5-007.
 - **D5-09 (checkpoint, Director, na entrega da F5-005b):** o mundo não pausa na captura; o snapshot recusado não aplica nada e reinicia o capítulo; as métricas de dificuldade não voltam; `restore_last() -> bool` e `restore_failed(reason)`; `pickup_quantities` e o RNG do clima no estado (DATA §6). `flush()` no AtomicFile (GAME-001), feito pelo Director.
+- **D5-10 (vozes das pistas, usuário em 2026-12-01):** as conversas ouvidas (CLUE-C1-01 e C1-04) e a mensagem da secretária (C1-03) usam murmúrio procedural ininteligível no registro de cada falante, com a fala completa na legenda. As vozes reais entram depois, sem mudança de código. Na entrega da F5-007b (Director):
+  - as vozes de pista são áudio só de apresentação (ClueVoicePlayer, L3), sem NoiseEvent: o Observer não ouve a conversa roteirizada (GAME-017);
+  - as legendas `clue.*` têm até 2 linhas de até 72 caracteres, cada uma no formato "[Falante] texto";
+  - os 3 clipes são gerados de forma determinística em `content/audio/voice_clues/`.
 - **D5-04 (arte do slice, confirmada pelo usuário em 2026-12-01):** ambiente com assets CC0 (D-06) e materiais procedurais; inimigos continuam greybox (D4-05) até a decisão D-05.
 
 **Ondas e escritores**
@@ -455,7 +459,14 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
 - **Testes:** OBJ-01..03; evento repetido não conclui duas vezes; `to_dict`/`from_dict` idempotente; objetivo bloqueado não aparece.
 
 ### F5-005 · Checkpoint, Saveable, sequência de captura e estado dos RNG
-- **Responsável:** Software Architect (o Director, pela AGENT_ASSIGNMENTS) · **Esforço:** EXTRA HIGH · **Depende de:** F5-003, F5-004 · **Status:** REVIEW (F5-005a e F5-005b). F5-005b: CheckpointManager, CheckpointTrigger, sequência de captura de 8 passos, Door e AcousticWorld como Saveables, pickups consumidos sem duplicar; PER-01..10 com testes (PER-07 da fisiologia exato, campo a campo e quadro a quadro); recarga contra recarga idêntica; GAME-014 resolvido. **Pendente para a F5-005c:** restaurar a postura (setter no PlayerMotor); props dinâmicos (Throwable) e luzes como Saveables (PER-04); PER-07 ponto (b) (cooldown de tosse com exaustão), não alcançado; PER-07 cobrindo BreathEmitter e PlayerThreatMonitor. CheckpointManager e gatilhos no nível: F5-007. F5-005a feita: D5-02 em DATA §6 e SYSTEM_ARCHITECTURE §8/§14; `SnapshotSchema` e `SnapshotOpenResult` (L1, 10 testes; o JSON puro mudou 183 de 200 doubles no controle); `SaveableRegistry` (L2, 5 testes); acessores dos RNG do AcousticWorld e do EnemyController (2 testes); API em COMPONENT_CONTRACTS §12. A fisiologia já grava o estado do RNG (como texto, exato)
+- **Responsável:** Software Architect (o Director, pela AGENT_ASSIGNMENTS) · **Esforço:** EXTRA HIGH · **Depende de:** F5-003, F5-004 · **Status:** REVIEW (F5-005a e F5-005b). F5-005b: CheckpointManager, CheckpointTrigger, sequência de captura de 8 passos, Door e AcousticWorld como Saveables, pickups consumidos sem duplicar; PER-01..10 com testes (PER-07 da fisiologia exato, campo a campo e quadro a quadro); recarga contra recarga idêntica; GAME-014 resolvido. **F5-005c (REVIEW):**
+  - postura restaurada (`PlayerMotor.set_stance_for_restore`, só no passo 7, sem checar o teto: volta ao lugar gravado, onde a postura era válida);
+  - arremessáveis como Saveables, sem duplicar (livre ou na mão);
+  - luzes do slice fixas, sem estado (CHECKPOINT_SYSTEM §4b);
+  - PER-07 ponto (b) por estado preparado com `from_dict` (aprovado: o critério continua campo a campo e com continuação idêntica);
+  - PER-07 do BreathEmitter e do PlayerThreatMonitor com 0 divergências.
+  
+  Regra de nível: nenhum CheckpointTrigger sobrepõe um esconderijo (o HidingComponent não é salvo; GAME-021). CheckpointManager e gatilhos no nível: F5-007a. F5-005a feita: D5-02 em DATA §6 e SYSTEM_ARCHITECTURE §8/§14; `SnapshotSchema` e `SnapshotOpenResult` (L1, 10 testes; o JSON puro mudou 183 de 200 doubles no controle); `SaveableRegistry` (L2, 5 testes); acessores dos RNG do AcousticWorld e do EnemyController (2 testes); API em COMPONENT_CONTRACTS §12. A fisiologia já grava o estado do RNG (como texto, exato)
 - **F5-005a (onda A):**
   - D5-02 nos documentos (DATA §6, SYSTEM_ARCHITECTURE §8 e §14);
   - `SnapshotSchema` (L1: montar, validar, migrar, envelope e hash);
@@ -476,6 +487,26 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
 - **Testes:** luz no alvo de ART_DIRECTION §3; licenças conferidas (RSK-11); desempenho com janela registrado.
 
 ### F5-007 · Sequência de fuga, roteiro do slice e playtest
+- **Divisão (Director, 2026-12-01):**
+  - F5-007a (Level Designer): monta a cena jogável do capítulo 1 com todos os sistemas ligados.
+  - F5-007b (Audio Engineer): vozes provisórias das pistas (D5-10) e as legendas.
+  - F5-007c (Director + QA): roteiro de ponta a ponta nas duas rotas e preparação do playtest com o usuário (EXP-01..06).
+  - A ação `inventory` (Tab) fica com o Director (core/ e project.godot).
+  - Em paralelo, F5-005c (Software Architect), com as lacunas da F5-005b.
+- **Estado em 2026-12-01:**
+  - **F5-007a (REVIEW):** `content/levels/ch1_slice.tscn`, agora a cena principal (`run/main_scene`, troca do Director).
+    - Monta o térreo com o jogador, o Observer e os 3 esconderijos (LevelSlots), o ObjectiveManager com as ligações (LevelObjectiveWiring), o CheckpointManager com 3 gatilhos (todos a mais de 1,5 m de esconderijo, GAME-021), as pistas (ClueSpot, que emite sinal ligado ao ClueVoicePlayer na cena), CaptureScreen, AdaptiveMusic, ObjectiveHint, InventoryPanel e a tela de fim por rota.
+    - Malha reassada com os volumes dos esconderijos.
+    - Testes: 5 de estrutura e 8 de fluxo (porta da frente, chave OR, mensagem opcional, fim nas duas rotas, sem chave não sai, checkpoint da chave, pista por área).
+  - **F5-007b (REVIEW):** 3 vozes provisórias determinísticas, legendas `clue.*` e o ClueVoicePlayer (L3, sem NoiseEvent).
+  - **Tab do inventário:** feito pelo Director.
+  - **Pendente para a F5-007c:**
+    - a tela de fim sai para `presentation/ui/` e trava o jogo ao aparecer (hoje o Observer ainda pode capturar depois do fim);
+    - o colisor de interação de cada esconderijo vai para a cena dele (hoje o LevelSlots põe um remendo na camada 16);
+    - texto da foto (CLUE-C1-02);
+    - conferir se o estado das portas é salvo (o Level Designer diz que não, a F5-005b diz que sim);
+    - roteiro de ponta a ponta com entrada simulada nas duas rotas;
+    - preparação do playtest do usuário (EXP-01..06).
 - **Responsável:** Director + Level Designer + QA · **Esforço:** EXTRA HIGH · **Depende de:** F5-001..F5-006 · **Status:** BACKLOG
 - **Descrição:**
   - Roteiro do slice: início, as duas rotas, os objetivos, as pistas CLUE-C1-01..04, a saída.

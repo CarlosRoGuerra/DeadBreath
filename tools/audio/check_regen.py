@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 import body_synth as bs  # noqa: E402
 import music_synth as ms  # noqa: E402
 import world_synth as ws  # noqa: E402
+import clue_voices_synth as cv  # noqa: E402
 
 
 def list_names(folder):
@@ -34,12 +35,12 @@ def list_names(folder):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Regera os sons e compara os hashes (F2-006a, F3-003a, F4-006a).")
-    ap.add_argument("--set", choices=("body", "world", "music"), default="body",
-                    help="conjunto a verificar: body (F2-006a), world (F3-003a) ou music (F4-006a)")
+    ap.add_argument("--set", choices=("body", "world", "music", "clues"), default="body",
+                    help="conjunto a verificar: body (F2-006a), world (F3-003a), music (F4-006a) ou clues (F5-007b)")
     ap.add_argument("--target", default=None, help="pasta commitada (padrao depende de --set)")
     ap.add_argument("--runs", type=int, default=2, help="numero de geracoes independentes (padrao: 2)")
     args = ap.parse_args(argv)
-    gen = {"body": bs, "world": ws, "music": ms}[args.set]
+    gen = {"body": bs, "world": ws, "music": ms, "clues": cv}[args.set]
     target = os.path.abspath(args.target or gen.DEFAULT_OUT)
 
     committed_names = list_names(target)

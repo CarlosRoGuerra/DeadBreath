@@ -24,6 +24,13 @@ const GEOMETRY_ROOTS: Array[String] = [
 	"Geometry/Floors", "Geometry/Walls", "Geometry/Furniture",
 ]
 const DOOR_SLOT_GROUP: StringName = &"door_slot"
+## F5-007a: os esconderijos entram na malha pelo próprio volume (a cena de cada tipo), não pelo greybox antigo.
+const HIDEABLE_SLOT_GROUP: StringName = &"hideable_slot"
+const HIDEABLE_SCENES: Dictionary = {
+	&"wardrobe": "res://content/hideables/hideable_wardrobe.tscn",
+	&"under_bed": "res://content/hideables/hideable_under_bed.tscn",
+	&"behind_furniture": "res://content/hideables/hideable_behind_furniture.tscn",
+}
 const BLOCK_HEIGHT_M: float = 2.0
 const WALL_T_M: float = 0.2
 const DEFAULT_DOOR_W_M: float = 0.9
@@ -145,7 +152,30 @@ func _add_door_blockers() -> Array[Node3D]:
 		holder.add_child(block)
 		block.global_transform = slot.global_transform
 		made.append(block)
+	_add_hideable_volumes(holder, made)
 	return made
+
+
+## Um volume por esconderijo: a cena do tipo, na transformação do marcador, com o grupo de navegação (o colisor dela é
+## que corta a malha, como o da porta). O LevelSlots instancia a mesma cena no jogo.
+func _add_hideable_volumes(holder: Node3D, made: Array[Node3D]) -> void:
+	for node: Node in get_nodes_in_group(HIDEABLE_SLOT_GROUP):
+		var slot: Node3D = node as Node3D
+		if slot == null or not _scene.is_ancestor_of(slot):
+			continue
+		var hide_type: StringName = StringName(str(slot.get_meta(&"hide_type", "")))
+		if not HIDEABLE_SCENES.has(hide_type):
+			_fail("esconderijo %s com hide_type desconhecido '%s'" % [slot.name, hide_type])
+			continue
+		var packed: PackedScene = load(str(HIDEABLE_SCENES[hide_type])) as PackedScene
+		if packed == null:
+			_fail("não carregou a cena do esconderijo " + str(hide_type))
+			continue
+		var volume: Node3D = packed.instantiate() as Node3D
+		volume.add_to_group(NAV_GROUP)
+		holder.add_child(volume)
+		volume.global_transform = slot.global_transform
+		made.append(volume)
 
 
 ## Diagnóstico com os vãos abertos: o centro de cada vão tem de estar sobre a malha e a faixa livre tem de passar

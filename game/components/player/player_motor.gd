@@ -306,6 +306,13 @@ func get_stance() -> Enums.Stance:
 	return _stance
 
 
+## Restauração de checkpoint (F5-005c, COMPONENT_CONTRACTS §12, passo 7): põe a postura gravada. A postura gravada já era
+## válida no lugar gravado, então não há checagem de teto; a entrada não é consultada. Emite stance_changed como qualquer
+## mudança de postura. Chamado pelo CheckpointManager, pelo motor do jogador (PlayerRoot.get_motor()).
+func set_stance_for_restore(stance: Enums.Stance) -> void:
+	_set_stance(stance)
+
+
 func get_gait() -> Enums.Gait:
 	return _gait
 

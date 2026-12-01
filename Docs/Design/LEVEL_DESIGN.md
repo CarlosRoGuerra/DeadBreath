@@ -1,12 +1,12 @@
-# LEVEL DESIGN — DEAD BREATH
+﻿# LEVEL DESIGN — DEAD BREATH
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.2 (F5-001, 2026-12-01) — **greybox aprovado pelo usuário em 2026-12-01, com dois ajustes (rota longa e luz da lavanderia), já aplicados** |
+| Versão | 0.3 (F5-007a, 2026-12-01) — **cena jogável do capítulo 1 montada (ch1_slice.tscn): checkpoints, ligações de objetivo, esconderijos como cenas, pistas e fim do slice** |
 | Responsável | Level Designer |
 | Estado | Greybox aprovado. Nada aqui tem arte final (greybox só, MASTER §6.7 e ART_DIRECTION §8). A aprovação libera a F5-006 sobre esta planta. |
 | Fontes | MASTER_PROMPT §3, §6.7, §9.7, §10; TASK_BOARD §4e (D5-03, F5-001); GAME_DESIGN_DOCUMENT §2, §5, §6, §8; NARRATIVE §6 (capítulo 1); ART_DIRECTION §3, §6, §7; AUDIO_DESIGN §2 (salas acústicas); COMPONENT_CONTRACTS §3, §6, §8, §9; ENEMY_AI; KNOWN_ISSUES GAME-003, GAME-011, GAME-013, GAME-018, GAME-019 |
-| Arquivos | `game/content/levels/ch1_terreo.tscn` (gerado), `game/content/levels/ch1_terreo_navmesh.tres` (assada), `tools/level/gen_ch1_terreo.py`, `tools/level/bake_ch1_navmesh.gd`, `tools/level/capture_ch1.gd` |
+| Arquivos | `game/content/levels/ch1_terreo.tscn` (gerado), `game/content/levels/ch1_terreo_navmesh.tres` (assada), `game/content/levels/ch1_slice.tscn` (cena jogável, §15 a §22), `tools/level/gen_ch1_terreo.py`, `tools/level/bake_ch1_navmesh.gd`, `tools/level/capture_ch1.gd` |
 
 ## 1. Escopo do nível
 
@@ -124,6 +124,8 @@ Histórico da lavanderia: na v0.1, sem luz de lua, a vista de jogador ficou entr
 GAME-003 (sandbox clara demais, 87% a 90%) fica resolvido para este nível no greybox. A medição da janela foi feita pela captura, não pelos testes headless, que não rasterizam (ver §12).
 
 ## 6. Esconderijos
+
+> v0.3 (F5-007a): as posições desta tabela são as do greybox da v0.2. Na cena jogável, os esconderijos são cenas com volume próprio, em outras origens; ver §19.
 
 Três marcadores do grupo `hideable_slot`, com metadados `hide_type`, `persist_id` e `approach` (ponto caminhável de onde se entra):
 
@@ -262,3 +264,104 @@ Próximos passos fora deste nível (não são pendências deste agente): a F5-00
 - F5-001 (2026-11-30): planta, malha, links e marcadores do térreo do capítulo 1; testes de estrutura e de navegação; capturas com janela para o sub-gate. Versão 0.1.
 - Correções durante a implementação: parede faltando entre o banheiro e a despensa (um atalho que a rota B usava, achado pelo teste de duas rotas); calibração de luz (lâmpada da sala de 0,9 para 0,3 e de quarto, corredor, cozinha e hall de 0,8–0,9 para 0,4–0,45).
 - Pendências registradas: GAME-013 e GAME-018 (estabilidade da malha, §13, ponto 6 e pedido da F5-005b); TEST-006 (suíte padrão acima de 10 s; a parte deste nível é pequena, o restante vem de outros testes).
+
+## 15. Cena jogável (F5-007a)
+
+`game/content/levels/ch1_slice.tscn` é a cena jogável do capítulo 1 (a main_scene é troca do Director). Monta o térreo (`ch1_terreo.tscn`, com o jogador no PlayerSpawn) e os sistemas do slice, na mesma convenção de `sandbox_playable.tscn` e `sandbox_ia.tscn`:
+
+| Nó | Componente | Papel |
+|---|---|---|
+| `Level` | `ch1_terreo.tscn` | o térreo (greybox, arte de F5-006, malha, marcadores) e o jogador no PlayerSpawn |
+| `LevelSlots` | `level_slots.gd` (spawn_enemies = true) | instancia portas, pickups, esconderijos e o Observer nos marcadores (as pistas são pontos da própria cena, §19) |
+| `LevelObjectiveWiring` | `level_objective_wiring.gd` | liga os gatilhos de objetivo (§17) |
+| `ObjectiveManager` | `objective_manager.gd` (persist_id `objectives_ch1`) | três definições: ch1_listen_message, ch1_find_key, ch1_exit_house |
+| `CheckpointManager` e 3 `CheckpointTrigger` | persistência (F5-005b) | checkpoints do capítulo (§16) |
+| `CaptureScreen`, `AdaptiveMusic`, `ObjectiveHint`, `InventoryPanel` | UI e música | como nas cenas da sandbox (`AdaptiveMusic` com `bind_player_monitor`) |
+| `SliceEnd` | `slice_end_screen.gd` | tela de fim, só texto (§18) |
+| `AcousticWorld`, `BreathingAudio`, `NoiseAudioRouter`, `RainAmbience`, `CameraEffects`, `Subtitles`, `PauseMenu` | suporte, como `sandbox_playable` | o jogador precisa do AcousticWorld do nível (ruído, ouvido, susto) |
+
+Não entram: `DebugOverlay`, `BalancePanel` e `AcousticDebugView` (ferramentas de desenvolvimento; a sandbox continua com elas). A ação Tab do inventário depende de `project.godot`, que é do Director.
+
+**Mudanças no térreo (v0.3):** o greybox sólido do guarda-roupa, da cama (e dos pés) e da estante saiu. No lugar, os esconderijos trazem o próprio volume de colisão (§19). A malha foi reassada com esses volumes: o assador `bake_ch1_navmesh.gd` põe a cena de cada esconderijo na malha, do mesmo jeito que faz com os vãos das portas. Resultado: 179 polígonos antes de fechar os vãos e 103 depois (doze vãos fechados: nove portas e três esconderijos). Os props de ambientação da arte (F5-006) acompanharam os novos centros do guarda-roupa, da cama e da estante.
+
+## 16. Checkpoints
+
+Três gatilhos (`CheckpointTrigger`, área de 1,6 a 2,2 m de largura por 2 m de altura) gravam o checkpoint do capítulo no `CheckpointManager` do slice:
+
+| checkpoint_id | Onde (x; z) | Por quê |
+|---|---|---|
+| `ch1_inicio` | quarto, junto da porta do quarto, em (4,6; -8,2) | o início: a primeira gravação, antes de qualquer decisão. Se o jogador for capturado logo no começo, a recarga volta à porta do quarto, não ao PlayerSpawn. Fica a 2,2 m do guarda-roupa e a 3,2 m da cama (regra GAME-021, abaixo). |
+| `ch1_corredor` | corredor, em (7,0; -7,5) | o último ponto comum às duas rotas: antes de escolher a rota curta (corredor-hall) ou a longa (corredor-sala). Quem falha depois da escolha não refaz o trecho inicial. |
+| `ch1_hall` | hall, em (8,0; -1,8) | depois das duas chaves (a da cozinha e a da lavanderia levam ao hall) e antes da porta da frente e da saída. Protege a última decisão: se a porta já foi destrancada, a recarga a deixa destrancada, porque o estado do objetivo volta junto. |
+
+**Regra GAME-021 (F5-005c).** Nenhum gatilho de checkpoint fica a menos de 1,5 m de um esconderijo (medido do centro do gatilho à origem do esconderijo). Motivo: o `HidingComponent` não é salvo; um checkpoint feito com o jogador escondido voltaria com a respiração abafada, fora do esconderijo. O teste `test_nenhum_checkpoint_a_menos_de_1_5_m_de_um_esconderijo` confere a regra na cena. Distâncias atuais: `ch1_inicio` a 2,2 m do guarda-roupa; `ch1_corredor` a 3,4 m da estante; `ch1_hall` a mais de 5 m de qualquer esconderijo.\n\nRestauração (decisões de F5-005b, valem aqui): o pickup apanhado depois do checkpoint volta ao mundo; por isso `ch1_find_key` volta a ativo e a porta da frente volta a trancar (sincronização de §17). O apanhado antes continua apanhado.
+
+## 17. Ligações de objetivo
+
+`LevelObjectiveWiring` lê os marcadores `objective_trigger` (D5-06) e os liga. Não define objetivos (isso é da F5-004): só traduz fatos do mundo em eventos.
+
+| Marcador | Fato do mundo | Evento ou efeito |
+|---|---|---|
+| `pickup` (pickup_chave_cozinha) | pickup `house_key` apanhado (EventBus.item_picked, pelo persist_id) | `ch1_key_found_kitchen` |
+| `pickup` (pickup_chave_lavanderia) | idem | `ch1_key_found_service` |
+| `event_or` (ch1_find_key) | estado do objetivo | porta `door_entrada` destrancada enquanto `ch1_find_key` está concluído, trancada enquanto não está (também depois de uma restauração) |
+| `clue_read` (CLUE-C1-03) | secretária lida (ClueSpot, interativo) | `ch1_clue_c1_03_heard` |
+| `route_pass` curta | zona de 1,6 × 2 × 1,6 m no corredor, em (7,0; -3,8), antes da porta corredor-hall (só a rota curta passa) | guarda `short` |
+| `route_pass` longa | zona na lavanderia, em (3,0; -1,5) (só a rota longa passa) | guarda `long` |
+| `exit_zone` | zona de 1,2 m de raio no quintal, em (8,5; 1,5) | se `ch1_find_key` concluiu: `ch1_exit_reached_short_route` ou `ch1_exit_reached_long_route`, conforme a última passagem |
+
+Quando `ch1_exit_house` conclui, a `SliceEnd` mostra o fim (§18). Os sete gatilhos ficam ligados (`wired_count() == 7`).
+
+## 18. Fim do slice
+
+Tela de texto, sem botões (o Director decide o que vem depois). Textos provisórios, em pt-BR, em `slice_end_screen.gd`:
+
+- rota curta: "Você saiu pela rota curta. / Fim do slice do capítulo 1: THE INTRUSION.";
+- rota longa: "Você saiu pela rota longa. / Fim do slice do capítulo 1: THE INTRUSION.";
+- sem rota conhecida: "Você saiu da casa. / Fim do slice do capítulo 1: THE INTRUSION.".
+
+A tela não pausa o jogo (é texto sobre a cena). Sair sem a chave não conclui nada e não mostra o fim.
+
+## 19. Esconderijos, pistas e inimigo na cena
+
+**Esconderijos** (`LevelSlots`, grupo `hideable_slot`): a cena do tipo (`content/hideables/hideable_*.tscn`) é posta na origem do marcador. A origem é a frente, onde o jogador entra e onde a IA inspeciona (ponto de aproximação, que está no grupo de navegação).
+
+| persist_id | Tipo | Origem (x; y; z) | Rotação | Volume (z) |
+|---|---|---|---|---|
+| `hide_guarda_roupa_quarto` | wardrobe | (4,5; 0; -10,4) | 0 graus | de -11,32 a -10,4 (parede do quarto a 0,6 m) |
+| `hide_debaixo_cama_quarto` | under_bed | (1,4; 0; -8,6) | 0 graus | de -8,6 a -10,6: o vão sob o estrado (0,6 m de altura) |
+| `hide_atras_estante_sala` | behind_furniture | (4,4; 0; -5,38) | 90 graus | estante de -5,78 a -6,18; vão de 0,8 m até a parede (z -7,0) |
+
+O LevelSlots põe, à frente de cada abertura, um colisor na camada de interação (16), porque as cenas dos esconderijos não o trazem. Sem ele, o raio de interação (E) não acha o esconderijo. O remendo está no LevelSlots, e a correção definitiva é da cena do esconderijo (F5-002, §21).
+
+**Pistas** (`ClueSpot`, grupo `clue_spot`, colocadas na cena ch1_slice.tscn nas posições dos marcadores `clue_point`; o LevelSlots não as cria, para que a ligação de voz fique na cena):
+
+| clue_id | Tipo | Como é lida | subtitle_key | voice_id (provisória, F5-007b) | Texto proposto (NARRATIVE) |
+|---|---|---|---|---|---|
+| CLUE-C1-01 | overheard (sala) | ao entrar na área (3 x 2 x 3 m) | `clue.c1_01` | `voice_clue_c1_01_intruders` | [Invasor] Não é isso aqui, a coisa tá no painel. Lembra da planta? |
+| CLUE-C1-02 | photo (cozinha) | E, na porta da geladeira | `clue.c1_02` | (sem voz: só legenda) | [Foto] Família Teixeira num churrasco. Aurélio, com um caderno no bolso. |
+| CLUE-C1-03 | recording (sala) | E, na secretária | `clue.c1_03` | `voice_clue_c1_03_bianca` | [Secretária] Pai, o senhor não atende mais. Me liga. |
+| CLUE-C1-04 | overheard (corredor) | ao entrar na área | `clue.c1_04` | `voice_clue_c1_04_rocha` | [Rocha] Essa casa tem rota de fuga. Não fica parado na porta. |
+
+Cada pista é lida uma vez por partida. O `ClueSpot` (L2) só emite o sinal `clue_triggered` (sem argumentos). A cena liga esse sinal ao `play()` de um `ClueVoicePlayer` (L3, do Audio Engineer) filho do próprio ponto, com `clue_sound_id` e `subtitle_key` definidos na cena. A voz é de **apresentação só**: não emite NoiseEvent e não passa pelo AcousticWorld, para o Observer não investigar a conversa roteirizada. CLUE-C1-03 é lida pela interação (secretária); CLUE-C1-01 e CLUE-C1-04 pela área, uma vez.
+
+Ligação na cena (`ch1_slice.tscn`): `Clue_CLUE_C1_01`, `Clue_CLUE_C1_03` e `Clue_CLUE_C1_04` com a conexão `clue_triggered -> ClueVoicePlayer.play`. CLUE-C1-02 (foto) não tem voz nem player. As vozes estão em `content/audio/voice_clues/` e as legendas `clue.c1_01`, `clue.c1_03` e `clue.c1_04` em `content/data/subtitles/subtitles_pt_br.json`. Falta a legenda `clue.c1_02` (foto, sem voz).
+**Observer:** o marcador `EnemySpawn_observer` (despensa, em (12,5; 0; -5,0)) vira o Observer no LevelSlots (perfil observer, route observer). Ele fica como filho do nível, não do marcador, porque a ronda (`patrol_point`) e as portas são achadas pelo pai (o escopo do EnemyController). A ronda tem sete pontos (§8).
+
+## 20. Montagem pelo Director (não feita aqui)
+
+- `main_scene` = `res://content/levels/ch1_slice.tscn` (troca do Director).
+- Ação `inventory` (Tab): project.godot, do Director (D5-07).
+
+## 21. Pendências e riscos
+
+- **Legenda da foto** (`clue.c1_02`, F5-007b): falta; a foto (CLUE-C1-02) não tem voz nem legenda hoje.
+- **Colisor de interação dos esconderijos** (F5-002): o LevelSlots põe o colisor como remendo. A correção definitiva é a cena do esconderijo trazer o colisor na camada 16.
+- **Estante e props:** a estante do greybox saiu. O prop visual de estante (1,6 m) é mais largo que o esconderijo atrás dela (vão de 0,8 m, 1,2 m de largura rotacionada). É só visual; a arte pode ajustar.
+- **Portas e checkpoint:** o estado das portas não é Saveable. A porta da frente é resincronizada pelo objetivo (§17); as outras voltam ao estado do nível, como nas outras cenas.
+- **Fim sem pausa:** o jogo continua depois do fim (a tela só cobre). Decisão do Director.
+- **TEST-006** (suíte padrão acima de 10 s) é do runner, não deste nível.
+
+## 22. Registro (v0.3)
+
+- v0.3 (2026-12-01, F5-007a, revisão com GAME-021 e voz de apresentação): gatilho `ch1_inicio` movido para (4,6; -8,2) e teste de 1,5 m dos esconderijos; ClueSpot com a ligação ao ClueVoicePlayer.\n- v0.3 (2026-12-01, F5-007a): cena jogável `ch1_slice.tscn`; `LevelSlots` com esconderijos, pistas e inimigo; `LevelObjectiveWiring`, `ClueSpot` e `SliceEndScreen` (cola nova em `components/world/` e `components/objectives/`); malha reassada com os volumes dos esconderijos; greybox sólido do guarda-roupa, da cama e da estante removido; props da arte realinhados.

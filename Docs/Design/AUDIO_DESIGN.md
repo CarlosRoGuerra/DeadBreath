@@ -108,3 +108,34 @@ acima de 45 dB:         ganho = min((percebido − 45)/4, +6)   (4:1 até o teto
 
 - **Escuta pelo usuário:** `tools\audio\audition.ps1` (corpo) e `tools\audio\audition.ps1 -Set world` (mundo). Decide BUG-013 (som do corpo), GAME-006 (sobreposição do chiado) e GAME-009 (limitador).
 - **F4:** música adaptativa, falas dos inimigos (VOICE) e sons corporais de inimigos no router (GAME-010).
+- **F5-007b:** o ClueVoicePlayer (§10) ainda não está nos pontos das pistas (Level Designer, F5-007a); a escuta das três vozes é do usuário.
+
+## 10. Vozes das pistas do capítulo 1 (F5-007b, provisórias)
+
+Decisão D5-10 (usuário, 2026-12-01): as conversas ouvidas (CLUE-C1-01 e C1-04) e a mensagem da secretária (C1-03) usam murmúrio procedural ininteligível no registro de cada falante, com a fala completa na legenda. As vozes reais entram depois, sem mudança de código: os ids de som e as chaves de legenda ficam estáveis.
+
+| `sound_id` | Pista | Falante(s) | Cena | Registro medido (-30 dB do pico) | Duração | Classe | Emissão proposta | Legenda |
+|---|---|---|---|---|---|---|---|---|
+| `voice_clue_c1_01_intruders` | CLUE-C1-01 | Vitor (118 Hz) e Nando (165 Hz), alternando | conversa ouvida na sala | 43 a 4 393 Hz | 5,33 s | conversa (RMS −24 dBFS) | 55 dB | `clue.c1_01` |
+| `voice_clue_c1_03_bianca` | CLUE-C1-03 | Bianca (212 Hz) | secretária eletrônica, aparelho na sala | 172 a 3 618 Hz | 3,72 s | alto-falante pequeno (RMS −32 dBFS) | 45 dB | `clue.c1_03` |
+| `voice_clue_c1_04_rocha` | CLUE-C1-04 | Rocha (102 Hz), tom de ordem | conversa ouvida no corredor | 43 a 4 178 Hz | 4,81 s | conversa (RMS −24 dBFS) | 60 dB | `clue.c1_04` |
+
+**Arquivos:** `game/content/audio/voice_clues/` (um WAV por pista, `<sound_id>_v1.wav`, PCM 16 bits, mono, 44,1 kHz, `manifest.json`). Gerador: `tools/audio/clue_voices_synth.py`. Só uma variação por pista: são três vozes, não um conjunto.
+
+**Síntese.** Reusa as primitivas de `world_synth.py` e `body_synth.py`, com três diferenças para fala à distância: a fonte glotal tem 24 harmônicos com amplitude 1/k^0,8 (o Observer usa 9 e 1/k^1,1, que deixa a fala escura demais para medir registro); os formantes F2 e F3 têm peso 0,9 e 0,6; e o ruído de aspiração fica centrado em 2,4 kHz. Cada sílaba tem uma consoante (oclusiva em rajada, fricativa ou nasal) e um núcleo vocal com contorno de altura: a frase cai no fim da afirmação e sobe na pergunta. Prosódia de fala, sem palavras reconhecíveis.
+
+**Secretária.** Banda de telefone em 4ª ordem (passa-alta de 330 Hz e passa-baixa de 2 900 Hz, dois estágios cada). O chiado de fita (−30 dB em relação à voz, centrado em 2,6 kHz) entra antes do corte, porque sai pelo mesmo alto-falante estreito. A classe é −8 dB em relação a uma conversa de mesma classe (`device_offset_db`).
+
+**Medida de registro.** Frequência mais baixa e mais alta cujo espectro médio (Welch, Hann, 1 024 amostras, 50 % de sobreposição) fica até 30 dB abaixo do pico. Com esse critério a secretária tem 79 % da largura da conversa mais larga, e as duas bordas caem (testado em -40 dB também). Os percentis de 5 % e 95 % da potência ficam no manifesto só como informação: com a energia concentrada nos formantes graves, não separam as classes.
+
+**Níveis de emissão (proposta, ainda não ligada).** A escala é a de `content/data/acoustics/noise_levels.tres`. As conversas usam `voice_talk_db` (55 dB), o mesmo nível de uma fala comum. Rocha dá uma ordem, mais firme que uma conversa e abaixo do grito (`voice_shout_db`, 75 dB): proposta de 60 dB, que pede um campo novo (`voice_order_db`) em `sim/acoustics/noise_levels.gd`. A secretária é uma fonte pequena: 45 dB, 10 dB abaixo de uma conversa. O volume de jogo continua vindo do nível percebido (§1), e a classe dos arquivos já traz as diferenças de nível de origem.
+
+**Textos.** A fala completa está em `subtitles_pt_br.json`, uma linha por falante. A NARRATIVE dá as falas entre aspas; não foi preciso redigir conteúdo novo. Só a divisão de CLUE-C1-01 entre Vitor e Nando é escolha de autoria (a NARRATIVE não diz quem fala), e os sinais de pontuação foram acrescentados.
+
+**Reprodução (ClueVoicePlayer, L3, `game/presentation/audio/clue_voice_player.gd`).** Nó 3D na pista, com `clue_sound_id` e `subtitle_key` exportados. Carrega o clipe pelo manifesto de `voice_clues/` (próprio carregador; WorldClips e NoiseAudioRouter não mudam). `play()` toca num AudioStreamPlayer3D filho, sem atenuação nativa, no barramento `bus` (Master por padrão), e pede a legenda ao EventBus (`subtitle_requested`, com duração mínima de 1,5 s). Não repete enquanto toca; emite `finished`. **Áudio só de apresentação** (decisão do Director, GAME-017): não emite NoiseEvent e não passa pelo AcousticWorld, então o Observer não ouve a conversa roteirizada. Os dB propostos acima são o volume relativo de reprodução; o RMS do arquivo já traz a diferença entre conversa e secretária. Id desconhecido: Log.error e nada toca. Testes: `tests/integration/audio/test_clue_voice_player.gd`.
+
+**Caminho para gravação real.** (1) Gravar ou obter CC0 (D-06, com registro em `ASSET_LICENSES.md`) e salvar em `game/content/audio/voice_clues/<sound_id>_v1.wav`, com o mesmo nome; (2) abrir o projeto no Godot (`--import`), depois `python tools/audio/clue_voices_synth.py --patch-imports` e outro `--import`; (3) atualizar no manifesto a duração, o RMS, o pico, o registro e o sha256 do arquivo novo (os testes de manifesto e de sha256 reprovam se não bater); (4) manter a legenda e o id de som. A troca não exige mudança de código.
+
+**Testes:** `tests/integration/audio/test_clue_voices_manifest.gd` (manifesto × disco, sha256, importação, formato, duração ≤ 45 s, pico, registro e emissão da secretária) e `tests/unit/audio/test_clue_subtitles.gd` (chaves, formato `[Falante] texto`, falantes contra o manifesto). Geração bit a bit: `python tools/audio/check_regen.py --set clues`.
+
+**Limitações.** Não foi ouvido pelo autor: a avaliação é objetiva (espectro, duração, níveis). A fala sintética ainda tem a maior parte da energia abaixo de 1 kHz, então o registro absoluto não representa uma voz real; o teste compara só as duas classes entre si. A secretária não tem o bipe de início de mensagem. A legenda `clue.c1_01` tem duas linhas, e a regra de `tests/unit/ui/test_legendas_tabela.gd` (F3-006) ainda não cobre chaves `clue.*` (ver o relatório da F5-007b).

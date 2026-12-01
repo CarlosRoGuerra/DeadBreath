@@ -230,7 +230,9 @@ func _apply(state: Dictionary, player: PlayerRoot, checkpoint_id: StringName) ->
 	Log.info(CAPTURE_LOG, _step_text(6, "objetivos restaurados"))
 	_restore_player(player, state["player"], rng)
 	var world: Dictionary = state["world"]
+	_release_hand(player)
 	var applied: int = SaveableRegistry.load_all(scope(), world, exclude)
+	_regrab(player, world)
 	_restore_pickups(state)
 	Log.info(CAPTURE_LOG, _step_text(7, "mundo e jogador restaurados (%d saveables)" % applied))
 	var enemies: Dictionary = state["enemies_initial_state"]
@@ -248,8 +250,7 @@ func _restore_player(player: PlayerRoot, data: Dictionary, rng: Dictionary) -> v
 	var yaw: float = data["rotation_y"]
 	player.rotation.y = yaw
 	var stance: int = int(data["stance"])
-	if int(player.get_motor().get_stance()) != stance:
-		Log.warn(LOG_CATEGORY, "postura %d não restaurada: PlayerMotor não tem API pública de postura (lacuna da F5-005b, depende da F5-002)" % stance)
+	player.get_motor().set_stance_for_restore(stance as Enums.Stance)
 	var physiology_data: Dictionary = (data["physiology"] as Dictionary).duplicate()
 	physiology_data[RNG_STATE_FIELD] = str(int(rng[PHYSIOLOGY_RNG_KEY]))
 	player.get_physiology().from_dict(physiology_data)
@@ -277,6 +278,33 @@ func _restore_pickups(state: Dictionary) -> void:
 		if pickup != null and quantities.has(persist_id):
 			var quantity: int = int(quantities[persist_id])
 			pickup.quantity = quantity
+
+
+## Arremessáveis (F5-005c): se o jogador tem um na mão, solta antes de restaurar o mundo (sem isso, o objeto ficaria em dois
+## lugares). Com a mão presa (sem espaço para soltar), avisa e o objeto continua na mão.
+func _release_hand(player: PlayerRoot) -> void:
+	var hold: PlayerHold = player.get_hold()
+	if hold == null or not hold.is_holding():
+		return
+	var held: Throwable = hold.get_held()
+	if not hold.drop_held():
+		Log.warn(LOG_CATEGORY, "mão presa: '%s' não pode ser solto; a restauração não o move" % held.persist_id)
+
+
+## Depois do mundo: se o checkpoint gravou um arremessável na mão, a mão o pega de volta (uma vez, sem duplicar).
+func _regrab(player: PlayerRoot, world: Dictionary) -> void:
+	var hold: PlayerHold = player.get_hold()
+	if hold == null:
+		return
+	for node: Node in _scope_nodes(Throwable.SAVEABLE_GROUP):
+		var item: Throwable = node as Throwable
+		if item == null or not world.has(item.persist_id):
+			continue
+		var item_state: Dictionary = world[item.persist_id]
+		if not bool(item_state.get("held", false)):
+			continue
+		if not hold.try_pick(item):
+			Log.warn(LOG_CATEGORY, "'%s' estava na mão no checkpoint, mas a mão está ocupada; fica livre" % item.persist_id)
 
 
 func _respawn(record: Dictionary) -> Pickup:

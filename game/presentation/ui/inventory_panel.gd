@@ -100,6 +100,16 @@ func toggle() -> void:
 		open()
 
 
+## Ação "inventory" (Tab por padrão, remapeável; D5-07, Director na F5-007): abre e fecha o painel.
+const TOGGLE_ACTION: StringName = &"inventory"
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(TOGGLE_ACTION) and not event.is_echo():
+		toggle()
+		get_viewport().set_input_as_handled()
+
+
 ## Reconstrói a lista a partir do inventário do jogador: um botão por item com unidades > 0.
 func refresh() -> void:
 	for child: Node in _list.get_children():
