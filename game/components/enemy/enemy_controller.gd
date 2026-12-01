@@ -236,6 +236,16 @@ func patrol_route() -> PackedVector3Array:
 	return _route
 
 
+## Estado do RNG do inimigo (cérebro e amostragem de busca) para o snapshot (F5-005a, D5-02). Inteiro de 64 bits.
+func get_rng_state() -> int:
+	return _rng.state
+
+
+## Restaura o estado do RNG. Chamar depois de reset_to, que volta o RNG à semente (COMPONENT_CONTRACTS §12, passo 8).
+func set_rng_state(state: int) -> void:
+	_rng.state = state
+
+
 ## Último lote de percepts montado (teste e depuração). Vazio antes do primeiro tick.
 func last_batch() -> PerceptBatch:
 	return _last_batch

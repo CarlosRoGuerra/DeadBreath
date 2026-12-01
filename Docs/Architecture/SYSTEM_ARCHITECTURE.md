@@ -173,7 +173,8 @@ Física a 60 Hz. `process_physics_priority`: valores menores rodam antes.
 ## 8. Persistência e checkpoints (ADR-007)
 
 - Entidades persistentes: grupo `saveable`, `persist_id` único por nível, `save_state()` / `load_state()`.
-- O snapshot é completo: jogador, fisiologia (inclui `exertion_ema`), inventário, objetivos, mundo, `EnvironmentState`, pickups consumidos por ID e **estado de cada RNG** (como string).
+- O snapshot é completo: jogador, fisiologia (inclui `exertion_ema`), inventário, objetivos, mundo, `EnvironmentState`, pickups consumidos por ID e **estado de cada RNG**.
+- Formato (D5-02, F5): envelope JSON legível com o estado de simulação em base64 de `var_to_bytes`, conferido por SHA-256 e lido com `bytes_to_var` (sem objetos). Valores exatos (o JSON mudava 96% dos doubles: ARCH-001). Detalhes em DATA_STRUCTURES §6.
 - Inimigos voltam ao `EnemyInitialState` do checkpoint, não à posição do momento da captura.
 - O `SaveService` (L0) faz I/O genérico com escrita atômica. O `CheckpointManager` (L2) monta e aplica o snapshot.
 
@@ -268,6 +269,8 @@ As medições começam na F4 (primeira cena com IA), e não só na F7.
 | Snapshot com `schema_version` maior que o suportado | Recusa carregar, registra `Log.error` e mantém o checkpoint anterior | PER-08 |
 | Snapshot com versão menor | Aplica migrações em sequência; sem migração disponível, recusa | PER-08 |
 | JSON corrompido ou ausente | `SaveService.read_json` retorna `{}` com log; o jogo oferece reinício do capítulo | PER-08 |
+| Payload com hash diferente, base64 inválido, codificação desconhecida ou estado que não é `Dictionary` (D5-02) | Tratado como snapshot corrompido: recusa carregar, `Log.error` e o mesmo caminho do JSON corrompido | PER-08 |
+| `engine_version` com `major.minor` diferente da build (D5-02) | Recusa carregar sem migração registrada; `Log.error` | PER-08 |
 | Falha de gravação | Escrita atômica (`.tmp` e depois renomeia); o arquivo anterior permanece válido; `Log.error` | PER-09 |
 | `.tres` de config ausente | Falha imediata em build de debug (`assert`); em produção usa padrões do código e registra erro | ARC-07 |
 | `persist_id` vazio ou duplicado | Falha no teste ARC-02; em runtime, `Log.error` e a entidade não é salva | ARC-02 |

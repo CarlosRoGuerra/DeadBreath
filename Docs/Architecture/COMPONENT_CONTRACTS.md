@@ -748,6 +748,18 @@ class_name Inventory extends Node                 ## L2, adaptador; é Saveable
 
 **Invariantes:** INV-INV-1 quantidade nunca negativa; INV-INV-2 capacidade nunca excedida; INV-INV-3 `from_dict(to_dict())` é idempotente.
 
+**API real da F5-003 (D5-07):**
+- O L2 se chama `InventoryComponent` (nome da F2, no `player.tscn`), não `Inventory`. Ele é Saveable, nos grupos `inventory` e `saveable`.
+- `InventoryComponent`: `get_doses`, `get_count`, `accept_count`, `knows_item`, `check_use`, `use`, `save_state`, `load_state`; sinais `inventory_changed` e `state_loaded`.
+- `InventoryModel`:
+  - capacidade em slots, pilha até `max_stack`;
+  - cargas totais por item (unidades = teto de cargas / cargas por unidade);
+  - `use(item_id)` sem cooldown: o cooldown da bombinha é da fisiologia (DATA §1.7);
+  - acréscimos `accept_count`, `check_use`, `charges`, `slots_used` e o sinal `changed`.
+- `PlayerRoot.use_item(item_id) -> ItemUseResult`. Ordem: motivo da recusa, efeito na fisiologia (bombinha: `apply_medication`; água: `PhysiologyComponent.apply_consumable`, GAME-005), consumo. Recusa não consome.
+- `Pickup` acha o inventário pelo grupo `inventory`. O que não cabe fica no mundo; id fora do catálogo é recusado com `Log.error`.
+- `InventoryPanel` (L3) é posto na cena do nível (F5-007), com a ação `inventory` (Tab, aprovada) no remapeamento.
+
 ## 11. Objetivos (L1/L2) — Gameplay Engineer — Fase 5
 
 ```gdscript
@@ -762,7 +774,9 @@ func from_dict(data: Dictionary) -> void
 class_name ObjectiveManager extends Node           ## L2; é Saveable
 ```
 
-Rotas alternativas: um objetivo tem várias condições de conclusão (OR); cada uma tem pré-requisitos (AND).
+Rotas alternativas (D5-05, F5-004): o objetivo fica ACTIVE quando todos os `prerequisites` estão COMPLETED (AND) e conclui com qualquer evento de `completion_events` (OR). Evento com o objetivo LOCKED ou já COMPLETED não tem efeito. Recompensas saem uma vez. Pré-requisito próprio por condição (`completion_conditions`) fica para a F6, se um capítulo precisar; o slice não precisa (as duas saídas têm o mesmo pré-requisito).
+
+**API da F5-004:** `ObjectiveManager` (L2, Saveable) com `notify_event(event_id) -> Array[StringName]` e os sinais próprios `objective_changed(id, status)`, `objective_reward_due(id, item_id)` e `objectives_restored()`; espelha `EventBus.objective_updated`. `ObjectiveTrigger` (L2) liga `Interactable.interacted` ou `Area3D.body_entered` (ator no grupo `player`) ou `fire()` a um evento. `ObjectiveHint` (L3) mostra o objetivo principal ativo. Texto do objetivo: chave `objective.<id>` (D5-05). Estado salvo: `{"status": {id: nome do status}, "rewarded": [ids]}`.
 
 ## 12. Checkpoint e persistência — Software Architect — Fase 5
 
@@ -791,6 +805,32 @@ func restore_last() -> void
 8. `EnemyController.reset_to()` para cada inimigo; restaurar o estado do RNG; liberar o input
 
 O tratamento de erros (snapshot inválido, versão desconhecida, falha de gravação) está em SYSTEM_ARCHITECTURE §14.
+
+**API da F5-005a (D5-02; Director no papel de Software Architect):**
+
+```gdscript
+## L1 sim/persistence/
+class_name SnapshotSchema extends RefCounted
+const SCHEMA_VERSION: int = 1
+static func build_envelope(chapter_id, checkpoint_id, timestamp_utc: String, engine_version: String, state: Dictionary) -> Dictionary
+static func open_envelope(envelope: Dictionary, build_engine_version: String) -> SnapshotOpenResult
+static func payload_sha256(bytes: PackedByteArray) -> String
+static func engine_version_string(info: Dictionary) -> String   ## a partir de Engine.get_version_info()
+static func is_plain(value: Variant) -> bool                    ## só tipos nativos
+class_name SnapshotOpenResult extends RefCounted                 ## reason (OK ou motivo), state, schema_version, chapter_id, checkpoint_id, timestamp_utc
+
+## L2 components/persistence/
+class_name SaveableRegistry extends RefCounted
+static func collect(scope: Node) -> Array[Node]                 ## Saveables válidos do escopo, ordenados por persist_id
+static func save_all(scope: Node, exclude: Array[StringName] = []) -> Dictionary   ## { persist_id: save_state() }
+static func load_all(scope: Node, states: Dictionary, exclude: Array[StringName] = []) -> int
+
+## Estado dos RNG (inteiros de 64 bits)
+AcousticWorld: func get_rng_states() -> Dictionary; func set_rng_states(states: Dictionary)   ## "weather", "acoustics"
+EnemyController: func get_rng_state() -> int; func set_rng_state(state: int)                   ## depois de reset_to
+```
+
+persist_id vazio ou repetido no escopo: `Log.error` e a entidade fica fora do snapshot (com repetição, nenhuma das duas). O estado do clima do AcousticWorld (relógio, trovão) entra como Saveable na F5-005b.
 
 ## 13. Dificuldade (L1/L2) — AI Engineer — Fase 6
 

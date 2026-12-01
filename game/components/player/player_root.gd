@@ -6,8 +6,10 @@ extends CharacterBody3D
 ## Ordem do tick: process_physics_priority = -90 (SYSTEM_ARCHITECTURE §6; COMPONENT_CONTRACTS §1):
 ##   motor.step → inputs → physiology.step → apply_limits(physiology.get_coupling()) → breath_emitter.step(snapshot)
 ##   → interaction.step(steadiness). O BreathEmitter é o produtor único dos sons do corpo (F2-006b, §6.3).
-## Uso da bombinha (F2-005, tecla use_item / Q): try_use_inhaler() consome uma dose do inventário e aplica o efeito na
-## fisiologia. Os sinais item_use_failed e inhaler_used são para a apresentação (viewmodel, UI e som).
+## Uso de itens (F5-003): use_item(id) confere o motivo (sem cargas, sem uso), aplica o efeito na fisiologia (o cooldown
+## da bombinha é de lá, DATA §1.7) e só então consome a carga no inventário. Recusa não consome nada e emite item_use_failed.
+## Tecla use_item (Q) = a bombinha (try_use_inhaler). Os sinais item_use_failed e inhaler_used são para a apresentação.
+## Água (GAME-005): consumível pela fisiologia (apply_consumable), consome uma unidade do inventário.
 ## Sons do próprio jogador (F3-004): passos e corrida (motor.footstep → FootNoise), queda (landed, acima de
 ## fall_noise.min_fall_speed_mps). Arremessáveis: a mão (PlayerHold), tecla throw.
 ## Ameaça e susto (F4-009, D4-01): o PlayerThreatMonitor é a fonte da ameaça (get_threat_source) e recebe os sons do
@@ -22,10 +24,12 @@ const HEADLESS_DISPLAY_NAME: String = "headless"
 ## Grupo usado pelo menu de pausa para devolver o controle ao jogador (captura do mouse).
 const PLAYER_GROUP: StringName = &"player"
 const INHALER_ITEM: StringName = &"inhaler"
+const WATER_ITEM: StringName = &"water"
 ## Altura do marcador do tronco em relação à altura dos olhos (o tronco fica a meia altura da cabeça).
 const TORSO_HEIGHT_RATIO: float = 0.5
 
-## Uso da bombinha falhou: &"no_doses" (sem cargas) ou &"cooldown" (em cooldown; nada é consumido).
+## Uso de item falhou: &"no_doses" (sem cargas), &"cooldown" (bombinha em cooldown), &"no_profile" ou &"not_usable".
+## Nada é consumido em nenhum dos casos.
 signal item_use_failed(reason: StringName)
 ## Bombinha usada com sucesso (uma dose consumida). A apresentação e o som se ligam aqui.
 signal inhaler_used()
@@ -69,6 +73,7 @@ func _ready() -> void:
 	_interaction.setup(_camera, self)
 	_motor.landed.connect(_on_motor_landed)
 	_inventory.doses_changed.connect(_on_doses_changed)
+	_inventory.state_loaded.connect(_on_inventory_state_loaded)
 	# Sons involuntários do corpo: a fisiologia decide, o BreathEmitter emite (integração F2-006b, Director).
 	_physiology.cough_warning.connect(_breath.emit_cough_warning)
 	_physiology.coughed.connect(_breath.emit_cough)
@@ -128,22 +133,46 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Usa uma dose da bombinha. Falha sem consumir nada se não há doses ou se a bombinha está em cooldown.
+## Usa uma dose da bombinha (tecla Q). Falha sem consumir nada se não há doses ou se a bombinha está em cooldown.
 func try_use_inhaler() -> bool:
-	if _inventory.get_doses(INHALER_ITEM) <= 0:
-		item_use_failed.emit(&"no_doses")
-		return false
-	if inhaler_profile == null:
-		Log.error(&"player", "PlayerRoot sem inhaler_profile; a bombinha não é usada")
-		item_use_failed.emit(&"no_profile")
-		return false
-	if not _physiology.apply_medication(inhaler_profile):
-		item_use_failed.emit(&"cooldown")
-		return false
-	_inventory.consume_dose(INHALER_ITEM)
-	_on_inhaler_used()
-	inhaler_used.emit()
-	return true
+	return use_item(INHALER_ITEM).success
+
+
+## Usa um item do inventário (F5-003). Ordem: motivo da recusa (sem cargas, sem uso) → efeito (fisiologia) → consumo.
+## Recusa não consome nada e emite item_use_failed com o motivo.
+func use_item(item_id: StringName) -> ItemUseResult:
+	var reason: StringName = _inventory.check_use(item_id)
+	if reason == ItemUseResult.OK:
+		reason = _apply_effect(item_id)
+	if reason != ItemUseResult.OK:
+		item_use_failed.emit(_failure_signal_reason(reason))
+		return ItemUseResult.new(reason, 0)
+	var result: ItemUseResult = _inventory.use(item_id)
+	if item_id == INHALER_ITEM:
+		_on_inhaler_used()
+		inhaler_used.emit()
+	return result
+
+
+## Efeito do item na fisiologia. OK = aplicado. Sem efeito ligado (água, objetos): NOT_USABLE.
+func _apply_effect(item_id: StringName) -> StringName:
+	if item_id == INHALER_ITEM:
+		if inhaler_profile == null:
+			Log.error(&"player", "PlayerRoot sem inhaler_profile; a bombinha não é usada")
+			return &"no_profile"
+		if not _physiology.apply_medication(inhaler_profile):
+			return ItemUseResult.COOLDOWN
+		return ItemUseResult.OK
+	if item_id == WATER_ITEM:
+		return ItemUseResult.OK if _physiology.apply_consumable(&"water") else ItemUseResult.NOT_USABLE
+	return ItemUseResult.NOT_USABLE
+
+
+## Nome do motivo no sinal item_use_failed (a apresentação e os testes da F2 usam &"no_doses")
+func _failure_signal_reason(reason: StringName) -> StringName:
+	if reason == ItemUseResult.EMPTY:
+		return &"no_doses"
+	return reason
 
 
 func get_inventory() -> InventoryComponent:
@@ -159,6 +188,11 @@ func _on_inhaler_used() -> void:
 func _on_doses_changed(item_id: StringName, doses: int) -> void:
 	if item_id == INHALER_ITEM:
 		_physiology.set_medication_charges(doses)
+
+
+## Estado do inventário carregado (checkpoint): as cargas da bombinha voltam à fisiologia sem sinal por item.
+func _on_inventory_state_loaded() -> void:
+	_physiology.set_medication_charges(_inventory.get_doses(INHALER_ITEM))
 
 
 ## Repassa os limites da fisiologia ao motor (só reduzem; MOT-INV-3).

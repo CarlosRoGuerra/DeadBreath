@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ObjectiveDefinition" format=3]
+
+[ext_resource type="Script" path="res://sim/objectives/objective_definition.gd" id="1_objdef"]
+
+[resource]
+script = ExtResource("1_objdef")
+id = &"ch1_exit_house"
+kind = &"main"
+prerequisites = Array[StringName]([&"ch1_find_key"])
+completion_events = Array[StringName]([&"ch1_exit_reached_short_route", &"ch1_exit_reached_long_route"])
+reward_items = Array[StringName]([])

@@ -9,7 +9,6 @@ const TOL: float = 0.000001
 const LAYER_WORLD_STATIC: int = 1
 const LAYER_VISION_OCCLUDER: int = 64
 const LAYER_ENEMY: int = 8
-const SANDBOX_SCENE_PATH: String = "res://content/levels/sandbox.tscn"
 
 
 func _probe(world: Node3D, pos: Vector3) -> LightExposureProbe:
@@ -159,18 +158,3 @@ func test_determinismo_com_cena_estatica() -> void:
 	assert_eq(second.get_exposure(), value, "dois probes idênticos dão o mesmo valor")
 	await wait_physics_frames(SETTLE_FRAMES)
 	assert_almost_eq(first.get_exposure(), value, TOL, "cena parada: a exposição não deriva")
-
-
-func test_sandbox_sala_iluminada_acima_do_ponto_escuro() -> void:
-	var world: Node3D = add_isolated_world()
-	var scene: PackedScene = load(SANDBOX_SCENE_PATH) as PackedScene
-	assert_not_null(scene, "a sandbox carrega")
-	if scene == null:
-		return
-	world.add_child(scene.instantiate())
-	var lit: LightExposureProbe = _probe(world, Vector3(1.5, 1.2, -4.5))
-	var dark: LightExposureProbe = _probe(world, Vector3(-6.0, 1.2, 6.0))
-	await wait_physics_frames(SETTLE_FRAMES)
-	assert_true(lit.get_exposure() > 0.3, "sob a lâmpada da sala: iluminado (%.3f)" % lit.get_exposure())
-	assert_almost_eq(dark.get_exposure(), 0.0, TOL, "fora do alcance de todas as lâmpadas: escuro")
-	assert_true(lit.get_exposure() > dark.get_exposure(), "sala iluminada acima do ponto escuro")

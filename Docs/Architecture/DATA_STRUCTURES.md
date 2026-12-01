@@ -503,7 +503,7 @@ class_name ItemCatalog extends Resource
 class_name ItemUseResult extends RefCounted
 var success: bool
 var consumed: int
-var reason: StringName                ## &"ok", &"cooldown", &"empty", &"not_usable"
+var reason: StringName                ## &"ok", &"cooldown", &"empty", &"not_usable" (constantes OK, COOLDOWN, EMPTY, NOT_USABLE; D5-07)
 
 class_name ObjectiveDefinition extends Resource
 @export var id: StringName
@@ -512,6 +512,8 @@ class_name ObjectiveDefinition extends Resource
 @export var completion_events: Array[StringName]
 @export var reward_items: Array[StringName]
 ```
+
+D5-05 (F5-004): o texto do objetivo usa a chave `objective.<id>` (como as legendas), sem campo próprio. `prerequisites` vale para o objetivo inteiro (AND) e `completion_events` são alternativas (OR).
 
 ## 5. Interação e ameaça
 
@@ -530,7 +532,9 @@ var heard_factor: float
 var in_chase: bool
 ```
 
-## 6. Snapshot de checkpoint (JSON, `schema_version` 1)
+## 6. Snapshot de checkpoint (`schema_version` 1; decisão D5-02)
+
+**Envelope (JSON legível, gravado pelo `SaveService` com escrita atômica):**
 
 ```json
 {
@@ -538,31 +542,39 @@ var in_chase: bool
   "chapter_id": "ch1_intrusion",
   "checkpoint_id": "ch1_cp_kitchen",
   "timestamp_utc": "2026-11-20T03:12:00Z",
-  "rng_states": { "physiology": "8817263540012345", "acoustics": "1029384756", "ai_observer": "5647382910" },
-  "player": {
-    "position": [0.0, 0.0, 0.0], "rotation_y": 0.0, "stance": "STAND",
-    "physiology": {
-      "stamina": { "value": 80.0, "exhausted": false, "regen_delay_remaining": 0.0 },
-      "stress": { "value": 20.0, "time_since_threat": 6.0 },
-      "respiratory": {
-        "severity": 0.1, "exertion_ema": 0.05, "state": "NORMAL", "state_dwell": 12.0, "peak_severity": 0.1,
-        "pending_cough_in": -1.0, "cough_cooldown_remaining": 0.0,
-        "relief_strength": 0.0, "relief_remaining": 0.0, "reduction_remaining": 0.0, "medication_cooldown_remaining": 0.0,
-        "consumable_effects": { "medication_tablet": 0.0, "water": 0.0 }
-      }
-    }
-  },
-  "inventory": [ { "item_id": "inhaler", "quantity": 1, "charges": 3 } ],
-  "objectives": { "find_car_keys": "ACTIVE", "check_phone_line": "COMPLETED" },
-  "world": { "door_kitchen_back": { "state": "LOCKED" }, "light_hall_1": { "on": false } },
-  "environment_state": { "blocked_doors": ["door_front"], "lights_off": ["light_hall_1"], "route_overrides": {} },
-  "consumed_pickups": [ "pickup_inhaler_bathroom" ],
-  "enemies_initial_state": { "observer": "res://content/levels/ch1/observer_cp_kitchen.tres" },
-  "difficulty_metrics": { "captures": 2, "chapter_time_s": 840.0 }
+  "engine_version": "4.7.2.stable",
+  "payload_encoding": "godot_var_b64",
+  "payload_sha256": "<SHA-256 dos bytes do payload, 64 caracteres hexadecimais>",
+  "payload": "<base64 de var_to_bytes(estado)>"
 }
 ```
 
-O estado de cada RNG (`RandomNumberGenerator.state`, inteiro de 64 bits) é gravado como **string**. O JSON do Godot lê números como float (53 bits) e corromperia o valor.
+**Estado (`Dictionary` gravado com `var_to_bytes`; tipos nativos, valores exatos):**
+
+```
+{
+  "rng_states": { "physiology": int, "acoustics": int, "ai_<enemy_id>": int },   # RandomNumberGenerator.state, 64 bits
+  "player": {
+    "position": Vector3, "rotation_y": float, "stance": int (Enums.Stance),
+    "physiology": { "stamina": {...}, "stress": {...}, "respiratory": {...} },     # campos de §6.1
+    "breath": {...}, "threat_monitor": {...}                                        # §6.1
+  },
+  "inventory": Dictionary,                    # save_state() do Inventory (Saveable)
+  "objectives": Dictionary,                   # save_state() do ObjectiveManager (Saveable)
+  "world": { persist_id: Dictionary },        # save_state() dos demais Saveables (portas, luzes, props)
+  "environment_state": Dictionary,            # §8 (na F5, o que existir)
+  "consumed_pickups": [StringName],
+  "enemies_initial_state": { enemy_id: { "spawn_position": Vector3, "state": int, ... } },
+  "difficulty_metrics": { "captures": int, "chapter_time_s": float }
+}
+```
+
+Regras (D5-02):
+- **Exatidão:** o JSON do Godot muda 96% dos doubles no ida e volta (ARCH-001). O `var_to_bytes` grava o float em 64 bits quando precisa e o inteiro em 64 bits: o estado do RNG é um `int` comum, e o PER-07 compara campo a campo sem perda.
+- **Leitura segura:** `bytes_to_var`, nunca a variante com objetos. O arquivo não instancia código; o estado só contém tipos nativos (sem `Object`, `Resource` ou `Callable`).
+- **Integridade:** `payload_sha256` é conferido antes de decodificar. Hash diferente, base64 inválido ou estado que não é `Dictionary` contam como snapshot corrompido (SYSTEM_ARCHITECTURE §14).
+- **Versão:** `schema_version` maior que o suportado é recusado. Menor passa pelas migrações em sequência; sem migração, é recusado. `engine_version` com `major.minor` diferente da build é recusado sem migração (RSK-08; versão fixada em 4.7.2).
+- **Montagem e abertura:** `SnapshotSchema` (L1, `sim/persistence/`). O `CheckpointManager` (L2) coleta e aplica; o `SaveService` (L0) só grava e lê o envelope.
 
 ### 6.1 Regra de completude do snapshot
 

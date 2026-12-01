@@ -365,6 +365,9 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
   - Um inimigo (THE OBSERVER), 3 esconderijos, 2 rotas alternativas entre o início e a saída, 2 objetivos com pré-requisito, recursos (bombinha, água, objetos de distração).
   - As pistas CLUE-C1-01..04 entram como documento, foto e gravação, com legenda.
   - Narrativa N-01..N-05: os padrões propostos em NARRATIVE.md §9, sem objeção do usuário até aqui (protagonista sem nome; Vitor, Rocha e Nando; twist decidido no roteiro do slice; três finais; gravações em português do Brasil com legenda).
+- **D5-05 (objetivos, Software Architect, na entrega da F5-004):** pré-requisitos do objetivo inteiro (AND) e eventos de conclusão alternativos (OR), como DATA §4 já previa; pré-requisito por condição fica para a F6, se preciso. Texto pela chave `objective.<id>`. Sinal de recompensa no EventBus: não agora (o slice não tem recompensa; a chave é um pickup).
+- **D5-06 (cadeia do capítulo 1, Director, na entrega da F5-001):** o início no quarto de hóspedes não é trancado (a cadeia travava: a chave exigia a mensagem da sala, fora do quarto). `ch1_find_key` é a chave da porta da frente, com duas fontes (cozinha OU área de serviço) e sem pré-requisito; `ch1_exit_house` exige a chave, e a porta da frente destranca quando ela é achada; `ch1_listen_message` (secretária, CLUE-C1-03) é secundário e opcional.
+- **D5-07 (inventário, Software Architect, na entrega da F5-003):** API real registrada em COMPONENT_CONTRACTS §10 (`InventoryComponent`, `use_item`, capacidade em slots, cooldown na fisiologia). Ids do catálogo: `inhaler`, `water`, `distraction_can`, `house_key`. A água foi ligada pelo Director (`PhysiologyComponent.apply_consumable`, GAME-005). Ação `inventory` (Tab) aprovada, entra com o painel na cena (F5-007).
 - **D5-04 (arte do slice, proposta do Director):** ambiente com assets CC0 (D-06) e materiais procedurais; inimigos continuam greybox (D4-05) até a decisão D-05. Confirmar com o usuário na aprovação do greybox.
 
 **Ondas e escritores**
@@ -395,7 +398,7 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
   - O QA verificou a D5-01 (v1: APROVADO COM RESSALVA, BUG-026) e adaptou o roteiro de playtest (esconderijo a 4,3 m da rota). Na v2, BUG-026 fechado. O8 aceito: rastejando, uma passagem de 1 s a cerca de 1 m é vista, mas não confirma (precisa de cerca de 2,9 s na faixa).
 
 ### F5-001 · Planta e greybox do térreo parcial
-- **Responsável:** Level Designer · **Esforço:** HIGH · **Depende de:** F4 · **Status:** READY
+- **Responsável:** Level Designer · **Esforço:** HIGH · **Depende de:** F4 · **Status:** REVIEW, aguardando o sub-gate do usuário. `ch1_terreo.tscn` (gerador `tools/level/gen_ch1_terreo.py`, malha `ch1_terreo_navmesh.tres`): 168 m², 8 cômodos e quintal, rota curta de 11,9 m e longa de 18,1 m, 3 esconderijos, pistas CLUE-C1-01..04, duas chaves (cozinha e lavanderia, D5-06), porta da frente trancada até a chave, queda de 3,25 m/s; luz de 55 a 69% nas salas iluminadas (GAME-003 resolvido no greybox). 8 testes de estrutura e 7 de navegação. LEVEL_DESIGN.md v0.1 e capturas em `Docs/QA/EVIDENCE/F5-001_*.png`
 - **Descrição:** planta do térreo da casa dos Teixeira para o capítulo 1, em `content/levels/ch1_terreo.tscn`. Inclui:
   - salas da narrativa (sala com a secretária eletrônica, cozinha com a geladeira, corredor, hall e cômodos de serviço);
   - 2 rotas alternativas do início à saída, com riscos diferentes (corredor curto e exposto contra volta longa por áreas escuras);
@@ -431,7 +434,7 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
   - AI-06 continua (a ocupação não vaza para a IA).
 
 ### F5-003 · Inventário básico e UI mínima
-- **Responsável:** Gameplay Engineer · **Esforço:** MEDIUM · **Depende de:** F2-005 · **Status:** READY
+- **Responsável:** Gameplay Engineer · **Esforço:** MEDIUM · **Depende de:** F2-005 · **Status:** REVIEW. InventoryModel no §10 com ItemDefinition, ItemCatalog e ItemUseResult; InventoryComponent Saveable; bombinha migrada sem mudar a F2 (os testes da F2 passam); pickup que não cabe fica no mundo; InventoryPanel (L3); itens do slice em `content/data/items/`. Água ligada pelo Director (GAME-005). Pendente para a F5-007: o painel na cena e a ação `inventory`
 - **Descrição:**
   - `InventoryModel` (L1) no contrato §10 com `ItemCatalog` e `ItemDefinition` (DATA §4): capacidade, pilha, cargas, `use()` com `ItemUseResult`.
   - `Inventory` (L2, Saveable).
@@ -441,7 +444,7 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
 - **Testes:** INV-01..03; a bombinha continua passando nos testes da F2; uso da água; pickup que não cabe fica no mundo; serialização com `to_dict`/`from_dict` idempotente.
 
 ### F5-004 · Objetivos: ObjectiveGraph e ObjectiveManager
-- **Responsável:** Gameplay Engineer · **Esforço:** HIGH · **Depende de:** F1 · **Status:** READY
+- **Responsável:** Gameplay Engineer · **Esforço:** HIGH · **Depende de:** F1 · **Status:** REVIEW. ObjectiveGraph (L1), ObjectiveManager e ObjectiveTrigger (L2), ObjectiveHint (L3), definições do capítulo 1 (ch1_listen_message → ch1_find_key → ch1_exit_house) e textos; 37 testes (17 unitários, 20 de integração), arquitetura verde. Contrato ajustado pela D5-05
 - **Descrição:**
   - `ObjectiveGraph` (L1, §11): conclusão por qualquer condição (OR), cada uma com pré-requisitos (AND), recompensas entregues uma vez.
   - `ObjectiveManager` (L2, Saveable) recebe eventos por id (interação, pickup, área, pista lida) e publica as mudanças no EventBus.
@@ -450,7 +453,7 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
 - **Testes:** OBJ-01..03; evento repetido não conclui duas vezes; `to_dict`/`from_dict` idempotente; objetivo bloqueado não aparece.
 
 ### F5-005 · Checkpoint, Saveable, sequência de captura e estado dos RNG
-- **Responsável:** Software Architect · **Esforço:** EXTRA HIGH · **Depende de:** F5-003, F5-004 · **Status:** READY (F5-005a) · BACKLOG (F5-005b)
+- **Responsável:** Software Architect (o Director, pela AGENT_ASSIGNMENTS) · **Esforço:** EXTRA HIGH · **Depende de:** F5-003, F5-004 · **Status:** REVIEW (F5-005a) · BACKLOG (F5-005b). F5-005a feita: D5-02 em DATA §6 e SYSTEM_ARCHITECTURE §8/§14; `SnapshotSchema` e `SnapshotOpenResult` (L1, 10 testes; o JSON puro mudou 183 de 200 doubles no controle); `SaveableRegistry` (L2, 5 testes); acessores dos RNG do AcousticWorld e do EnemyController (2 testes); API em COMPONENT_CONTRACTS §12. A fisiologia já grava o estado do RNG (como texto, exato)
 - **F5-005a (onda A):**
   - D5-02 nos documentos (DATA §6, SYSTEM_ARCHITECTURE §8 e §14);
   - `SnapshotSchema` (L1: montar, validar, migrar, envelope e hash);
@@ -478,6 +481,11 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
   - Pistas em texto e gravação (português do Brasil com legenda; voz: decidir com o usuário entre gravação e provisória).
   - Playtest com o usuário guiado por questionário (EXP-01..06) e métricas automáticas (tempo até a primeira detecção, fugas com sprint, taxa de captura por perseguição).
 - **Testes:** o roteiro completo roda de ponta a ponta em headless com entradas simuladas (as duas rotas); EXP-01..06 com o usuário.
+
+### F5-011 · Custo fixo do runner (TEST-006)
+- **Responsável:** Tools Programmer · **Esforço:** MEDIUM · **Depende de:** — · **Status:** READY
+- **Descrição:** a suíte padrão leva 11,3 s sem carga (meta: 10 s), mas os testes somam 4,9 s; o resto é custo fixo do runner por teste e por arquivo. Medir onde está o custo (flush de quadros, montagem por arquivo) e reduzir sem perder o isolamento (TEST-001: o flush existe por causa da dependência de histórico do GodotPhysics3D). Opção a medir: sem flush entre testes de `tests/unit/` (L1 puro, não toca na cena). Se a meta não for alcançável sem risco, propor uma meta nova com a medição.
+- **Testes:** a suíte padrão e as outras etapas continuam verdes; os meta-testes do runner (TEST-001, R1-07) continuam passando; tempo medido 3 vezes sem carga.
 
 ### F5-008 · Revisão técnica — Technical Reviewer · HIGH · BACKLOG
 ### F5-009 · Validação de QA (com o playtest do usuário) — QA Engineer · EXTRA HIGH · BACKLOG

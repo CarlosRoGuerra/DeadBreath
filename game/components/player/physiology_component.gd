@@ -91,6 +91,13 @@ func apply_medication(profile: MedicationProfile) -> bool:
 	return _resp.apply_medication(profile)
 
 
+## Consumível (DATA §1.7; GAME-005, F5-003): "water" reduz a tosse, "medication_tablet" reduz a subida. Falso para
+## outros ids (nada muda). As unidades são do inventário.
+func apply_consumable(kind: StringName) -> bool:
+	_ensure_ready()
+	return _resp.apply_consumable(kind)
+
+
 ## Cargas de medicação, informadas pelo inventário (leitura do snapshot).
 func set_medication_charges(count: int) -> void:
 	_medication_charges = maxi(0, count)

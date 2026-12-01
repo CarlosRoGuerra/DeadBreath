@@ -84,6 +84,20 @@ func _physics_process(delta: float) -> void:
 	advance(delta)
 
 
+## Estado dos RNG do mundo acústico para o snapshot (F5-005a, D5-02; pendência da F4-002): clima e posição estimada.
+## Inteiros de 64 bits (RandomNumberGenerator.state), gravados sem perda pelo SnapshotSchema.
+func get_rng_states() -> Dictionary:
+	return {"weather": _weather_rng.state, "acoustics": _acoustics_rng.state}
+
+
+## Restaura o estado dos RNG (CheckpointManager, passo 8 de COMPONENT_CONTRACTS §12). Chave ausente: fica como está.
+func set_rng_states(states: Dictionary) -> void:
+	if states.has("weather"):
+		_weather_rng.state = int(states["weather"])
+	if states.has("acoustics"):
+		_acoustics_rng.state = int(states["acoustics"])
+
+
 ## Um tick do mundo: avança o relógio e o clima e resolve a fila. O tick de física chama isto; os testes chamam direto.
 func advance(delta: float) -> void:
 	_clock_s += delta

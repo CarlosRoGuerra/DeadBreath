@@ -55,14 +55,14 @@ func _world_with_player(root: Node3D) -> PlayerRoot:
 func test_pegar_item_emite_item_picked_e_some() -> void:
 	var root: Node3D = add_child_autofree(Node3D.new()) as Node3D
 	var player: PlayerRoot = _world_with_player(root)
-	var pickup: Pickup = InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_bombinha_1", &"bombinha")
+	var pickup: Pickup = InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_bombinha_1", &"inhaler")
 	await wait_physics_frames(SETTLE_FRAMES)
 	assert_eq(player.get_interaction().get_focused(), pickup, "item em foco antes de apertar")
 	player.get_interaction().press_interact()
 	await wait_physics_frames(PRESS_FRAMES)
 	assert_eq(_picked.size(), 1, "exatamente um item_picked")
 	if _picked.size() == 1:
-		assert_eq(_picked[0], &"bombinha", "item_id no evento")
+		assert_eq(_picked[0], &"inhaler", "item_id no evento")
 		assert_eq(_picked_quantity[0], 1, "quantidade no evento")
 		assert_eq(_picked_persist[0], &"pk_bombinha_1", "persist_id no evento")
 	assert_true(not is_instance_valid(pickup) or pickup.is_queued_for_deletion(), "o pickup some depois de apanhado")
@@ -83,7 +83,7 @@ func test_pickup_sem_persist_id_fica_inerte() -> void:
 func test_item_de_segurar_conclui_so_depois_do_tempo() -> void:
 	var root: Node3D = add_child_autofree(Node3D.new()) as Node3D
 	var player: PlayerRoot = _world_with_player(root)
-	InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_hold_1", &"chave", HOLD_TIME_S)
+	InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_hold_1", &"house_key", HOLD_TIME_S)
 	await wait_physics_frames(SETTLE_FRAMES)
 	player.get_interaction().press_interact()
 	await wait_physics_frames(int(HOLD_TIME_S / FRAME_S) - HOLD_TOLERANCE_TICKS)
@@ -97,7 +97,7 @@ func test_maos_firmes_neutras_mantem_o_tempo_de_segurar() -> void:
 	# CouplingFactors.neutral() dá steadiness 1,0: a fórmula devolve hold_time exato, mesmo com requires_steady_hands.
 	var root: Node3D = add_child_autofree(Node3D.new()) as Node3D
 	var player: PlayerRoot = _world_with_player(root)
-	InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_steady_1", &"chave", HOLD_TIME_S, true)
+	InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_steady_1", &"house_key", HOLD_TIME_S, true)
 	await wait_physics_frames(SETTLE_FRAMES)
 	player.get_interaction().press_interact()
 	await wait_physics_frames(int(HOLD_TIME_S / FRAME_S) + HOLD_TOLERANCE_TICKS)

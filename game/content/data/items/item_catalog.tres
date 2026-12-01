@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemCatalog" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://sim/inventory/item_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://sim/inventory/item_definition.gd" id="2_def"]
+[ext_resource type="Resource" path="res://content/data/items/inhaler.tres" id="3_inhaler"]
+[ext_resource type="Resource" path="res://content/data/items/water.tres" id="4_water"]
+[ext_resource type="Resource" path="res://content/data/items/distraction_can.tres" id="5_can"]
+[ext_resource type="Resource" path="res://content/data/items/house_key.tres" id="6_key"]
+
+[resource]
+script = ExtResource("1_catalog")
+items = Array[ExtResource("2_def")]([ExtResource("3_inhaler"), ExtResource("4_water"), ExtResource("5_can"), ExtResource("6_key")])

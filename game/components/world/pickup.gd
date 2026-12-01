@@ -1,8 +1,10 @@
 class_name Pickup
 extends Interactable
-## Pickup (L2, COMPONENT_CONTRACTS §3, F1-007). Ao ser apanhado emite EventBus.item_picked e se remove.
+## Pickup (L2, COMPONENT_CONTRACTS §3, F1-007; F5-003). Ao ser apanhado emite EventBus.item_picked com a quantidade que
+## coube no inventário (InventoryComponent.accept_count) e se remove. O que não coube fica no mundo, com a quantidade
+## restante. Sem inventário na cena (testes de interação), a quantidade inteira é emitida, como antes.
 ## persist_id é obrigatório (ARC-02): sem ele o pickup fica inerte e registra Log.error.
-## Saveable (consumido ou não) fica para a F5.
+## Saveable (consumido ou não) fica com o checkpoint (F5-005b).
 
 const LOG_CATEGORY: StringName = &"interaction"
 
@@ -21,13 +23,31 @@ func _ready() -> void:
 
 
 func can_interact(_context: InteractionContext) -> bool:
-	return not _inert and not _consumed
+	return not _inert and not _consumed and quantity > 0
 
 
 func interact(context: InteractionContext) -> void:
 	if not can_interact(context):
 		return
-	_consumed = true
-	EventBus.item_picked.emit(item_id, quantity, persist_id)
+	var taken: int = _take_count()
+	if taken <= 0:
+		return
+	EventBus.item_picked.emit(item_id, taken, persist_id)
+	quantity -= taken
 	interacted.emit(context.actor)
-	queue_free()
+	if quantity <= 0:
+		_consumed = true
+		queue_free()
+
+
+## Quantas unidades o inventário da cena aceita agora. Sem inventário na cena, tudo.
+func _take_count() -> int:
+	if not is_inside_tree():
+		return quantity
+	var inventory: InventoryComponent = get_tree().get_first_node_in_group(InventoryComponent.GROUP) as InventoryComponent
+	if inventory == null:
+		return quantity
+	if not inventory.knows_item(item_id):
+		Log.error(LOG_CATEGORY, "pickup '%s': item '%s' fora do catálogo; fica no mundo" % [name, item_id])
+		return 0
+	return inventory.accept_count(item_id, quantity)

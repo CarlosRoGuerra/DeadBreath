@@ -45,7 +45,7 @@ func _on_picked(_item_id: StringName, _quantity: int, _persist_id: StringName) -
 func _world(root: Node3D) -> PlayerRoot:
 	PlayerWorld.add_box(root, Vector3(0.0, -0.5, -5.0), Vector3(6.0, 1.0, 16.0), &"wood")
 	var player: PlayerRoot = PlayerWorld.spawn_player(root, Vector3.ZERO)
-	InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_firmeza_1", &"bombinha",
+	InteractionWorld.spawn_pickup(root, Vector3(0.0, InteractionWorld.EYE_HEIGHT_M, -1.2), &"pk_firmeza_1", &"inhaler",
 		HOLD_S, true)
 	return player
 
