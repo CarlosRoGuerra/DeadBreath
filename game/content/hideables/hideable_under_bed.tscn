@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://components/world/hideable.gd" id="1_hide"]
 [ext_resource type="Script" path="res://components/acoustics/noise_emitter.gd" id="2_noise"]
@@ -34,6 +34,9 @@ size = Vector3(0.04, 0.6, 2.0)
 [sub_resource type="BoxMesh" id="Mesh_3"]
 material = SubResource("Material_wood")
 size = Vector3(0.04, 0.6, 2.0)
+
+[sub_resource type="BoxShape3D" id="Shape_interact"]
+size = Vector3(1.6, 0.6, 0.12)
 
 [node name="Hideable" type="Node3D"]
 script = ExtResource("1_hide")
@@ -86,3 +89,11 @@ position = Vector3(0.0, 0.0, -1.0)
 [node name="NoiseEmitter" type="Node3D" parent="."]
 script = ExtResource("2_noise")
 source_id = &"player_hideable"
+
+[node name="InteractBody" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+position = Vector3(0, 0.3, 0.06)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractBody"]
+shape = SubResource("Shape_interact")

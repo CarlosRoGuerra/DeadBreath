@@ -1,4 +1,4 @@
-﻿extends TestCase
+extends TestCase
 ## F5-007a: fluxo do capítulo 1 na cena jogável (ch1_slice.tscn) por eventos simulados. Cobre: a ligação das chaves e da
 ## pista aos objetivos; a porta da frente trancada até ch1_find_key; o fim nas duas rotas e sem chave; o checkpoint e a
 ## restauração na cena real (a chave volta e a porta volta a trancar); a pista do cômodo lida por área. Não percorre a
@@ -16,6 +16,8 @@ func before_each() -> void:
 
 func after_each() -> void:
 	SaveService.base_dir = _saved_dir
+	if get_tree().paused:
+		get_tree().paused = false
 
 
 func _open() -> Dictionary:
@@ -148,7 +150,7 @@ func _run_exit(zone_name: String, label: StringName, route_text: String) -> void
 	await wait_physics_frames(2)
 	assert_eq(manager.status(&"ch1_exit_house"), Enums.ObjectiveStatus.COMPLETED, "sair pela %s conclui a saída" % route_text)
 	assert_true(screen.is_showing(), "o fim aparece ao concluir a saída (%s)" % route_text)
-	var expected: String = SliceEndScreen.text_for(&"short" if zone_name == Fx.ZONE_SHORT else &"long")
+	var expected: String = SliceEndScreen.full_text_for(&"short" if zone_name == Fx.ZONE_SHORT else &"long")
 	assert_eq(screen.shown_text(), expected, "o texto do fim é o da %s" % route_text)
 	await release_and_flush(root)
 
@@ -159,3 +161,21 @@ func _clue(root: Node, clue_id: StringName) -> ClueSpot:
 		if clue != null and clue.clue_id == clue_id and root.is_ancestor_of(clue):
 			return clue
 	return null
+
+func test_foto_da_geladeira_mostra_a_legenda_sem_som() -> void:
+	var slice: Dictionary = await _open()
+	var root: Node = slice["root"] as Node
+	var clue: ClueSpot = _clue(root, &"CLUE-C1-02")
+	assert_not_null(clue, "a foto CLUE-C1-02 existe")
+	if clue == null:
+		return
+	var text: ClueTextDisplay = clue.get_node_or_null("ClueTextDisplay") as ClueTextDisplay
+	assert_not_null(text, "a foto tem o texto da pista (sem voz)")
+	var requested: Array[StringName] = []
+	var on_subtitle: Callable = func(text_key: StringName, _duration: float) -> void:
+		requested.append(text_key)
+	EventBus.subtitle_requested.connect(on_subtitle)
+	clue.read()
+	EventBus.subtitle_requested.disconnect(on_subtitle)
+	assert_eq(requested, [&"clue.c1_02"] as Array[StringName], "a foto pede a legenda clue.c1_02, uma vez")
+	await release_and_flush(root)

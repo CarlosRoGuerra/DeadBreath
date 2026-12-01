@@ -1,4 +1,4 @@
-﻿[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="PackedScene" path="res://content/levels/ch1_terreo.tscn" id="1_level"]
 [ext_resource type="Script" path="res://components/world/level_slots.gd" id="2_slots"]
@@ -20,9 +20,10 @@
 [ext_resource type="Script" path="res://presentation/audio/adaptive_music.gd" id="18_music"]
 [ext_resource type="Script" path="res://presentation/ui/objective_hint.gd" id="19_hint"]
 [ext_resource type="Script" path="res://presentation/ui/inventory_panel.gd" id="20_inventory"]
-[ext_resource type="Script" path="res://components/objectives/slice_end_screen.gd" id="21_end"]
+[ext_resource type="Script" path="res://presentation/ui/slice_end_screen.gd" id="21_end"]
 [ext_resource type="Script" path="res://components/world/clue_spot.gd" id="22_clue"]
 [ext_resource type="Script" path="res://presentation/audio/clue_voice_player.gd" id="23_voice"]
+[ext_resource type="Script" path="res://presentation/ui/clue_text_display.gd" id="24_text"]
 
 [sub_resource type="BoxShape3D" id="Box_cp_inicio"]
 size = Vector3(1.6, 2.0, 1.6)
@@ -52,7 +53,6 @@ script = ExtResource("3_wiring")
 level_path = NodePath("../Level")
 slots_path = NodePath("../LevelSlots")
 manager_path = NodePath("../ObjectiveManager")
-end_screen_path = NodePath("../SliceEnd")
 
 [node name="CheckpointManager" type="Node" parent="."]
 script = ExtResource("5_cpmgr")
@@ -137,6 +137,10 @@ script = ExtResource("22_clue")
 clue_id = &"CLUE-C1-02"
 kind = &"photo"
 
+[node name="ClueTextDisplay" type="Node" parent="Clue_CLUE_C1_02"]
+script = ExtResource("24_text")
+subtitle_key = &"clue.c1_02"
+
 [node name="Clue_CLUE_C1_03" type="Node3D" parent="."]
 position = Vector3(5.25, 0.85, -3.65)
 script = ExtResource("22_clue")
@@ -159,6 +163,8 @@ script = ExtResource("23_voice")
 clue_sound_id = &"voice_clue_c1_04_rocha"
 subtitle_key = &"clue.c1_04"
 
+[connection signal="clue_triggered" from="Clue_CLUE_C1_02" to="Clue_CLUE_C1_02/ClueTextDisplay" method="play"]
+[connection signal="slice_ended" from="LevelObjectiveWiring" to="SliceEnd" method="show_ending"]
 [connection signal="clue_triggered" from="Clue_CLUE_C1_01" to="Clue_CLUE_C1_01/ClueVoicePlayer" method="play"]
 [connection signal="clue_triggered" from="Clue_CLUE_C1_03" to="Clue_CLUE_C1_03/ClueVoicePlayer" method="play"]
 [connection signal="clue_triggered" from="Clue_CLUE_C1_04" to="Clue_CLUE_C1_04/ClueVoicePlayer" method="play"]

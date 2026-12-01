@@ -1,4 +1,4 @@
-﻿extends TestCase
+extends TestCase
 ## F5-007a: estrutura da cena jogável do capítulo 1 (content/levels/ch1_slice.tscn). Barato (suíte padrão): cena carrega
 ## com os sistemas, o LevelSlots instancia esconderijos, pistas, portas, pickups e o Observer nos marcadores, e a ligação
 ## dos gatilhos de objetivo está completa. O fluxo (eventos, checkpoint e fim) está em property/nivel/test_ch1_slice_fluxo.gd.

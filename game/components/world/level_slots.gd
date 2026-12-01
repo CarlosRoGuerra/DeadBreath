@@ -1,4 +1,4 @@
-﻿class_name LevelSlots
+class_name LevelSlots
 extends Node
 ## LevelSlots (L2, Project Director, integração F1-009; F5-007a): instancia portas, pickups, esconderijos, pistas e (se
 ## spawn_enemies) inimigos nos marcadores que o Level Designer deixa no nível. Assim a cena do nível (gerada por
@@ -12,8 +12,7 @@ extends Node
 ##   (`light`/`medium`/`heavy`). A cena do objeto vem de content/props/throwables/.
 ## - grupo `hideable_slot` (F5-007a): esconderijo. Metadados: `persist_id`, `hide_type` (`wardrobe`, `under_bed`,
 ##   `behind_furniture`). A origem do marcador é a origem do nó (a frente, onde o jogador entra). A cena vem de
-##   content/hideables/. Essas cenas não trazem o colisor de interação (camada 16): o LevelSlots põe um à frente da
-##   abertura (_interaction_box), sem mexer na cena do esconderijo (F5-002).
+##   content/hideables/, que já traz o colisor de interação (camada 16, nó InteractBody).
 ## - grupo `enemy_slot` (F5-007a, só com spawn_enemies): inimigo. Metadados: `enemy_id`, `route_id`, `profile`.
 
 const DOOR_SCENE: PackedScene = preload("res://components/world/door.tscn")
@@ -27,12 +26,6 @@ const HIDEABLE_SCENES: Dictionary = {
 	&"wardrobe": preload("res://content/hideables/hideable_wardrobe.tscn"),
 	&"under_bed": preload("res://content/hideables/hideable_under_bed.tscn"),
 	&"behind_furniture": preload("res://content/hideables/hideable_behind_furniture.tscn"),
-}
-## Colisor de interação de cada esconderijo: centro e tamanho no sistema do esconderijo (origem na frente, +Z para fora).
-const HIDEABLE_INTERACT: Dictionary = {
-	&"wardrobe": [Vector3(0.0, 1.0, 0.06), Vector3(2.2, 2.0, 0.12)],
-	&"under_bed": [Vector3(0.0, 0.3, 0.06), Vector3(1.6, 0.6, 0.12)],
-	&"behind_furniture": [Vector3(0.6, 1.0, 0.72), Vector3(1.6, 2.0, 0.12)],
 }
 const ENEMY_SCENES: Dictionary = {
 	&"observer": preload("res://content/enemies/observer.tscn"),
@@ -49,7 +42,6 @@ const DEFAULT_OPENING_WIDTH_M: float = 0.9
 ## Largura fixa do painel de door.tscn. Vãos com outra largura geram Log.error (F1-010, R1-14).
 const DOOR_PANEL_WIDTH_M: float = 0.9
 const WIDTH_TOLERANCE_M: float = 0.01
-const INTERACT_LAYER: int = 16
 const LOG_CATEGORY: StringName = &"level"
 
 ## Nó raiz do nível que contém os marcadores.
@@ -180,24 +172,7 @@ func _spawn_hideable(slot: Marker3D) -> void:
 	hideable.persist_id = StringName(str(slot.get_meta(&"persist_id", "")))
 	hideable.name = String(hideable.persist_id) if not String(hideable.persist_id).is_empty() else "Hideable"
 	slot.add_child(hideable)
-	hideable.add_child(_interaction_box(hide_type))
 	_hideables.append(hideable)
-
-
-## Colisor de interação (camada 16) à frente da abertura do esconderijo, para o raio de interação achar o alvo.
-func _interaction_box(hide_type: StringName) -> StaticBody3D:
-	var body: StaticBody3D = StaticBody3D.new()
-	body.name = "InteractBody"
-	body.collision_layer = INTERACT_LAYER
-	body.collision_mask = 0
-	var spec: Array = HIDEABLE_INTERACT[hide_type]
-	body.position = spec[0] as Vector3
-	var shape: CollisionShape3D = CollisionShape3D.new()
-	var box: BoxShape3D = BoxShape3D.new()
-	box.size = spec[1] as Vector3
-	shape.shape = box
-	body.add_child(shape)
-	return body
 
 
 ## Inimigo: a cena do perfil, com enemy_id e route_id do marcador, na transformação do marcador. Vai como filho do NÍVEL

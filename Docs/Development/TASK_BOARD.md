@@ -500,7 +500,15 @@ Contratos congelados para a fase: COMPONENT_CONTRACTS §9 (esconderijos), §10 (
     - Testes: 5 de estrutura e 8 de fluxo (porta da frente, chave OR, mensagem opcional, fim nas duas rotas, sem chave não sai, checkpoint da chave, pista por área).
   - **F5-007b (REVIEW):** 3 vozes provisórias determinísticas, legendas `clue.*` e o ClueVoicePlayer (L3, sem NoiseEvent).
   - **Tab do inventário:** feito pelo Director.
-  - **Pendente para a F5-007c:**
+  - **F5-007c (REVIEW, acabamento):**
+    - tela de fim em `presentation/ui/`: pausa o jogo e Esc sai;
+    - colisor de interação dentro das cenas dos esconderijos;
+    - texto da foto (CLUE-C1-02, ClueTextDisplay);
+    - teste confirma que as portas voltam ao estado do checkpoint (o Saveable da F5-005b funciona; o relato anterior estava errado);
+    - LEVEL_DESIGN v0.4.
+    
+    Ficam para a F5-009 o roteiro de ponta a ponta e a preparação do playtest.
+  - **Lista original da F5-007c:**
     - a tela de fim sai para `presentation/ui/` e trava o jogo ao aparecer (hoje o Observer ainda pode capturar depois do fim);
     - o colisor de interação de cada esconderijo vai para a cena dele (hoje o LevelSlots põe um remendo na camada 16);
     - texto da foto (CLUE-C1-02);

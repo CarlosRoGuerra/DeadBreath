@@ -1,4 +1,4 @@
-﻿class_name LevelObjectiveWiring
+class_name LevelObjectiveWiring
 extends Node
 ## LevelObjectiveWiring (L2, F5-007a): liga os marcadores de objetivo do nível (grupo objective_trigger, metadados da
 ## D5-06) ao ObjectiveManager. Não define objetivos (é da F5-004): só traduz fatos do mundo em eventos.
@@ -9,8 +9,8 @@ extends Node
 ##     está concluído, e trancada enquanto não está (a restauração de um checkpoint resincroniza);
 ##   - trigger "route_pass": zona por onde só uma rota passa; guarda a rota (short ou long) do último trecho;
 ##   - trigger "exit_zone": ao entrar com o objetivo liberado, emite o evento de saída da rota guardada
-##     (event_short ou event_long). Quando o objetivo conclui, mostra o fim (SliceEndScreen).
-## Um por nível. Depende do LevelSlots (pickups, portas e pistas já criados) e do ObjectiveManager.
+##     (event_short ou event_long). Quando o objetivo conclui, emite slice_ended (a cena mostra o fim).
+## Só emite o sinal de fim (slice_ended); a cena liga o sinal à tela (L3). Um por nível. Depende do LevelSlots (pickups, portas e pistas já criados) e do ObjectiveManager.
 ## Autor: Level Designer (F5-007a).
 
 const MARKER_GROUP: StringName = &"objective_trigger"
@@ -26,8 +26,8 @@ const SLICE_END_OBJECTIVE: StringName = &"ch1_exit_house"
 @export var level_path: NodePath
 @export var slots_path: NodePath
 @export var manager_path: NodePath
-## Tela de fim (SliceEndScreen). Vazio: o fim não aparece (o objetivo conclui igual).
-@export var end_screen_path: NodePath
+
+signal slice_ended(route: StringName)
 
 var _last_route: StringName = &""
 var _unlocks: Dictionary = {}
@@ -165,9 +165,7 @@ func _on_objective_changed(objective_id: StringName, status: Enums.ObjectiveStat
 	if status != Enums.ObjectiveStatus.COMPLETED:
 		return
 	if objective_id == SLICE_END_OBJECTIVE:
-		var screen: SliceEndScreen = get_node_or_null(end_screen_path) as SliceEndScreen
-		if screen != null:
-			screen.show_ending(_last_route)
+		slice_ended.emit(_last_route)
 
 
 ## Portas do event_or: destrancada se o objetivo está concluído, trancada se não. Door.lock/unlock só mudam o estado

@@ -1,4 +1,4 @@
-﻿class_name ClueSpot
+class_name ClueSpot
 extends Interactable
 ## ClueSpot (L2, F5-007a): ponto de pista do capítulo 1 (NARRATIVE §6, CLUE-C1-01..04). Só lógica e sinal: não conhece
 ## áudio nem legenda. Dois jeitos de ler:

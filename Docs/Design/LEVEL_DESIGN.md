@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.3 (F5-007a, 2026-12-01) — **cena jogável do capítulo 1 montada (ch1_slice.tscn): checkpoints, ligações de objetivo, esconderijos como cenas, pistas e fim do slice** |
+| Versão | 0.4 (F5-007c, 2026-12-01; v0.3 F5-007a) — **cena jogável do capítulo 1 montada (ch1_slice.tscn): checkpoints, ligações de objetivo, esconderijos como cenas, pistas e fim do slice** |
 | Responsável | Level Designer |
 | Estado | Greybox aprovado. Nada aqui tem arte final (greybox só, MASTER §6.7 e ART_DIRECTION §8). A aprovação libera a F5-006 sobre esta planta. |
 | Fontes | MASTER_PROMPT §3, §6.7, §9.7, §10; TASK_BOARD §4e (D5-03, F5-001); GAME_DESIGN_DOCUMENT §2, §5, §6, §8; NARRATIVE §6 (capítulo 1); ART_DIRECTION §3, §6, §7; AUDIO_DESIGN §2 (salas acústicas); COMPONENT_CONTRACTS §3, §6, §8, §9; ENEMY_AI; KNOWN_ISSUES GAME-003, GAME-011, GAME-013, GAME-018, GAME-019 |
@@ -277,7 +277,7 @@ Próximos passos fora deste nível (não são pendências deste agente): a F5-00
 | `ObjectiveManager` | `objective_manager.gd` (persist_id `objectives_ch1`) | três definições: ch1_listen_message, ch1_find_key, ch1_exit_house |
 | `CheckpointManager` e 3 `CheckpointTrigger` | persistência (F5-005b) | checkpoints do capítulo (§16) |
 | `CaptureScreen`, `AdaptiveMusic`, `ObjectiveHint`, `InventoryPanel` | UI e música | como nas cenas da sandbox (`AdaptiveMusic` com `bind_player_monitor`) |
-| `SliceEnd` | `slice_end_screen.gd` | tela de fim, só texto (§18) |
+| `SliceEnd` | `presentation/ui/slice_end_screen.gd` (L3) | tela de fim, só texto (§18) |
 | `AcousticWorld`, `BreathingAudio`, `NoiseAudioRouter`, `RainAmbience`, `CameraEffects`, `Subtitles`, `PauseMenu` | suporte, como `sandbox_playable` | o jogador precisa do AcousticWorld do nível (ruído, ouvido, susto) |
 
 Não entram: `DebugOverlay`, `BalancePanel` e `AcousticDebugView` (ferramentas de desenvolvimento; a sandbox continua com elas). A ação Tab do inventário depende de `project.godot`, que é do Director.
@@ -332,7 +332,7 @@ A tela não pausa o jogo (é texto sobre a cena). Sair sem a chave não conclui 
 | `hide_debaixo_cama_quarto` | under_bed | (1,4; 0; -8,6) | 0 graus | de -8,6 a -10,6: o vão sob o estrado (0,6 m de altura) |
 | `hide_atras_estante_sala` | behind_furniture | (4,4; 0; -5,38) | 90 graus | estante de -5,78 a -6,18; vão de 0,8 m até a parede (z -7,0) |
 
-O LevelSlots põe, à frente de cada abertura, um colisor na camada de interação (16), porque as cenas dos esconderijos não o trazem. Sem ele, o raio de interação (E) não acha o esconderijo. O remendo está no LevelSlots, e a correção definitiva é da cena do esconderijo (F5-002, §21).
+Os colisores de interação (camada 16, nó `InteractBody`) estão nas próprias cenas dos esconderijos (`content/hideables/`, F5-007c). O LevelSlots não põe mais nenhum colisor de remendo: o raio de E acha o esconderijo pela própria cena.
 
 **Pistas** (`ClueSpot`, grupo `clue_spot`, colocadas na cena ch1_slice.tscn nas posições dos marcadores `clue_point`; o LevelSlots não as cria, para que a ligação de voz fique na cena):
 
@@ -355,13 +355,26 @@ Ligação na cena (`ch1_slice.tscn`): `Clue_CLUE_C1_01`, `Clue_CLUE_C1_03` e `Cl
 
 ## 21. Pendências e riscos
 
-- **Legenda da foto** (`clue.c1_02`, F5-007b): falta; a foto (CLUE-C1-02) não tem voz nem legenda hoje.
-- **Colisor de interação dos esconderijos** (F5-002): o LevelSlots põe o colisor como remendo. A correção definitiva é a cena do esconderijo trazer o colisor na camada 16.
+- **Foto (CLUE-C1-02):** legenda `clue.c1_02` na tabela e `ClueTextDisplay` na cena (F5-007c).
+- **Colisor de interação dos esconderijos:** resolvido na F5-007c (está nas cenas `content/hideables/`).
 - **Estante e props:** a estante do greybox saiu. O prop visual de estante (1,6 m) é mais largo que o esconderijo atrás dela (vão de 0,8 m, 1,2 m de largura rotacionada). É só visual; a arte pode ajustar.
-- **Portas e checkpoint:** o estado das portas não é Saveable. A porta da frente é resincronizada pelo objetivo (§17); as outras voltam ao estado do nível, como nas outras cenas.
-- **Fim sem pausa:** o jogo continua depois do fim (a tela só cobre). Decisão do Director.
+- **Portas e checkpoint:** verificado na F5-007c (teste em property, ``test_ch1_slice_portas.gd``): a porta é Saveable e o estado volta ao do checkpoint depois da restauração. A porta da frente também é resincronizada pelo objetivo (§17).
+- **Fim:** resolvido na F5-007c: a tela pausa o jogo e solta o mouse; Esc ou fechar a janela saem.
 - **TEST-006** (suíte padrão acima de 10 s) é do runner, não deste nível.
 
 ## 22. Registro (v0.3)
 
 - v0.3 (2026-12-01, F5-007a, revisão com GAME-021 e voz de apresentação): gatilho `ch1_inicio` movido para (4,6; -8,2) e teste de 1,5 m dos esconderijos; ClueSpot com a ligação ao ClueVoicePlayer.\n- v0.3 (2026-12-01, F5-007a): cena jogável `ch1_slice.tscn`; `LevelSlots` com esconderijos, pistas e inimigo; `LevelObjectiveWiring`, `ClueSpot` e `SliceEndScreen` (cola nova em `components/world/` e `components/objectives/`); malha reassada com os volumes dos esconderijos; greybox sólido do guarda-roupa, da cama e da estante removido; props da arte realinhados.
+
+## 23. Acabamento (v0.4, F5-007c)
+
+- **Tela de fim** (`presentation/ui/slice_end_screen.gd`, L3): mostra "Fim da demonstração", a rota e a instrução de saída (Esc ou fechar a janela). Ao aparecer, pausa o jogo (a tela roda com PROCESS_MODE_ALWAYS) e solta o mouse, para o Observer não capturar o jogador depois do fim. A cola de objetivo (L2, `LevelObjectiveWiring`) só emite `slice_ended(route)`; a cena liga o sinal à tela.
+- **Colisor de interação dos esconderijos** nas cenas de `content/hideables/`: `InteractBody` na camada 16 (a mesma de `INTERACTABLE_MASK` do InteractionComponent), na frente de cada abertura. O remendo do LevelSlots saiu. Os testes de esconderijo (F5-002) seguem verdes (27 no padrão, 4 em property).
+- **Foto da geladeira** (CLUE-C1-02): legenda `clue.c1_02` (`[Foto] Família Teixeira num churrasco.` / `[Foto] Aurélio, com um caderno no bolso.`, duas linhas de até 72 caracteres) em `subtitles_pt_br.json`. Na interação, `ClueTextDisplay` (L3, `presentation/ui/clue_text_display.gd`) pede a legenda por alguns segundos, sem som, pela ligação `clue_triggered -> play` da cena.
+- **Portas e checkpoint:** a porta da casa é Saveable (grupo `saveable`, `persist_id` = `door_id`). Teste na cena jogável: abrir uma porta depois do checkpoint e restaurar traz o estado do checkpoint de volta. Nenhuma mudança em `door.gd` nem no `CheckpointManager`.
+- **Fora do acabamento:** a tabela de legendas tem texto de pista com duas linhas; o teste de tabela (F5-007b) cobre o formato.
+
+## 24. Registro (v0.4)
+
+- v0.4 (2026-12-01, F5-007c): tela de fim movida para `presentation/ui/` (pausa e mouse); cola emite `slice_ended`; colisor de interação dos esconderijos nas cenas (remendo do LevelSlots removido); legenda e texto da foto; porta verificada na cena (Saveable, volta ao checkpoint).
+- v0.4 (ajuste de tempo): os testes de estrutura do térreo (test_ch1_estrutura) foram para property; a suíte padrão ficou em 9,28 s (835/835).
