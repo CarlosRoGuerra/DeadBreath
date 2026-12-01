@@ -4,6 +4,34 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Fase 4 — IA inimiga (2026-11-30; Gate F4 aguardando aprovação do usuário)
+
+#### Adicionado
+- THE OBSERVER: inimigo greybox que patrulha a casa, abre portas, desconfia, investiga sons, persegue, perde o contato, procura e volta à rota; captura com tela provisória e reinício.
+- Percepção pelo firewall FW-INV-1: VisionSensor (cone, alcance, luz sobre o jogador, postura, linha de visão) e HearingSensor (o AcousticWorld entrega só o que é audível, com posição estimada).
+- EnemyBrain (7 estados, determinístico pelo RNG injetado), PerceptionMemory, perfis OBSERVER, AGGRESSIVE e LEADER.
+- EnemyController com navegação (malha assada em headless, portas por NavigationLink3D, porta trancada fora da rota), passos e falas audíveis.
+- PlayerThreatMonitor: o estresse e a música sobem pelo que o jogador vê e ouve do inimigo. AdaptiveMusic com camadas calma, tensão e perseguição; falas e música procedurais provisórias.
+- `sandbox_ia.tscn` como cena principal; primeira medição de desempenho (PERFORMANCE.md); ENEMY_AI.md.
+
+#### Corrigido
+- Achados da revisão F4-010 (R4-01..R4-08, N1).
+- Achados da validação F4-011 (BUG-017 a BUG-021, BUG-023 a BUG-025):
+  - porta travada por objeto;
+  - rastejar colado sem ser visto;
+  - cone efetivo menor;
+  - o Observer desconfiava da própria porta;
+  - contagem da captura durante a pausa;
+  - inimigo preso em obstáculo e no degrau;
+  - pista de som fora da área caminhável.
+
+#### Decisões
+- D4-01 a D4-12 (TASK_BOARD §4d). Destaques:
+  - o inimigo sobe degrau de até 0,3 m;
+  - preso, desvia e depois desiste do destino;
+  - de perto, rastejar não esconde;
+  - pista inalcançável vira o ponto alcançável mais perto.
+
 ### Fase 3 — Furtividade e áudio (2026-11-21; Gate F3 aprovado pelo usuário em 2026-11-24)
 
 #### Adicionado

@@ -119,6 +119,16 @@ Protótipo controlável em primeira pessoa numa sandbox greybox.
 
 **Gate F4:** AI-01..08, PHY-12 e ARC-01 verdes; medição de desempenho registrada; playtest curto na sandbox; ENEMY_AI.md escrito.
 
+**Gate F4: PRONTO, aguardando a aprovação do usuário** (2026-11-30).
+1. AI-01..08, PHY-12 e ARC-01: ✔ verdes. O ARC-01 é por texto, com resíduo aceito (GAME-015); o AI-06 é a prova comportamental do firewall.
+2. Medição de desempenho: ✔ `Docs/QA/PERFORMANCE.md`. Fora do orçamento: a propagação de um som com 3 inimigos (PERF-001, GAME-016), com plano antes da F6.
+3. Playtest curto na sandbox: ✔ roteiro automatizado do QA (5 fases: passar despercebido, investigação, perseguição, perda de contato, captura), em duas execuções idênticas. Proposto ao usuário um playtest manual de `sandbox_ia.tscn`.
+4. ENEMY_AI.md: ✔ (v1.0).
+5. Revisão F4-010 (com nova verificação) e validação F4-011 v4 APROVADAS COM RESSALVAS; pipeline verde. Ressalvas:
+   - decisão de design sobre a percepção de muito perto (o Observer passa a 0 m do jogador agachado no escuro sem vê-lo);
+   - GAME-016 a GAME-020 e TEST-006;
+   - escuta do usuário (falas e música provisórias).
+
 ## FASE 5 — Vertical slice · EXTRA HIGH · GG
 
 - Primeiro ambiente (térreo parcial da casa): greybox aprovado e depois arte básica.
